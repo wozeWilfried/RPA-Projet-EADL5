@@ -1,0 +1,283 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:usma="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:uima="clr-namespace:UiPath.Mail.IMAP.Activities;assembly=UiPath.Mail.Activities" xmlns:upt="clr-namespace:UiPath.Platform.Triggers;assembly=UiPath.Platform" xmlns:updf="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:uico="http://schemas.uipath.com/workflow/activities/contracts" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Web_ExtraireCatalogue" sap2010:Annotation.AnnotationText="Exercice 6 – Connexion sécurisée à saucedemo.com (Asset Credential, Secure Text), vérification par Check App State, Extract Table Data, conversion USD → FCFA, déconnexion, fermeture du navigateur, envoi par e-mail." VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
+    <x:Property Name="out_CheminCatalogue" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Workflow" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard2">
+    <If Condition="[in_Config Is Nothing]" DisplayName="If - in_Config absent ? (test du fichier seul)" sap2010:WorkflowViewState.IdRef="If_CfgGuard1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard1">
+          <ui:LogMessage DisplayName="Log Message - Config absente" Level="Warn" Message="[&quot;in_Config non fourni (exécution du fichier seul) : chargement de Config\Config.xlsx.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_CfgGuard1"/>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke InitConfig (exécution autonome)" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_CfgGuard1">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_CheminConfig">["Config\Config.xlsx"]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Sequence DisplayName="ExtraireCatalogue" sap2010:WorkflowViewState.IdRef="Sequence_9">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="strUtilisateur"/>
+        <Variable x:TypeArguments="ss:SecureString" Name="secMotDePasse"/>
+        <Variable x:TypeArguments="x:Boolean" Default="[False]" Name="blnConnecte"/>
+        <Variable x:TypeArguments="sd:DataTable" Name="dtCatalogue"/>
+        <Variable x:TypeArguments="x:Double" Name="dblTaux"/>
+      </Sequence.Variables>
+      <ui:LogMessage DisplayName="Log Message - Début" Level="Info" Message="[&quot;ExtraireCatalogue - &quot; &amp; in_Config(&quot;UrlBoutique&quot;).ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Private: Invoke GetCredential (CamDistrib_Boutique)" UnSafe="False" WorkflowFileName="Framework\GetCredential.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="in_NomAsset">[in_Config("CredentialBoutique").ToString]</InArgument>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_Utilisateur">[strUtilisateur]</OutArgument>
+          <OutArgument x:TypeArguments="ss:SecureString" x:Key="out_MotDePasse">[secMotDePasse]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <ui:RetryScope DisplayName="Retry Scope - Connexion web (3 tentatives, 5 s)" NumberOfRetries="3" RetryInterval="00:00:05" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+        <ui:RetryScope.ActivityBody>
+          <ActivityAction>
+            <Sequence DisplayName="Action" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: Swag Labs (connexion)" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="cb817374-abee-4aa9-b166-07c4ffb53d7a" Version="V2">
+                <uix:NApplicationCard.Body>
+                  <ActivityAction x:TypeArguments="x:Object">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData"/>
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                      <uix:NGoToUrl DisplayName="Go To URL - UrlBoutique (Config)" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="cb817374-abee-4aa9-b166-07c4ffb53d7a" Url="[in_Config(&quot;UrlBoutique&quot;).ToString]" Version="V5"/>
+                      <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into - Username" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="cb817374-abee-4aa9-b166-07c4ffb53d7a" Text="[strUtilisateur]" Version="V5">
+                        <uix:NTypeInto.Target>
+                          <uix:TargetAnchorable BrowserURL="saucedemo.com" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='user-name' tag='INPUT' /&gt;" Guid="97d00bc7-d046-4fe6-8ca4-2e9eb06f0b54" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                        </uix:NTypeInto.Target>
+                      </uix:NTypeInto>
+                      <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into - Password (Secure Text)" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="cb817374-abee-4aa9-b166-07c4ffb53d7a" Version="V5">
+                        <uix:NTypeInto.SecureText>
+                          <InArgument x:TypeArguments="ss:SecureString">[secMotDePasse]</InArgument>
+                        </uix:NTypeInto.SecureText>
+                        <uix:NTypeInto.Target>
+                          <uix:TargetAnchorable BrowserURL="saucedemo.com" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='password' tag='INPUT' /&gt;" Guid="5c540679-e700-42e0-badd-a6864e7e1c45" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                        </uix:NTypeInto.Target>
+                      </uix:NTypeInto>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click - Login" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="cb817374-abee-4aa9-b166-07c4ffb53d7a" Version="V5">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="saucedemo.com" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='login-button' tag='INPUT' /&gt;" Guid="fed8fd52-285b-48ca-9a82-3f5d16ec50da" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                      <uix:NCheckState DisplayName="Check App State - Titre « Products » visible ?" Exists="[blnConnecte]" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="cb817374-abee-4aa9-b166-07c4ffb53d7a" Timeout="10" Version="V5">
+                        <uix:NCheckState.IfExists>
+                          <Sequence DisplayName="Élément présent" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                            <ui:LogMessage DisplayName="Log Message - Connecté" Level="Info" Message="[&quot;Connexion à la boutique réussie.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+                          </Sequence>
+                        </uix:NCheckState.IfExists>
+                        <uix:NCheckState.IfNotExists>
+                          <Sequence DisplayName="Élément absent" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                            <ui:LogMessage DisplayName="Log Message - Non connecté" Level="Warn" Message="[&quot;Le titre Products n'est pas apparu après le Login.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+                          </Sequence>
+                        </uix:NCheckState.IfNotExists>
+                        <uix:NCheckState.Target>
+                          <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='SPAN' class='title' aaname='Products' /&gt;" Guid="3f3b9f13-77f6-42a5-91f7-747a0856f513" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                        </uix:NCheckState.Target>
+                      </uix:NCheckState>
+                    </Sequence>
+                  </ActivityAction>
+                </uix:NApplicationCard.Body>
+                <uix:NApplicationCard.TargetApp>
+                  <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" Url="https://www.saucedemo.com/" Version="V3"/>
+                </uix:NApplicationCard.TargetApp>
+              </uix:NApplicationCard>
+            </Sequence>
+          </ActivityAction>
+        </ui:RetryScope.ActivityBody>
+        <ui:RetryScope.Condition>
+          <ActivityFunc x:TypeArguments="x:Boolean"/>
+        </ui:RetryScope.Condition>
+      </ui:RetryScope>
+      <If Condition="[Not blnConnecte]" DisplayName="If - Connexion refusée ?" sap2010:WorkflowViewState.IdRef="If_1">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <Throw DisplayName="Throw - BusinessRuleException Échec d'authentification" Exception="[New BusinessRuleException(&quot;Échec d'authentification&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" DisplayName="Use Browser Edge: Swag Labs (catalogue, fermeture à la fin)" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="aaf2b011-b94d-4b86-abc1-7f5fc7c20b02" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_6">
+              <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" DisplayName="Extract Table Data - Nom, Description, Prix" ExtractMetadata="&lt;extract&gt;&lt;column css-selector='div.inventory_item_name' name='Nom' attr='text' /&gt;&lt;column css-selector='div.inventory_item_desc' name='Description' attr='text' /&gt;&lt;column css-selector='div.inventory_item_price' name='Prix' attr='text' /&gt;&lt;/extract&gt;" ExtractedData="[dtCatalogue]" HealingAgentBehavior="SameAsCard" LimitExtractionTo="None" MaximumResults="[0]" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" ScopeIdentifier="aaf2b011-b94d-4b86-abc1-7f5fc7c20b02" Version="V5">
+                <uix:NExtractDataGeneric.Target>
+                  <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='inventory_list' /&gt;" Guid="4b8fa2e6-2aed-45fe-86e1-9b0aae411a45" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                </uix:NExtractDataGeneric.Target>
+              </uix:NExtractDataGeneric>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click - Menu ☰" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="aaf2b011-b94d-4b86-abc1-7f5fc7c20b02" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='react-burger-menu-btn' tag='BUTTON' /&gt;" Guid="23196b9e-1b43-440f-975a-31e8dfd6375c" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                </uix:NClick.Target>
+              </uix:NClick>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click - Logout" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="aaf2b011-b94d-4b86-abc1-7f5fc7c20b02" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='logout_sidebar_link' tag='A' /&gt;" Guid="206d8cbc-89db-44a4-9183-819357b42df7" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive"/>
+                </uix:NClick.Target>
+              </uix:NClick>
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp BrowserType="Edge" Selector="&lt;html app='msedge.exe' title='Swag Labs' /&gt;" Url="https://www.saucedemo.com/" Version="V3"/>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+      <Assign DisplayName="Assign - Taux USD → FCFA (Config)" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[dblTaux]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[Double.Parse(in_Config("TauxUSD_FCFA").ToString, CultureInfo.InvariantCulture)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:AddDataColumn x:TypeArguments="x:Double" Column="{x:Null}" DefaultValue="{x:Null}" ColumnName="[&quot;PrixFCFA&quot;]" DataTable="[dtCatalogue]" DisplayName="Add Data Column - PrixFCFA" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1"/>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtCatalogue]" DisplayName="For Each Row - Conversion USD → FCFA" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Corps" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <Assign DisplayName="Assign - PrixFCFA" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Object">[row("PrixFCFA")]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Object">[Math.Round(Double.Parse(Regex.Replace(row("Prix").ToString, "[^0-9.]", ""), CultureInfo.InvariantCulture) * dblTaux)]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <Assign DisplayName="Assign - Chemin Catalogue_Concurrent.xlsx" sap2010:WorkflowViewState.IdRef="Assign_3">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_CheminCatalogue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DossierSortie").ToString, "Catalogue_Concurrent.xlsx")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[File.Exists(out_CheminCatalogue)]" DisplayName="If - Fichier existant ?" sap2010:WorkflowViewState.IdRef="If_2">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <InvokeMethod DisplayName="Supprimer le fichier existant" MethodName="Delete" TargetType="si:File" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+              <InArgument x:TypeArguments="x:String">[out_CheminCatalogue]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:WriteRange AddHeaders="True" DataTable="[dtCatalogue]" DisplayName="Write Range Workbook - Catalogue" SheetName="[&quot;Catalogue&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminCatalogue]" sap2010:WorkflowViewState.IdRef="WriteRange_1"/>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke EnvoyerEmail - Catalogue" UnSafe="False" WorkflowFileName="Framework\EnvoyerEmail.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Destinataire">[in_Config("MailDestinataireDG").ToString]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Copie">[""]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Objet">["CamDistrib – Catalogue concurrent (" &amp; dtCatalogue.Rows.Count.ToString &amp; " produits)"]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Corps">["&lt;p&gt;Bonjour,&lt;/p&gt;&lt;p&gt;Veuillez trouver ci-joint le catalogue concurrent extrait de " &amp; in_Config("UrlBoutique").ToString &amp; " (" &amp; dtCatalogue.Rows.Count.ToString &amp; " produits, prix convertis au taux de " &amp; dblTaux.ToString &amp; " FCFA / USD).&lt;/p&gt;&lt;p&gt;CamDistrib-Bot&lt;/p&gt;"]</InArgument>
+          <InArgument x:TypeArguments="s:String[]" x:Key="in_PiecesJointes">[New String() {out_CheminCatalogue}]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <ui:LogMessage DisplayName="Log Message - Fin" Level="Info" Message="[dtCatalogue.Rows.Count.ToString &amp; &quot; produits extraits → &quot; &amp; out_CheminCatalogue]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+    </Sequence>
+  </Sequence>
+</Activity>

@@ -1,0 +1,6 @@
+{
+  "Name": "TP_RPA_UiPath_CamDistribBot",
+  "ProjectType": "Process",
+  "Description": "TP_RPA_UiPath_CamDistribBot",
+  "MainFile": "Main.xaml"
+}

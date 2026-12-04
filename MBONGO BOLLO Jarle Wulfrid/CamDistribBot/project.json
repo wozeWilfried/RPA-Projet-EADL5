@@ -1,0 +1,80 @@
+{
+  "name": "TP_RPA_UiPath_CamDistribBot",
+  "projectId": "7240f139-3108-47b3-9a8f-e266482b62c3",
+  "description": "CamDistrib-Bot – robots UiPath de CamDistrib SA (ventes, rapports, e-mails, web, déclencheurs, OCR, Mobile Money)",
+  "main": "Main.xaml",
+  "dependencies": {
+    "UiPath.Excel.Activities": "[3.5.1]",
+    "UiPath.Mail.Activities": "[2.8.10]",
+    "UiPath.PDF.Activities": "[4.3.0]",
+    "UiPath.System.Activities": "[26.2.6]",
+    "UiPath.UIAutomation.Activities": "[26.10.4]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "26.0.194.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession",
+    "exceptionHandlerWorkflow": "GlobalExceptionHandler.xaml"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "a7d53303-1b37-490f-bcbb-742a4519c37a",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "Evenements\\SurveillerDepot.xaml",
+      "uniqueId": "3fbbfb87-072f-48c6-b1b6-c944d65365a7",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "Evenements\\RepondreDemandeRapport.xaml",
+      "uniqueId": "263538ad-98b4-4bf4-9153-1df0c4c229e1",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "Relances\\DispatcherRelances.xaml",
+      "uniqueId": "6bceebbb-07da-425c-9201-0d69e78a2b59",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows"
+}

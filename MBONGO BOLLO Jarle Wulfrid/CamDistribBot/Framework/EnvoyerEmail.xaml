@@ -1,0 +1,238 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:usma="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:uima="clr-namespace:UiPath.Mail.IMAP.Activities;assembly=UiPath.Mail.Activities" xmlns:upt="clr-namespace:UiPath.Platform.Triggers;assembly=UiPath.Platform" xmlns:updf="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:uico="http://schemas.uipath.com/workflow/activities/contracts" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Framework_EnvoyerEmail" sap2010:Annotation.AnnotationText="Exercice 5 / 11 – Envoi SMTP générique (corps toujours HTML : les textes sont encodés par l'appelant, pièces jointes) : identifiant via GetCredential (demandé une seule fois par exécution), Retry Scope 2 × 5 s, redirection ModeTest ; mot de passe refusé par le serveur → identifiant oublié et BusinessRuleException explicite." VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
+    <x:Property Name="in_Destinataire" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Copie" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Objet" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Corps" Type="InArgument(x:String)"/>
+    <x:Property Name="in_PiecesJointes" Type="InArgument(s:String[])"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Workflow" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard2">
+    <If Condition="[in_Config Is Nothing]" DisplayName="If - in_Config absent ? (test du fichier seul)" sap2010:WorkflowViewState.IdRef="If_CfgGuard1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard1">
+          <ui:LogMessage DisplayName="Log Message - Config absente" Level="Warn" Message="[&quot;in_Config non fourni (exécution du fichier seul) : chargement de Config\Config.xlsx.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_CfgGuard1"/>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke InitConfig (exécution autonome)" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_CfgGuard1">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_CheminConfig">["Config\Config.xlsx"]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Sequence DisplayName="EnvoyerEmail" sap2010:WorkflowViewState.IdRef="Sequence_7">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="strTo"/>
+        <Variable x:TypeArguments="x:String" Name="strCc"/>
+        <Variable x:TypeArguments="x:String" Name="strObjet"/>
+        <Variable x:TypeArguments="x:String" Name="strUtilisateur"/>
+        <Variable x:TypeArguments="ss:SecureString" Name="secMotDePasse"/>
+      </Sequence.Variables>
+      <ui:LogMessage DisplayName="Log Message - Début" Level="Info" Message="[&quot;Préparation de l'e-mail : &quot; &amp; in_Objet]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+      <Assign DisplayName="Assign - Destinataire" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strTo]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_Destinataire]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Copie" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strCc]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[If(in_Copie, "")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Objet" sap2010:WorkflowViewState.IdRef="Assign_3">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strObjet]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_Objet]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[CBool(in_Config(&quot;ModeTest&quot;).ToString)]" DisplayName="If - ModeTest = True (tous les envois vers l'adresse de test)" sap2010:WorkflowViewState.IdRef="If_1">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+            <Assign DisplayName="Assign - Objet de test" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strObjet]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["[TEST → " &amp; in_Destinataire &amp; "] " &amp; in_Objet]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - Redirection vers l'adresse de test" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strTo]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config("MailDestinataireDG").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - Pas de copie en test" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strCc]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Private: Invoke GetCredential (SMTP)" UnSafe="False" WorkflowFileName="Framework\GetCredential.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="in_NomAsset">[in_Config("CredentialSMTP").ToString]</InArgument>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="out_Utilisateur">[strUtilisateur]</OutArgument>
+          <OutArgument x:TypeArguments="ss:SecureString" x:Key="out_MotDePasse">[secMotDePasse]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <TryCatch DisplayName="Try Catch - Envoi SMTP (mot de passe refusé = erreur métier)" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+        <TryCatch.Try>
+          <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <ui:RetryScope DisplayName="Retry Scope - Envoi SMTP (2 tentatives, 5 s)" NumberOfRetries="2" RetryInterval="00:00:05" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Action" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <usma:SendMail Bcc="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" AttachmentsCollection="[If(in_PiecesJointes, New String() {})]" Body="[in_Corps]" Cc="[strCc]" DisplayName="Send SMTP Mail Message (StartTLS 587)" Email="[strUtilisateur]" From="[strUtilisateur]" IsBodyHtml="True" Port="[CInt(in_Config(&quot;SMTPPort&quot;).ToString)]" SecureConnection="StartTls" SecurePassword="[secMotDePasse]" Server="[in_Config(&quot;SMTPServeur&quot;).ToString]" Subject="[strObjet]" To="[strTo]" sap2010:WorkflowViewState.IdRef="SendMail_1"/>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean"/>
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+            <ActivityAction x:TypeArguments="s:Exception">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:Exception" Name="exEnvoi"/>
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Catch Exception" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <If Condition="[New String() {&quot;5.7.8&quot;, &quot;5.7.9&quot;, &quot;Authentication&quot;, &quot;Application-specific password&quot;, &quot;Username and Password not accepted&quot;}.Any(Function(m) exEnvoi.Message.Contains(m))]" DisplayName="If - Erreur d'authentification ?" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                      <ui:LogMessage DisplayName="Log Message - Authentification refusée" Level="Error" Message="[&quot;Gmail refuse l'identifiant &quot; &amp; strUtilisateur &amp; &quot; : il sera redemandé au prochain envoi.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+                      <InvokeMethod DisplayName="Oublier l'identifiant mémorisé (Remove)" MethodName="Remove" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+                        <InvokeMethod.TargetObject>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[in_Config]</InArgument>
+                        </InvokeMethod.TargetObject>
+                        <InArgument x:TypeArguments="x:String">["__identifiant_" &amp; in_Config("CredentialSMTP").ToString]</InArgument>
+                      </InvokeMethod>
+                      <Throw DisplayName="Throw - Mot de passe d'application requis" Exception="[New BusinessRuleException(&quot;Gmail refuse le mot de passe de &quot; &amp; strUtilisateur &amp; &quot;. Utilisez un mot de passe d'application Google (Compte Google &gt; Sécurité &gt; Validation en 2 étapes &gt; Mots de passe des applications), pas le mot de passe habituel.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <Rethrow DisplayName="Rethrow - Autre erreur SMTP" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+                    </Sequence>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+      </TryCatch>
+      <ui:LogMessage DisplayName="Log Message - Envoyé" Level="Info" Message="[&quot;E-mail envoyé à &quot; &amp; strTo &amp; &quot; : &quot; &amp; strObjet]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+    </Sequence>
+  </Sequence>
+</Activity>

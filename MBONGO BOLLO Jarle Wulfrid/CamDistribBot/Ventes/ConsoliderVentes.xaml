@@ -1,0 +1,268 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:usma="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:uima="clr-namespace:UiPath.Mail.IMAP.Activities;assembly=UiPath.Mail.Activities" xmlns:uico="http://schemas.uipath.com/workflow/activities/contracts" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Ventes_ConsoliderVentes" sap2010:Annotation.AnnotationText="Exercice 3 – Agrégats par agence (LINQ), dtSynthese (Build Data Table), rapport Rapport_Ventes_AAAA-MM.xlsx (onglets Detail, Synthese, Rejets) et coloration des agences en alerte (bonus)." VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
+    <x:Property Name="in_dtVentes" Type="InArgument(sd:DataTable)"/>
+    <x:Property Name="in_dtRejets" Type="InArgument(sd:DataTable)"/>
+    <x:Property Name="in_dtAgences" Type="InArgument(sd:DataTable)"/>
+    <x:Property Name="in_Mois" Type="InArgument(x:String)"/>
+    <x:Property Name="out_dtSynthese" Type="OutArgument(sd:DataTable)"/>
+    <x:Property Name="out_CheminRapport" Type="OutArgument(x:String)"/>
+    <x:Property Name="out_CATotal" Type="OutArgument(x:Double)"/>
+    <x:Property Name="out_MeilleureAgence" Type="OutArgument(x:String)"/>
+    <x:Property Name="out_AgencesAlerte" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Workflow" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard2">
+    <If Condition="[in_Config Is Nothing]" DisplayName="If - in_Config absent ? (test du fichier seul)" sap2010:WorkflowViewState.IdRef="If_CfgGuard1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard1">
+          <ui:LogMessage DisplayName="Log Message - Config absente" Level="Warn" Message="[&quot;in_Config non fourni (exécution du fichier seul) : chargement de Config\Config.xlsx.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_CfgGuard1"/>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke InitConfig (exécution autonome)" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_CfgGuard1">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_CheminConfig">["Config\Config.xlsx"]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Sequence DisplayName="ConsoliderVentes" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:Double" Name="dblSeuil"/>
+        <Variable x:TypeArguments="scg:Dictionary(x:String, x:Double)" Name="dicCA"/>
+        <Variable x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Name="dicNb"/>
+        <Variable x:TypeArguments="x:Int32" Name="intIndex"/>
+      </Sequence.Variables>
+      <ui:LogMessage DisplayName="Log Message - Début" Level="Info" Message="[&quot;ConsoliderVentes - mois &quot; &amp; in_Mois]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+      <ui:BuildDataTable DataTable="[out_dtSynthese]" DisplayName="Build Data Table - dtSynthese" TableInfo="&lt;NewDataSet&gt;&#13;&#10;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#13;&#10;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;Synthese&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#13;&#10;      &lt;xs:complexType&gt;&#13;&#10;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#13;&#10;          &lt;xs:element name=&quot;Synthese&quot;&gt;&#13;&#10;            &lt;xs:complexType&gt;&#13;&#10;              &lt;xs:sequence&gt;&#13;&#10;                &lt;xs:element name=&quot;Agence&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;Responsable&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;NbVentes&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;CA&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;Objectif&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;TauxRealisation&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;Alerte&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;              &lt;/xs:sequence&gt;&#13;&#10;            &lt;/xs:complexType&gt;&#13;&#10;          &lt;/xs:element&gt;&#13;&#10;        &lt;/xs:choice&gt;&#13;&#10;      &lt;/xs:complexType&gt;&#13;&#10;    &lt;/xs:element&gt;&#13;&#10;  &lt;/xs:schema&gt;&#13;&#10;&lt;/NewDataSet&gt;" sap2010:WorkflowViewState.IdRef="BuildDataTable_1"/>
+      <Assign DisplayName="Assign - Seuil d'alerte (Config)" sap2010:WorkflowViewState.IdRef="Assign_5">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[dblSeuil]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[Double.Parse(in_Config("SeuilTauxRealisation").ToString.Replace(",", "."), CultureInfo.InvariantCulture)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - LINQ : CA par agence" sap2010:WorkflowViewState.IdRef="Assign_6">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Double)">[dicCA]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Double)">[(From r In in_dtVentes.AsEnumerable() Group r By ag = r("Agence").ToString Into grp = Group Select New Object() {ag, grp.Count, grp.Sum(Function(x) CDbl(x("Montant")))}).ToDictionary(Function(o) o(0).ToString, Function(o) CDbl(o(2)))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - LINQ : nombre de ventes par agence" sap2010:WorkflowViewState.IdRef="Assign_7">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[dicNb]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)">[in_dtVentes.AsEnumerable().GroupBy(Function(r) r("Agence").ToString).ToDictionary(Function(g) g.Key, Function(g) g.Count)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_dtAgences]" DisplayName="For Each Row - Une ligne par agence (ordre de l'onglet Agences)" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="ag"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Corps" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="strAgence"/>
+                <Variable x:TypeArguments="x:Double" Name="dblCA"/>
+                <Variable x:TypeArguments="x:Double" Name="dblObjectif"/>
+                <Variable x:TypeArguments="x:Double" Name="dblTaux"/>
+              </Sequence.Variables>
+              <Assign DisplayName="Assign - Agence" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[strAgence]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[ag("Agence").ToString]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - CA" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[dblCA]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[If(dicCA.ContainsKey(strAgence), dicCA(strAgence), 0)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Objectif" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[dblObjectif]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[CDbl(ag("Objectif_Mensuel_FCFA"))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Taux de réalisation" sap2010:WorkflowViewState.IdRef="Assign_4">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[dblTaux]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[If(dblObjectif = 0, 0, Math.Round(dblCA / dblObjectif, 4))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {strAgence, ag(&quot;Responsable&quot;).ToString, If(dicNb.ContainsKey(strAgence), dicNb(strAgence), 0), dblCA, dblObjectif, dblTaux, If(dblTaux &lt; dblSeuil, &quot;OUI&quot;, &quot;NON&quot;)}]" DataTable="[out_dtSynthese]" DisplayName="Add Data Row - Ligne de synthèse" sap2010:WorkflowViewState.IdRef="AddDataRow_1"/>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <Assign DisplayName="Assign - CA total" sap2010:WorkflowViewState.IdRef="Assign_8">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[out_CATotal]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[in_dtVentes.AsEnumerable().Sum(Function(r) CDbl(r("Montant")))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Meilleure agence" sap2010:WorkflowViewState.IdRef="Assign_9">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_MeilleureAgence]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[out_dtSynthese.AsEnumerable().OrderByDescending(Function(r) CDbl(r("CA"))).First()("Agence").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Agences en alerte" sap2010:WorkflowViewState.IdRef="Assign_10">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_AgencesAlerte]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[String.Join(", ", out_dtSynthese.AsEnumerable().Where(Function(r) r("Alerte").ToString = "OUI").Select(Function(r) r("Agence").ToString &amp; " (" &amp; CDbl(r("TauxRealisation")).ToString("P1", New CultureInfo("fr-FR")) &amp; ")"))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Chemin Rapport_Ventes_AAAA-MM.xlsx" sap2010:WorkflowViewState.IdRef="Assign_11">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_CheminRapport]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DossierSortie").ToString, "Rapport_Ventes_" &amp; in_Mois &amp; ".xlsx")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[File.Exists(out_CheminRapport)]" DisplayName="If - Rapport déjà présent ?" sap2010:WorkflowViewState.IdRef="If_2">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <InvokeMethod DisplayName="Supprimer l'ancienne version du rapport" MethodName="Delete" TargetType="si:File" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+              <InArgument x:TypeArguments="x:String">[out_CheminRapport]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:WriteRange AddHeaders="True" DataTable="[in_dtVentes]" DisplayName="Write Range Workbook - Detail" SheetName="[&quot;Detail&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminRapport]" sap2010:WorkflowViewState.IdRef="WriteRange_1"/>
+      <ui:WriteRange AddHeaders="True" DataTable="[out_dtSynthese]" DisplayName="Write Range Workbook - Synthese" SheetName="[&quot;Synthese&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminRapport]" sap2010:WorkflowViewState.IdRef="WriteRange_2"/>
+      <ui:WriteRange AddHeaders="True" DataTable="[in_dtRejets]" DisplayName="Write Range Workbook - Rejets" SheetName="[&quot;Rejets&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminRapport]" sap2010:WorkflowViewState.IdRef="WriteRange_3"/>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[intIndex]" DataTable="[out_dtSynthese]" DisplayName="For Each Row - Bonus : colorer les agences en alerte" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Corps" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <If Condition="[CurrentRow(&quot;Alerte&quot;).ToString = &quot;OUI&quot;]" DisplayName="If - Agence en alerte ?" sap2010:WorkflowViewState.IdRef="If_1">
+                <If.Then>
+                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                    <ui:SetRangeColor Color="[System.Drawing.Color.FromArgb(255, 199, 206)]" DisplayName="Set Range Color - Agence en alerte (rouge)" Range="[&quot;A&quot; &amp; (intIndex + 2).ToString &amp; &quot;:G&quot; &amp; (intIndex + 2).ToString]" SheetName="[&quot;Synthese&quot;]" WorkbookPath="[out_CheminRapport]" sap2010:WorkflowViewState.IdRef="SetRangeColor_1"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <ui:LogMessage DisplayName="Log Message - Fin" Level="Info" Message="[&quot;Rapport Excel écrit : &quot; &amp; out_CheminRapport &amp; &quot; | CA total = &quot; &amp; out_CATotal.ToString(&quot;N0&quot;, New CultureInfo(&quot;fr-FR&quot;)) &amp; &quot; FCFA&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+    </Sequence>
+  </Sequence>
+</Activity>

@@ -1,0 +1,208 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:usma="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:uima="clr-namespace:UiPath.Mail.IMAP.Activities;assembly=UiPath.Mail.Activities" xmlns:upt="clr-namespace:UiPath.Platform.Triggers;assembly=UiPath.Platform" xmlns:updf="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:uico="http://schemas.uipath.com/workflow/activities/contracts" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Evenements_RepondreDemandeRapport" sap2010:Annotation.AnnotationText="Exercice 8.b – Point d'entrée de l'Event Trigger « Email Received » (argument in_UiPathEventObjectId). Solution de repli IMAP : lit les e-mails non lus dont l'objet contient [RAPPORT] et ne répond qu'aux expéditeurs de l'onglet Agences." VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1">
+  <x:Members>
+    <x:Property Name="in_UiPathEventObjectId" Type="InArgument(x:String)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RepondreDemandeRapport" sap2010:WorkflowViewState.IdRef="Sequence_7">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="dicConfig"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtAgences"/>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="lstListeBlanche"/>
+      <Variable x:TypeArguments="x:String" Name="strDernierRapport"/>
+      <Variable x:TypeArguments="x:String" Name="strUtilisateur"/>
+      <Variable x:TypeArguments="ss:SecureString" Name="secMotDePasse"/>
+      <Variable x:TypeArguments="scg:List(snm:MailMessage)" Name="lstMails"/>
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début" Level="Info" Message="[&quot;RepondreDemandeRapport - événement &quot; &amp; If(String.IsNullOrEmpty(in_UiPathEventObjectId), &quot;(lancement manuel / IMAP)&quot;, in_UiPathEventObjectId)]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke InitConfig" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminConfig">["Config\Config.xlsx"]</InArgument>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[dicConfig]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtAgences]" DisplayName="Read Range Workbook - Agences (liste blanche)" SheetName="[&quot;Agences&quot;]" WorkbookPath="[dicConfig(&quot;CheminVentes&quot;).ToString]" sap2010:WorkflowViewState.IdRef="ReadRange_1"/>
+    <Assign DisplayName="Assign - Liste blanche des expéditeurs" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[lstListeBlanche]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[dtAgences.AsEnumerable().Select(Function(a) a("Email").ToString.Trim.ToLower).ToList]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign - Dernier rapport des ventes" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strDernierRapport]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Directory.GetFiles(dicConfig("DossierSortie").ToString, "Rapport_Ventes_*.xlsx").OrderByDescending(Function(f) File.GetLastWriteTime(f)).FirstOrDefault]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Private: Invoke GetCredential (boîte du robot)" UnSafe="False" WorkflowFileName="Framework\GetCredential.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NomAsset">[dicConfig("CredentialSMTP").ToString]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dicConfig]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_Utilisateur">[strUtilisateur]</OutArgument>
+        <OutArgument x:TypeArguments="ss:SecureString" x:Key="out_MotDePasse">[secMotDePasse]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:RetryScope DisplayName="Retry Scope - Lecture IMAP" NumberOfRetries="3" RetryInterval="00:00:05" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Action" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <uima:GetIMAPMailMessages FilterExpression="{x:Null}" FilterExpressionCharacterSet="{x:Null}" Password="{x:Null}" TimeoutMS="{x:Null}" DeleteMessages="False" DisplayName="Get IMAP Mail Messages (non lus)" Email="[strUtilisateur]" MailFolder="[&quot;INBOX&quot;]" MarkAsRead="True" Messages="[lstMails]" OnlyUnreadMessages="True" Port="[CInt(dicConfig(&quot;IMAPPort&quot;).ToString)]" SecureConnection="SslOnConnect" SecurePassword="[secMotDePasse]" Server="[dicConfig(&quot;IMAPServeur&quot;).ToString]" Top="30" sap2010:WorkflowViewState.IdRef="GetIMAPMailMessages_1"/>
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean"/>
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For Each - E-mails dont l'objet contient [RAPPORT]" Values="[lstMails.Where(Function(m) m.Subject IsNot Nothing AndAlso m.Subject.ToUpper.Contains(dicConfig(&quot;MotCleRapport&quot;).ToString.ToUpper))]" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="snm:MailMessage">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="snm:MailMessage" Name="mail"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Corps" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="strExpediteur"/>
+            </Sequence.Variables>
+            <Assign DisplayName="Assign - Expéditeur" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strExpediteur]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[mail.From.Address.Trim.ToLower]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[lstListeBlanche.Contains(strExpediteur)]" DisplayName="If - Expéditeur dans la liste blanche ?" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <If Condition="[String.IsNullOrEmpty(strDernierRapport)]" DisplayName="If - Rapport disponible ?" sap2010:WorkflowViewState.IdRef="If_1">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                        <ui:LogMessage DisplayName="Log Message - Pas de rapport" Level="Warn" Message="[&quot;Aucun rapport disponible pour &quot; &amp; strExpediteur]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke EnvoyerEmail - Réponse avec le rapport" UnSafe="False" WorkflowFileName="Framework\EnvoyerEmail.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dicConfig]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Destinataire">[strExpediteur]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Copie">[""]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Objet">["RE: " &amp; mail.Subject]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Corps">["&lt;p&gt;Bonjour,&lt;/p&gt;&lt;p&gt;Voici le dernier rapport des ventes : &lt;b&gt;" &amp; Path.GetFileName(strDernierRapport) &amp; "&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;CamDistrib-Bot&lt;/p&gt;"]</InArgument>
+                            <InArgument x:TypeArguments="s:String[]" x:Key="in_PiecesJointes">[New String() {strDernierRapport}.Concat(If(File.Exists(Path.ChangeExtension(strDernierRapport, ".txt")), New String() {Path.ChangeExtension(strDernierRapport, ".txt")}, New String() {})).ToArray]</InArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                        <ui:LogMessage DisplayName="Log Message - Réponse envoyée" Level="Info" Message="[&quot;Rapport renvoyé à &quot; &amp; strExpediteur]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <ui:LogMessage DisplayName="Log Message - Expéditeur refusé" Level="Warn" Message="[&quot;Demande [RAPPORT] ignorée : &quot; &amp; strExpediteur &amp; &quot; n'est pas dans la liste blanche (onglet Agences).&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <ui:LogMessage DisplayName="Log Message - Fin" Level="Info" Message="[&quot;RepondreDemandeRapport terminé (&quot; &amp; lstMails.Count.ToString &amp; &quot; e-mail(s) non lu(s) examiné(s)).&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_5"/>
+  </Sequence>
+</Activity>

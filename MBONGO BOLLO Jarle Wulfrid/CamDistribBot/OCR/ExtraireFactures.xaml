@@ -1,0 +1,284 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:usma="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:uima="clr-namespace:UiPath.Mail.IMAP.Activities;assembly=UiPath.Mail.Activities" xmlns:upt="clr-namespace:UiPath.Platform.Triggers;assembly=UiPath.Platform" xmlns:updf="clr-namespace:UiPath.PDF.Activities.PDF;assembly=UiPath.PDF.Activities" xmlns:uico="http://schemas.uipath.com/workflow/activities/contracts" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="OCR_ExtraireFactures" sap2010:Annotation.AnnotationText="Exercice 9 – PNG : OcrImage.xaml (Create PDF From Images puis Read PDF With OCR + Tesseract) ; PDF : OcrPdf.xaml (Read PDF Text, puis Read PDF With OCR si le texte est vide). Extraction par Regex (avec repli quand Tesseract sépare les colonnes), contrôle de TVA et écriture de Factures_Extraites.xlsx." VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Workflow" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard2">
+    <If Condition="[in_Config Is Nothing]" DisplayName="If - in_Config absent ? (test du fichier seul)" sap2010:WorkflowViewState.IdRef="If_CfgGuard1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard1">
+          <ui:LogMessage DisplayName="Log Message - Config absente" Level="Warn" Message="[&quot;in_Config non fourni (exécution du fichier seul) : chargement de Config\Config.xlsx.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_CfgGuard1"/>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke InitConfig (exécution autonome)" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_CfgGuard1">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_CheminConfig">["Config\Config.xlsx"]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Sequence DisplayName="ExtraireFactures" sap2010:WorkflowViewState.IdRef="Sequence_7">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:Double" Name="dblTauxTVA"/>
+        <Variable x:TypeArguments="sd:DataTable" Name="dtFactures"/>
+        <Variable x:TypeArguments="sd:DataTable" Name="dtTexteOCR"/>
+        <Variable x:TypeArguments="x:String" Name="strSortie"/>
+        <Variable x:TypeArguments="x:Int32" Name="intIndex"/>
+      </Sequence.Variables>
+      <ui:LogMessage DisplayName="Log Message - Début" Level="Info" Message="[&quot;ExtraireFactures - dossier &quot; &amp; in_Config(&quot;DossierFactures&quot;).ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+      <Assign DisplayName="Assign - Taux de TVA (Constants)" sap2010:WorkflowViewState.IdRef="Assign_9">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[dblTauxTVA]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[Double.Parse(in_Config("TVA").ToString.Replace(",", "."), CultureInfo.InvariantCulture)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:BuildDataTable DataTable="[dtFactures]" DisplayName="Build Data Table - dtFactures" TableInfo="&lt;NewDataSet&gt;&#13;&#10;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#13;&#10;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;Factures&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#13;&#10;      &lt;xs:complexType&gt;&#13;&#10;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#13;&#10;          &lt;xs:element name=&quot;Factures&quot;&gt;&#13;&#10;            &lt;xs:complexType&gt;&#13;&#10;              &lt;xs:sequence&gt;&#13;&#10;                &lt;xs:element name=&quot;Fichier&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;Fournisseur&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;NumFacture&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;DateFacture&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;TotalHT&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;TVA&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;NetTTC&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;              &lt;/xs:sequence&gt;&#13;&#10;            &lt;/xs:complexType&gt;&#13;&#10;          &lt;/xs:element&gt;&#13;&#10;        &lt;/xs:choice&gt;&#13;&#10;      &lt;/xs:complexType&gt;&#13;&#10;    &lt;/xs:element&gt;&#13;&#10;  &lt;/xs:schema&gt;&#13;&#10;&lt;/NewDataSet&gt;" sap2010:WorkflowViewState.IdRef="BuildDataTable_1"/>
+      <ui:BuildDataTable DataTable="[dtTexteOCR]" DisplayName="Build Data Table - dtTexteOCR" TableInfo="&lt;NewDataSet&gt;&#13;&#10;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#13;&#10;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TexteOCR&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#13;&#10;      &lt;xs:complexType&gt;&#13;&#10;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#13;&#10;          &lt;xs:element name=&quot;TexteOCR&quot;&gt;&#13;&#10;            &lt;xs:complexType&gt;&#13;&#10;              &lt;xs:sequence&gt;&#13;&#10;                &lt;xs:element name=&quot;Fichier&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;                &lt;xs:element name=&quot;TexteOCR&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#13;&#10;              &lt;/xs:sequence&gt;&#13;&#10;            &lt;/xs:complexType&gt;&#13;&#10;          &lt;/xs:element&gt;&#13;&#10;        &lt;/xs:choice&gt;&#13;&#10;      &lt;/xs:complexType&gt;&#13;&#10;    &lt;/xs:element&gt;&#13;&#10;  &lt;/xs:schema&gt;&#13;&#10;&lt;/NewDataSet&gt;" sap2010:WorkflowViewState.IdRef="BuildDataTable_2"/>
+      <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each File in Folder - *.png ; *.pdf" Values="[Directory.GetFiles(in_Config(&quot;DossierFactures&quot;).ToString).Where(Function(f) {&quot;.png&quot;, &quot;.pdf&quot;}.Contains(Path.GetExtension(f).ToLower)).OrderBy(Function(f) f)]" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+        <ui:ForEach.Body>
+          <ActivityAction x:TypeArguments="x:String">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:String" Name="strFichier"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Corps" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="strTexte"/>
+                <Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="colMontants"/>
+                <Variable x:TypeArguments="x:String" Name="strFournisseur"/>
+                <Variable x:TypeArguments="x:String" Name="strNumero"/>
+                <Variable x:TypeArguments="x:String" Name="strDate"/>
+                <Variable x:TypeArguments="x:Double" Name="dblHT"/>
+                <Variable x:TypeArguments="x:Double" Name="dblTVA"/>
+                <Variable x:TypeArguments="x:Double" Name="dblTTC"/>
+                <Variable x:TypeArguments="x:String" Name="strStatut"/>
+              </Sequence.Variables>
+              <ui:LogMessage DisplayName="Log Message - Fichier" Level="Info" Message="[&quot;OCR de &quot; &amp; Path.GetFileName(strFichier)]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+              <If Condition="[Path.GetExtension(strFichier).ToLower = &quot;.pdf&quot;]" DisplayName="If - PDF ?" sap2010:WorkflowViewState.IdRef="If_1">
+                <If.Then>
+                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke OcrPdf (Read PDF Text puis Read PDF With OCR)" UnSafe="False" WorkflowFileName="OCR\OcrPdf.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_Fichier">[strFichier]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_Langue">[in_Config("LangueOCR").ToString]</InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_Texte">[strTexte]</OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke OcrImage (Load Image + Tesseract OCR)" UnSafe="False" WorkflowFileName="OCR\OcrImage.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_Fichier">[strFichier]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_Langue">[in_Config("LangueOCR").ToString]</InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_Texte">[strTexte]</OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </Sequence>
+                </If.Else>
+              </If>
+              <Assign DisplayName="Assign - Tous les montants « … FCFA » (Regex.Matches)" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="scg:IEnumerable(str:Match)">[colMontants]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="scg:IEnumerable(str:Match)">[Regex.Matches(strTexte, "(\d{1,3}(?:[ \.]\d{3})+|\d+)\s*F\s?CFA", RegexOptions.IgnoreCase).Cast(Of Match)()]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Fournisseur (1re ligne utile)" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[strFournisseur]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[strTexte.Split({vbCr, vbLf}, StringSplitOptions.RemoveEmptyEntries).Select(Function(l) l.Trim).FirstOrDefault(Function(l) l.Length &gt; 2)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - N° facture" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[strNumero]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Regex.Match(strTexte, "(FAC-\d{4}-\d{4})", RegexOptions.IgnoreCase).Groups(1).Value]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Date" sap2010:WorkflowViewState.IdRef="Assign_4">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[strDate]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Regex.Match(strTexte, "Date\s*:?\s*(\d{2}/\d{2}/\d{4})", RegexOptions.IgnoreCase).Groups(1).Value]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Total HT" sap2010:WorkflowViewState.IdRef="Assign_5">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[dblHT]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[If(Regex.Match(strTexte, "Total\s*HT\s*:?[ \t]*(\d[\d \.]*\d)[ \t]*F", RegexOptions.IgnoreCase).Success, CDbl(Regex.Replace(Regex.Match(strTexte, "Total\s*HT\s*:?[ \t]*(\d[\d \.]*\d)[ \t]*F", RegexOptions.IgnoreCase).Groups(1).Value, "[^\d]", "")), If(colMontants.Count &gt; 0, CDbl(Regex.Replace(colMontants.ElementAt(0).Groups(1).Value, "[^\d]", "")), 0))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - TVA (repli : 2e montant)" sap2010:WorkflowViewState.IdRef="Assign_6">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[dblTVA]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[If(Regex.Match(strTexte, "TVA[^:\n]*:[ \t]*(\d[\d \.]*\d)[ \t]*F", RegexOptions.IgnoreCase).Success, CDbl(Regex.Replace(Regex.Match(strTexte, "TVA[^:\n]*:[ \t]*(\d[\d \.]*\d)[ \t]*F", RegexOptions.IgnoreCase).Groups(1).Value, "[^\d]", "")), If(colMontants.Count &gt; 1, CDbl(Regex.Replace(colMontants.ElementAt(1).Groups(1).Value, "[^\d]", "")), 0))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Net à payer TTC (repli : plus grand montant)" sap2010:WorkflowViewState.IdRef="Assign_7">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[dblTTC]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[If(Regex.Match(strTexte, "Net.{0,15}TTC[ \t]*:?[ \t]*(\d[\d \.]*\d)[ \t]*F", RegexOptions.IgnoreCase).Success, CDbl(Regex.Replace(Regex.Match(strTexte, "Net.{0,15}TTC[ \t]*:?[ \t]*(\d[\d \.]*\d)[ \t]*F", RegexOptions.IgnoreCase).Groups(1).Value, "[^\d]", "")), If(colMontants.Count &gt; 0, colMontants.Max(Function(m) CDbl(Regex.Replace(m.Groups(1).Value, "[^\d]", ""))), 0))]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Contrôle de cohérence (|TVA − HT×0,1925| ≤ 1 et |HT+TVA−TTC| ≤ 1)" sap2010:WorkflowViewState.IdRef="Assign_8">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[strStatut]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[If(dblHT &gt; 0 AndAlso Math.Abs(dblTVA - dblHT * dblTauxTVA) &lt;= 1 AndAlso Math.Abs(dblHT + dblTVA - dblTTC) &lt;= 1 AndAlso strNumero &lt;&gt; "" AndAlso strDate &lt;&gt; "", "OK", "À VÉRIFIER")]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {Path.GetFileName(strFichier), strFournisseur, strNumero, strDate, dblHT, dblTVA, dblTTC, strStatut}]" DataTable="[dtFactures]" DisplayName="Add Data Row - Facture extraite" sap2010:WorkflowViewState.IdRef="AddDataRow_1"/>
+              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {Path.GetFileName(strFichier), strTexte}]" DataTable="[dtTexteOCR]" DisplayName="Add Data Row - Texte OCR brut" sap2010:WorkflowViewState.IdRef="AddDataRow_2"/>
+              <ui:LogMessage DisplayName="Log Message - Résultat" Level="Info" Message="[Path.GetFileName(strFichier) &amp; &quot; : &quot; &amp; strNumero &amp; &quot; | HT &quot; &amp; dblHT.ToString &amp; &quot; | TVA &quot; &amp; dblTVA.ToString &amp; &quot; | TTC &quot; &amp; dblTTC.ToString &amp; &quot; → &quot; &amp; strStatut]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEach.Body>
+      </ui:ForEach>
+      <Assign DisplayName="Assign - Chemin de sortie" sap2010:WorkflowViewState.IdRef="Assign_10">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strSortie]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DossierSortie").ToString, "Factures_Extraites.xlsx")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[File.Exists(strSortie)]" DisplayName="If - Fichier existant ?" sap2010:WorkflowViewState.IdRef="If_3">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <InvokeMethod DisplayName="Supprimer le fichier existant" MethodName="Delete" TargetType="si:File" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+              <InArgument x:TypeArguments="x:String">[strSortie]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+      </If>
+      <ui:WriteRange AddHeaders="True" DataTable="[dtFactures]" DisplayName="Write Range Workbook - Factures" SheetName="[&quot;Factures&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[strSortie]" sap2010:WorkflowViewState.IdRef="WriteRange_1"/>
+      <ui:WriteRange AddHeaders="True" DataTable="[dtTexteOCR]" DisplayName="Write Range Workbook - Texte OCR brut" SheetName="[&quot;TexteOCR&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[strSortie]" sap2010:WorkflowViewState.IdRef="WriteRange_2"/>
+      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[intIndex]" DataTable="[dtFactures]" DisplayName="For Each Row - Colorer les factures à vérifier" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+        <ui:ForEachRow.Body>
+          <ActivityAction x:TypeArguments="sd:DataRow">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Corps" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <If Condition="[CurrentRow(&quot;Statut&quot;).ToString &lt;&gt; &quot;OK&quot;]" DisplayName="If - À vérifier ?" sap2010:WorkflowViewState.IdRef="If_2">
+                <If.Then>
+                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <ui:SetRangeColor Color="[System.Drawing.Color.FromArgb(255, 235, 156)]" DisplayName="Set Range Color - Facture à vérifier" Range="[&quot;A&quot; &amp; (intIndex + 2).ToString &amp; &quot;:H&quot; &amp; (intIndex + 2).ToString]" SheetName="[&quot;Factures&quot;]" WorkbookPath="[strSortie]" sap2010:WorkflowViewState.IdRef="SetRangeColor_1"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEachRow.Body>
+      </ui:ForEachRow>
+      <ui:LogMessage DisplayName="Log Message - Bilan" Level="Info" Message="[dtFactures.Rows.Count.ToString &amp; &quot; facture(s) traitée(s), &quot; &amp; dtFactures.AsEnumerable().Count(Function(r) r(&quot;Statut&quot;).ToString = &quot;OK&quot;).ToString &amp; &quot; cohérente(s). Fichier : &quot; &amp; strSortie]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+    </Sequence>
+  </Sequence>
+</Activity>

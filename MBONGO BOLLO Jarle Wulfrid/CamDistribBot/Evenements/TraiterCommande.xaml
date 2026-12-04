@@ -1,0 +1,322 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:usma="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:uima="clr-namespace:UiPath.Mail.IMAP.Activities;assembly=UiPath.Mail.Activities" xmlns:uico="http://schemas.uipath.com/workflow/activities/contracts" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="Evenements_TraiterCommande" sap2010:Annotation.AnnotationText="Exercice 8.a – Lit le bon (Retry Scope si fichier verrouillé), retrouve le client, statut BLOQUÉ si impayé ≥ SeuilRelance sinon ACCEPTÉ, écrit Accuse_&lt;NumCommande&gt;.txt, prévient le commercial et déplace le bon dans Traites." VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
+    <x:Property Name="in_CheminCommande" Type="InArgument(x:String)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.PDF.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Workflow" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard2">
+    <If Condition="[in_Config Is Nothing]" DisplayName="If - in_Config absent ? (test du fichier seul)" sap2010:WorkflowViewState.IdRef="If_CfgGuard1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_CfgGuard1">
+          <ui:LogMessage DisplayName="Log Message - Config absente" Level="Warn" Message="[&quot;in_Config non fourni (exécution du fichier seul) : chargement de Config\Config.xlsx.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_CfgGuard1"/>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke InitConfig (exécution autonome)" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_CfgGuard1">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_CheminConfig">["Config\Config.xlsx"]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Sequence DisplayName="TraiterCommande" sap2010:WorkflowViewState.IdRef="Sequence_7">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="sd:DataTable" Name="dtCommande"/>
+        <Variable x:TypeArguments="sd:DataTable" Name="dtClients"/>
+        <Variable x:TypeArguments="sd:DataRow" Name="drClient"/>
+        <Variable x:TypeArguments="x:String" Name="strNumCommande"/>
+        <Variable x:TypeArguments="x:String" Name="strCodeClient"/>
+        <Variable x:TypeArguments="x:String" Name="strRaisonSociale"/>
+        <Variable x:TypeArguments="x:Double" Default="[0]" Name="dblImpaye"/>
+        <Variable x:TypeArguments="x:Double" Name="dblSeuil"/>
+        <Variable x:TypeArguments="x:String" Name="strStatut"/>
+        <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="strMotif"/>
+        <Variable x:TypeArguments="x:String" Name="strLignes"/>
+        <Variable x:TypeArguments="x:String" Name="strAccuse"/>
+        <Variable x:TypeArguments="x:String" Name="strCheminAccuse"/>
+        <Variable x:TypeArguments="x:String" Name="strDossierTraites"/>
+      </Sequence.Variables>
+      <ui:LogMessage DisplayName="Log Message - Début" Level="Info" Message="[&quot;TraiterCommande - &quot; &amp; in_CheminCommande]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+      <ui:RetryScope DisplayName="Retry Scope - Lecture (fichier peut-être encore verrouillé par la copie)" NumberOfRetries="5" RetryInterval="00:00:02" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+        <ui:RetryScope.ActivityBody>
+          <ActivityAction>
+            <Sequence DisplayName="Action" sap2010:WorkflowViewState.IdRef="Sequence_1">
+              <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtCommande]" DisplayName="Read Range Workbook - Commande" SheetName="[&quot;Commande&quot;]" WorkbookPath="[in_CheminCommande]" sap2010:WorkflowViewState.IdRef="ReadRange_1"/>
+            </Sequence>
+          </ActivityAction>
+        </ui:RetryScope.ActivityBody>
+        <ui:RetryScope.Condition>
+          <ActivityFunc x:TypeArguments="x:Boolean"/>
+        </ui:RetryScope.Condition>
+      </ui:RetryScope>
+      <If Condition="[dtCommande.Rows.Count = 0]" DisplayName="If - Bon vide ?" sap2010:WorkflowViewState.IdRef="If_1">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Throw DisplayName="Throw - Bon vide" Exception="[New BusinessRuleException(&quot;Bon de commande vide : &quot; &amp; Path.GetFileName(in_CheminCommande))]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Assign - NumCommande" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strNumCommande]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[dtCommande.Rows(0)("NumCommande").ToString]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - CodeClient" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strCodeClient]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[dtCommande.Rows(0)("CodeClient").ToString.Trim]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtClients]" DisplayName="Read Range Workbook - Clients" SheetName="[&quot;Clients&quot;]" WorkbookPath="[in_Config(&quot;CheminClients&quot;).ToString]" sap2010:WorkflowViewState.IdRef="ReadRange_2"/>
+      <Assign DisplayName="Assign - Recherche du client" sap2010:WorkflowViewState.IdRef="Assign_3">
+        <Assign.To>
+          <OutArgument x:TypeArguments="sd:DataRow">[drClient]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="sd:DataRow">[dtClients.AsEnumerable().FirstOrDefault(Function(c) c("CodeClient").ToString.Equals(strCodeClient, StringComparison.OrdinalIgnoreCase))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Seuil (Config)" sap2010:WorkflowViewState.IdRef="Assign_4">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[dblSeuil]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[Double.Parse(in_Config("SeuilRelance").ToString, CultureInfo.InvariantCulture)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[drClient Is Nothing]" DisplayName="If - Client introuvable ?" sap2010:WorkflowViewState.IdRef="If_3">
+        <If.Then>
+          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <Assign DisplayName="Assign - Client inconnu" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strRaisonSociale]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["(client inconnu)"]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - BLOQUÉ" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strStatut]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["BLOQUÉ"]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - Motif" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strMotif]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["client absent de Clients.xlsx"]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Assign DisplayName="Assign - Raison sociale" sap2010:WorkflowViewState.IdRef="Assign_8">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strRaisonSociale]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[drClient("RaisonSociale").ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - Impayé" sap2010:WorkflowViewState.IdRef="Assign_9">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Double">[dblImpaye]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Double">[CDbl(drClient("MontantImpaye"))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[dblImpaye &gt;= dblSeuil]" DisplayName="If - Impayé &gt;= SeuilRelance ?" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Assign DisplayName="Assign - BLOQUÉ" sap2010:WorkflowViewState.IdRef="Assign_10">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strStatut]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">["BLOQUÉ"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign - Motif impayé" sap2010:WorkflowViewState.IdRef="Assign_11">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strMotif]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">["impayé supérieur ou égal au seuil de relance"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Assign DisplayName="Assign - ACCEPTÉ" sap2010:WorkflowViewState.IdRef="Assign_12">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strStatut]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">["ACCEPTÉ"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </If.Else>
+      </If>
+      <Assign DisplayName="Assign - Lignes de la commande" sap2010:WorkflowViewState.IdRef="Assign_13">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strLignes]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[String.Join(Environment.NewLine, dtCommande.AsEnumerable().Select(Function(r) "  - " &amp; r("Produit").ToString.PadRight(32) &amp; " x " &amp; r("Quantite").ToString.PadLeft(4) &amp; "   livraison souhaitée : " &amp; If(TypeOf r("DateLivraisonSouhaitee") Is DateTime, CDate(r("DateLivraisonSouhaitee")).ToString("dd/MM/yyyy"), r("DateLivraisonSouhaitee").ToString)))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Texte de l'accusé" sap2010:WorkflowViewState.IdRef="Assign_14">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strAccuse]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">["ACCUSÉ DE TRAITEMENT – BON DE COMMANDE " &amp; strNumCommande &amp; Environment.NewLine &amp; "Date de traitement : " &amp; Now.ToString("dd/MM/yyyy HH:mm") &amp; Environment.NewLine &amp; "Client             : " &amp; strCodeClient &amp; " – " &amp; strRaisonSociale &amp; Environment.NewLine &amp; "Impayé du client   : " &amp; dblImpaye.ToString("N0", New CultureInfo("fr-FR")) &amp; " FCFA (seuil " &amp; dblSeuil.ToString("N0", New CultureInfo("fr-FR")) &amp; " FCFA)" &amp; Environment.NewLine &amp; "Lignes             :" &amp; Environment.NewLine &amp; strLignes &amp; Environment.NewLine &amp; "STATUT             : " &amp; strStatut &amp; If(String.IsNullOrEmpty(strMotif), "", " (" &amp; strMotif &amp; ")")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Chemin Accuse_&lt;NumCommande&gt;.txt" sap2010:WorkflowViewState.IdRef="Assign_15">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strCheminAccuse]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DossierSortie").ToString, "Accuse_" &amp; strNumCommande &amp; ".txt")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:WriteTextFile DisplayName="Write Text File - Accusé" FileName="[strCheminAccuse]" Text="[strAccuse]" sap2010:WorkflowViewState.IdRef="WriteTextFile_1"/>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke EnvoyerEmail - Confirmation / blocage au commercial" UnSafe="False" WorkflowFileName="Framework\EnvoyerEmail.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Destinataire">[in_Config("MailCommercial").ToString]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Copie">[""]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Objet">["Commande " &amp; strNumCommande &amp; " – " &amp; strStatut &amp; " (" &amp; strCodeClient &amp; ")"]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Corps">["&lt;pre style=""font-family:Consolas,monospace;font-size:12px""&gt;" &amp; System.Net.WebUtility.HtmlEncode(strAccuse) &amp; "&lt;/pre&gt;"]</InArgument>
+          <InArgument x:TypeArguments="s:String[]" x:Key="in_PiecesJointes">[New String() {strCheminAccuse}]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <Assign DisplayName="Assign - Dossier Traites" sap2010:WorkflowViewState.IdRef="Assign_16">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[strDossierTraites]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[Path.Combine(Path.GetDirectoryName(in_CheminCommande), "Traites")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Traites (si absent)" Path="[strDossierTraites]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1"/>
+      <ui:MoveFile DisplayName="Move File - vers Traites" Destination="[Path.Combine(strDossierTraites, Path.GetFileName(in_CheminCommande))]" Overwrite="True" Path="[in_CheminCommande]" sap2010:WorkflowViewState.IdRef="MoveFile_1"/>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke EcrireJournal" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Etape">["8.a Commande " &amp; strNumCommande]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Statut">[strStatut]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="in_Detail">[strCodeClient &amp; " " &amp; strMotif]</InArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <ui:LogMessage DisplayName="Log Message - Fin" Level="Info" Message="[&quot;Commande &quot; &amp; strNumCommande &amp; &quot; (&quot; &amp; strCodeClient &amp; &quot;) : &quot; &amp; strStatut]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+    </Sequence>
+  </Sequence>
+</Activity>

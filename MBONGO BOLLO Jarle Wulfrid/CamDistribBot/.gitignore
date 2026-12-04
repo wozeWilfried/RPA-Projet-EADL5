@@ -1,0 +1,26 @@
+
+################################################################################
+# Added by UiPath Studio
+# Prevent caching and local artifacts from being committed
+################################################################################
+.local
+################################################################################
+# End of UiPath Studio common ignores
+################################################################################
+
+# Fichiers produits à l'exécution (le robot les recrée)
+Data/Output/*
+!Data/Output/_vide.txt
+Data/Temp/*
+!Data/Temp/_vide.txt
+Data/Input/Depot_Commandes/Traites/
+
+# Fichiers de verrouillage Office et système
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+
+# Paquets publiés et captures de débogage de Studio
+*.nupkg
+.screenshots/
