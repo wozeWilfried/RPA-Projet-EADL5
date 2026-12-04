@@ -1,0 +1,14 @@
+Framework/InitConfig.xaml|639314680129738172
+Framework/EcrireJournal.xaml|639317348981055991
+Ventes/LireVentes.xaml|639319934329482578
+Mail/EnvoyerRapport.xaml|639319918205353244
+Mail/RelancerClients.xaml|639317493874041614
+Rapports/GenererRapportTxt.xaml|639319932997109007
+Ventes/ConsoliderVentes.xaml|639319903369476797
+Main.xaml|639319948691914252
+Mail/EnvoyerMail.xaml|639319931235640977
+Web/ExtraireCatalogue.xaml|639319878230674218
+OCR/ExtraireFactures.xaml|639313714657276400
+Rapprochement/RapprocherMoMo.xaml|639313714876291514
+Evenements/TraiterCommande.xaml|639313714469396766
+Web/TesterConnexionHeroku.xaml|639319871274322856

@@ -1,0 +1,6 @@
+{
+  "Name": "CamDistribBot",
+  "ProjectType": "Process",
+  "Description": "TP Robuste",
+  "MainFile": "Main.xaml"
+}
