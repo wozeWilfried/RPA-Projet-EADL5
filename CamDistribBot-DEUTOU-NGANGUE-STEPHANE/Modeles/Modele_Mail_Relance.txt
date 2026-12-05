@@ -1,9 +1,0 @@
-Objet : Relance – facture impayée {CodeClient}
-
-Bonjour {RaisonSociale},
-
-Sauf erreur de notre part, un montant de {MontantImpaye} FCFA reste impayé depuis le {DateEcheance}.
-Nous vous remercions de bien vouloir régulariser votre situation par virement, Orange Money ou MTN MoMo.
-
-Cordialement,
-Service Recouvrement – CamDistrib SA, Ebolowa
