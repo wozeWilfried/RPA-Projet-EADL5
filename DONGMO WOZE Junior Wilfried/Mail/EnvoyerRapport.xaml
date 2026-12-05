@@ -46,6 +46,9 @@
       <Variable x:TypeArguments="x:String" Name="utilisateurSMTP" />
       <Variable x:TypeArguments="x:String" Name="html" />
       <Variable x:TypeArguments="x:String" Name="destinataire" />
+      <Variable x:TypeArguments="x:String" Name="resultatEnvoi" />
+      <Variable x:TypeArguments="ss:SecureString" Name="motDePasseSMTP" />
+      <Variable x:TypeArguments="x:String" Name="motDePasseTexte" />
       <Variable x:TypeArguments="x:String" Name="meilleureAgence" />
       <Variable x:TypeArguments="x:String" Name="agencesAlerte" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtSynLocal" />
@@ -249,23 +252,43 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:CreateDirectory>
-          <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write Text File  -  e-mail simulé" sap:VirtualizedContainerService.HintSize="650,48" sap2010:WorkflowViewState.IdRef="WriteTextFile_2">
-            <ui:WriteTextFile.FileName>
-              <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_42">cfg["DossierSortie"].ToString().Replace("\\", "/") + "/Emails_Simules/Rapport_" + in_Mois + ".txt"</CSharpValue>
-              </InArgument>
-            </ui:WriteTextFile.FileName>
-            <ui:WriteTextFile.Text>
-              <InArgument x:TypeArguments="x:String">
-                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">"To: " + destinataire + Environment.NewLine + "Cc: " + cfg["MailCopie"].ToString() + Environment.NewLine + "Subject: [RAPPORT] Ventes CamDistrib - " + in_Mois + Environment.NewLine + "Pièces jointes: " + in_CheminExcel + "; " + in_CheminTxt + Environment.NewLine + Environment.NewLine + html</CSharpValue>
-              </InArgument>
-            </ui:WriteTextFile.Text>
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
+          <ui:WriteTextFile DisplayName="Write Text File — corps HTML" sap2010:WorkflowViewState.IdRef="WriteTextFile_4">
+            <ui:WriteTextFile.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_45">System.IO.Path.Combine(System.Environment.CurrentDirectory, "Data", "Temp", "mail_rapport.html")</CSharpValue></InArgument></ui:WriteTextFile.FileName>
+            <ui:WriteTextFile.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_46">html</CSharpValue></InArgument></ui:WriteTextFile.Text>
           </ui:WriteTextFile>
+          <ui:GetRobotCredential TimeoutMS="{x:Null}" CacheStrategy="None" DisplayName="Get Robot Credential — CamDistrib_SMTP" sap2010:WorkflowViewState.IdRef="GetRobotCredential_2">
+            <ui:GetRobotCredential.FolderPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_47">"Shared"</CSharpValue></InArgument></ui:GetRobotCredential.FolderPath>
+            <ui:GetRobotCredential.AssetName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_48">cfg["CredentialSMTP"].ToString()</CSharpValue></InArgument></ui:GetRobotCredential.AssetName>
+            <ui:GetRobotCredential.Username><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_47">utilisateurSMTP</CSharpReference></OutArgument></ui:GetRobotCredential.Username>
+            <ui:GetRobotCredential.Password><OutArgument x:TypeArguments="ss:SecureString"><CSharpReference x:TypeArguments="ss:SecureString" sap2010:WorkflowViewState.IdRef="CSharpReference`1_48">motDePasseSMTP</CSharpReference></OutArgument></ui:GetRobotCredential.Password>
+          </ui:GetRobotCredential>
+          <Assign DisplayName="Assign — mot de passe SMTP" sap2010:WorkflowViewState.IdRef="Assign_60">
+            <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_49">motDePasseTexte</CSharpReference></OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_49">new System.Net.NetworkCredential("", motDePasseSMTP).Password</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Language="CSharp" DisplayName="Invoke Code — envoi SMTP via sender Python" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+            <ui:InvokeCode.Code><![CDATA[var q = ((char)34).ToString();
+var root = System.Environment.CurrentDirectory;
+var jsonPath = System.IO.Path.Combine(root, "Data", "Temp", "mail_rapport.json");
+var corps = System.IO.Path.Combine(root, "Data", "Temp", "mail_rapport.html");
+var pj1 = cheminExcel;
+var pj2 = cheminTxt;
+var ligne = "{" + q + "user" + q + ":" + q + utilisateurSMTP + q + "," + q + "password" + q + ":" + q + motDePasseTexte + q + "," + q + "to" + q + ":" + q + destinataire + q + "," + q + "subject" + q + ":" + q + "[RAPPORT] Ventes CamDistrib " + in_Mois + q + "," + q + "body_file" + q + ":" + q + corps + q + "," + q + "attachments" + q + ":[" + q + pj1 + q + "," + q + pj2 + q + "]}";
+System.IO.File.WriteAllText(jsonPath, ligne);
+var psi = new System.Diagnostics.ProcessStartInfo("python3", System.IO.Path.Combine(root, "Tools", "send_mail.py") + " " + q + jsonPath + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+var proc = System.Diagnostics.Process.Start(psi);
+resultatEnvoi = proc.StandardOutput.ReadToEnd();
+proc.WaitForExit();]]></ui:InvokeCode.Code>
+            <ui:InvokeCode.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+              <InArgument x:Key="utilisateurSMTP" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_50">utilisateurSMTP</CSharpValue></InArgument>
+              <InArgument x:Key="motDePasseTexte" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">motDePasseTexte</CSharpValue></InArgument>
+              <InArgument x:Key="destinataire" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">destinataire</CSharpValue></InArgument>
+              <InArgument x:Key="cheminExcel" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_53">in_CheminExcel</CSharpValue></InArgument>
+              <InArgument x:Key="cheminTxt" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_54">in_CheminTxt</CSharpValue></InArgument>
+              <InArgument x:Key="in_Mois" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_55">in_Mois</CSharpValue></InArgument>
+              <OutArgument x:Key="resultatEnvoi" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_50">resultatEnvoi</CSharpReference></OutArgument>
+            </scg:Dictionary></ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
         </Sequence>
       </If.Then>
       <If.Else>

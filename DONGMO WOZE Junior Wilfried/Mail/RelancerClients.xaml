@@ -47,6 +47,7 @@
       <Variable x:TypeArguments="x:String" Name="motDePasseTexte" />
       <Variable x:TypeArguments="x:String" Name="destinataire" />
       <Variable x:TypeArguments="x:Int32" Name="nbRelances" />
+      <Variable x:TypeArguments="x:String" Name="resultatRelances" />
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="cfg" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -262,6 +263,16 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" CacheStrategy="None" DisplayName="Get Robot Credential — CamDistrib_SMTP" sap2010:WorkflowViewState.IdRef="GetRobotCredential_3">
+      <ui:GetRobotCredential.FolderPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_60">"Shared"</CSharpValue></InArgument></ui:GetRobotCredential.FolderPath>
+      <ui:GetRobotCredential.AssetName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">cfg["CredentialSMTP"].ToString()</CSharpValue></InArgument></ui:GetRobotCredential.AssetName>
+      <ui:GetRobotCredential.Username><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_60">utilisateurSMTP</CSharpReference></OutArgument></ui:GetRobotCredential.Username>
+      <ui:GetRobotCredential.Password><OutArgument x:TypeArguments="ss:SecureString"><CSharpReference x:TypeArguments="ss:SecureString" sap2010:WorkflowViewState.IdRef="CSharpReference`1_61">motDePasseSMTP</CSharpReference></OutArgument></ui:GetRobotCredential.Password>
+    </ui:GetRobotCredential>
+    <Assign DisplayName="Assign — mot de passe SMTP" sap2010:WorkflowViewState.IdRef="Assign_60">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_62">motDePasseTexte</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_62">new System.Net.NetworkCredential("", motDePasseSMTP).Password</CSharpValue></InArgument></Assign.Value>
+    </Assign>
     <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For Each Row  -  clients à relancer" sap:VirtualizedContainerService.HintSize="710,564" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
@@ -448,6 +459,27 @@
         </InArgument>
       </ui:ForEachRow.DataTable>
     </ui:ForEachRow>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Language="CSharp" DisplayName="Invoke Code — envoi relances via sender Python" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+      <ui:InvokeCode.Code><![CDATA[var q = ((char)34).ToString();
+var root = System.Environment.CurrentDirectory;
+var dossier = System.IO.Path.Combine(root, "Data", "Output", "Emails_Simules");
+var corps = System.IO.Path.Combine(root, "Data", "Temp", "mail_relances.txt");
+var texte = "Bonjour,;";
+foreach (var f in System.IO.Directory.GetFiles(dossier, "Relance_*.txt")) { texte += System.IO.File.ReadAllText(f) + ";;"; }
+System.IO.File.WriteAllText(corps, texte);
+var jsonPath = System.IO.Path.Combine(root, "Data", "Temp", "mail_relances.json");
+var ligne = "{" + q + "user" + q + ":" + q + utilisateurSMTP + q + "," + q + "password" + q + ":" + q + motDePasseTexte + q + "," + q + "to" + q + ":" + q + utilisateurSMTP + q + "," + q + "subject" + q + ":" + q + "CamDistrib — relances clients" + q + "," + q + "body_file" + q + ":" + q + corps + q + "," + q + "attachments" + q + ":[]}";
+System.IO.File.WriteAllText(jsonPath, ligne);
+var psi = new System.Diagnostics.ProcessStartInfo("python3", System.IO.Path.Combine(root, "Tools", "send_mail.py") + " " + q + jsonPath + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+var proc = System.Diagnostics.Process.Start(psi);
+resultatRelances = proc.StandardOutput.ReadToEnd();
+proc.WaitForExit();]]></ui:InvokeCode.Code>
+      <ui:InvokeCode.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+        <InArgument x:Key="utilisateurSMTP" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_63">utilisateurSMTP</CSharpValue></InArgument>
+        <InArgument x:Key="motDePasseTexte" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_64">motDePasseTexte</CSharpValue></InArgument>
+        <OutArgument x:Key="resultatRelances" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_63">resultatRelances</CSharpReference></OutArgument>
+      </scg:Dictionary></ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
     <ui:WriteRange StartingCell="{x:Null}" DisplayName="Write Range  -  Relances" sap:VirtualizedContainerService.HintSize="710,48" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Relances">
       <ui:WriteRange.DataTable>
         <InArgument x:TypeArguments="sd:DataTable">
