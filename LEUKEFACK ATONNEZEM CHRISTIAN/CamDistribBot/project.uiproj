@@ -1,0 +1,6 @@
+{
+  "Name": "CamDistribBot",
+  "ProjectType": "Process",
+  "Description": "Automatisation des processus CamDistrib SA (CamDistrib-Bot)",
+  "MainFile": "Main.xaml"
+}

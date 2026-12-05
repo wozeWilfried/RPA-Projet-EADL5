@@ -1,0 +1,554 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Mode" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Main_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Orchestrateur CamDistrib-Bot" sap:VirtualizedContainerService.HintSize="500,800" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="dictConfig" />
+      <Variable x:TypeArguments="x:String" Name="modeExecution" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableVentesValides" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableLignesRejetees" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableSyntheseAgences" />
+      <Variable x:TypeArguments="x:String" Name="fichierRapportExcel" />
+      <Variable x:TypeArguments="x:String" Name="fichierRapportTexte" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableRelancesClients" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableCatalogueWeb" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableFacturesOcr" />
+      <Variable x:TypeArguments="sd:DataTable" Name="tableEcartsMoMo" />
+      <Variable x:TypeArguments="x:Int32" Name="totalElementsFile" />
+      <Variable x:TypeArguments="x:String" Name="repertoireErreurs" />
+      <Variable x:TypeArguments="x:String" Name="cheminCaptureEcran" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Déterminer mode d'exécution" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[modeExecution]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_Mode), "TOUT", in_Mode.Trim.ToUpper())]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddLogFields DisplayName="Enrichir contexte des journaux" sap2010:WorkflowViewState.IdRef="AddLogFields_1">
+      <ui:AddLogFields.Fields>
+        <InArgument x:TypeArguments="x:String" x:Key="Robot">"CamDistrib-Bot"</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="ModeExecution">[modeExecution]</InArgument>
+      </ui:AddLogFields.Fields>
+    </ui:AddLogFields>
+    <ui:LogMessage DisplayName="Journaliser démarrage orchestrateur" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Lancement de CamDistrib-Bot (mode=&quot; &amp; modeExecution &amp; &quot;)...&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Charger configuration globale" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Framework\ChargerConfig.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[dictConfig]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Afficher UrlBoutique issue de Config" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;URL boutique configurée : &quot; &amp; dictConfig(&quot;UrlBoutique&quot;).ToString]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer chargement configuration" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ChargerConfig</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">OK</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Définir dossier captures d'erreurs" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[repertoireErreurs]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, dictConfig("DossierSortie").ToString, "Erreurs")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[modeExecution = &quot;TOUT&quot; OrElse modeExecution = &quot;VENTES&quot;]" DisplayName="Chaîne Ventes, Synthèse et Diffusion DG" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <TryCatch DisplayName="Superviser chaîne Ventes et Rapports" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <TryCatch.Try>
+            <Sequence DisplayName="Exécuter traitement mensuel des ventes" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Nettoyer et valider ventes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Ventes\ChargerEtNettoyerVentes.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_CheminFichierVentes">[dictConfig("CheminVentes").ToString]</InArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableVentesValides">[tableVentesValides]</OutArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableRejets">[tableLignesRejetees]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape ChargerEtNettoyerVentes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ChargerEtNettoyerVentes</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["OK (" &amp; tableVentesValides.Rows.Count.ToString &amp; " valides, " &amp; tableLignesRejetees.Rows.Count.ToString &amp; " rejets)"]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Consolider ventes et générer classeur" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Ventes\AgregerVentesExcel.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_CheminFichierVentes">[dictConfig("CheminVentes").ToString]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_TableVentes">[tableVentesValides]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_TableRejets">[tableLignesRejetees]</InArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableSynthese">[tableSyntheseAgences]</OutArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapportExcel">[fichierRapportExcel]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape AgregerVentesExcel" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">AgregerVentesExcel</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">OK</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Produire rapport TXT" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Rapports\RedigerRapportTexte.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_TableSynthese">[tableSyntheseAgences]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_TableVentes">[tableVentesValides]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_TableRejets">[tableLignesRejetees]</InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapportTxt">[fichierRapportTexte]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape RedigerRapportTexte" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">RedigerRapportTexte</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">OK</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Diffuser rapport à la Direction" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Mail\DiffuserRapportDirection.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_CheminExcel">[fichierRapportExcel]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_CheminTexte">[fichierRapportTexte]</InArgument>
+                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_TableSynthese">[tableSyntheseAgences]</InArgument>
+                  <InArgument x:TypeArguments="x:Int32" x:Key="in_TotalVentes">[tableVentesValides.Rows.Count]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape DiffuserRapportDirection" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">DiffuserRapportDirection</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">OK</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+              <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="errMetier" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter anomalie métier Ventes" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <ui:LogMessage DisplayName="Avertir exception métier Ventes" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Règle métier déclenchée (Ventes) : &quot; &amp; errMetier.Message]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer BRE Ventes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">Chaîne Ventes</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["BRE : " &amp; errMetier.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="errSys" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter défaillance système Ventes" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <ui:LogMessage DisplayName="Journaliser erreur système Ventes" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Défaillance technique (Ventes) : &quot; &amp; errSys.Message]" />
+                  <ui:CreateDirectory Output="{x:Null}" ContinueOnError="True" DisplayName="Préparer répertoire Erreurs" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[repertoireErreurs]" />
+                  <Assign DisplayName="Nommer capture écran Ventes" sap2010:WorkflowViewState.IdRef="Assign_3">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[cheminCaptureEcran]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[Path.Combine(repertoireErreurs, "Erreur_Ventes_" &amp; Now.ToString("yyyyMMdd_HHmmss") &amp; ".png")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <uix:NTakeScreenshot ContinueOnError="True" DisplayName="Capturer écran lors d'erreur Ventes" FileName="[cheminCaptureEcran]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" IsDesktop="True" Version="V5" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer erreur technique Ventes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">Chaîne Ventes</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["ERREUR : " &amp; errSys.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                  <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" Port="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" Server="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[&quot;Incident système détecté sur la chaîne Ventes :&quot; &amp; Environment.NewLine &amp; errSys.ToString]" ConnectionId="e75f57db-888f-48a3-88be-be07854e124e" ConnectionMode="IntegrationService" ContinueOnError="True" CreatedAfterSolutionSupport="True" DisplayName="Notifier administrateur erreur Ventes" EnableSSL="True" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" SecureConnection="Auto" Subject="[CamDistrib-Bot] ERREUR SYSTÈME — Pipeline Ventes" To="[dictConfig(&quot;MailDestinataireDG&quot;).ToString]" UseISConnection="True" UseRichTextEditor="False">
+                    <ui:SendMail.AttachmentsBackup>
+                      <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </ui:SendMail.AttachmentsBackup>
+                    <ui:SendMail.ConnectionDetailsBackupSlot>
+                      <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="IntegrationService">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </ui:SendMail.ConnectionDetailsBackupSlot>
+                    <ui:SendMail.Files>
+                      <scg:List x:TypeArguments="InArgument(x:String)" Capacity="1">
+                        <InArgument x:TypeArguments="x:String">[cheminCaptureEcran]</InArgument>
+                      </scg:List>
+                    </ui:SendMail.Files>
+                  </ui:SendMail>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[modeExecution = &quot;TOUT&quot; OrElse modeExecution = &quot;RELANCE&quot;]" DisplayName="Campagne de relances impayés" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <TryCatch DisplayName="Superviser relances clients" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+          <TryCatch.Try>
+            <Sequence DisplayName="Exécuter relances impayés" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Exécuter RelancerClientsImpayes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Mail\RelancerClientsImpayes.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableRelances">[tableRelancesClients]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape RelancerClientsImpayes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">RelancerClientsImpayes</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["OK (" &amp; tableRelancesClients.Rows.Count.ToString &amp; " relances)"]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+              <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="errMetier" />
+                </ActivityAction.Argument>
+                <ui:LogMessage DisplayName="Avertir exception métier Relances" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;Règle métier (Relances) : &quot; &amp; errMetier.Message]" />
+              </ActivityAction>
+            </Catch>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="errSys" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter erreur système Relances" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <ui:LogMessage DisplayName="Journaliser erreur système Relances" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[&quot;Défaillance technique (Relances) : &quot; &amp; errSys.Message]" />
+                  <ui:CreateDirectory Output="{x:Null}" ContinueOnError="True" DisplayName="Préparer répertoire Erreurs Relances" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Path="[repertoireErreurs]" />
+                  <Assign DisplayName="Nommer capture écran Relances" sap2010:WorkflowViewState.IdRef="Assign_4">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[cheminCaptureEcran]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[Path.Combine(repertoireErreurs, "Erreur_Relances_" &amp; Now.ToString("yyyyMMdd_HHmmss") &amp; ".png")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <uix:NTakeScreenshot ContinueOnError="True" DisplayName="Capturer écran erreur Relances" FileName="[cheminCaptureEcran]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_2" IsDesktop="True" Version="V5" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer erreur technique Relances" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">RelancerClientsImpayes</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["ERREUR : " &amp; errSys.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[modeExecution = &quot;TOUT&quot; OrElse modeExecution = &quot;WEB&quot;]" DisplayName="Veille Web et test d'authentification" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <TryCatch DisplayName="Superviser automatisations Web" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+          <TryCatch.Try>
+            <Sequence DisplayName="Exécuter workflows Web" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Extraire catalogue concurrent" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_16" UnSafe="False" WorkflowFileName="web\ScraperCatalogueBoutique.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableCatalogue">[tableCatalogueWeb]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape ScraperCatalogueBoutique" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_17" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ScraperCatalogueBoutique</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["OK (" &amp; tableCatalogueWeb.Rows.Count.ToString &amp; " produits)"]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Vérifier gestion échec connexion" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_18" UnSafe="False" WorkflowFileName="web\VerifierAuthentification.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape VerifierAuthentification" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_19" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">VerifierAuthentification</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">OK</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_5">
+              <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="errMetier" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter anomalie métier Web" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <ui:LogMessage DisplayName="Avertir exception métier Web" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[&quot;Règle métier (Web) : &quot; &amp; errMetier.Message]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer BRE Web" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_20" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">Web</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["BRE : " &amp; errMetier.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="errSys" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter erreur système Web" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <ui:LogMessage DisplayName="Journaliser erreur système Web" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Error" Message="[&quot;Défaillance technique (Web) : &quot; &amp; errSys.Message]" />
+                  <ui:CreateDirectory Output="{x:Null}" ContinueOnError="True" DisplayName="Préparer répertoire Erreurs Web" sap2010:WorkflowViewState.IdRef="CreateDirectory_3" Path="[repertoireErreurs]" />
+                  <Assign DisplayName="Nommer capture écran Web" sap2010:WorkflowViewState.IdRef="Assign_5">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[cheminCaptureEcran]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[Path.Combine(repertoireErreurs, "Erreur_Web_" &amp; Now.ToString("yyyyMMdd_HHmmss") &amp; ".png")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <uix:NTakeScreenshot ContinueOnError="True" DisplayName="Capturer écran erreur Web" FileName="[cheminCaptureEcran]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_3" IsDesktop="True" Version="V5" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer erreur technique Web" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">Web</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["ERREUR : " &amp; errSys.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[modeExecution = &quot;TOUT&quot; OrElse modeExecution = &quot;OCR&quot;]" DisplayName="Numérisation OCR factures fournisseurs" sap2010:WorkflowViewState.IdRef="If_4">
+      <If.Then>
+        <TryCatch DisplayName="Superviser extraction OCR" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+          <TryCatch.Try>
+            <Sequence DisplayName="Exécuter OCR factures" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Extraire données factures scannées" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="OCR\ExtraireDonneesFactures.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableFactures">[tableFacturesOcr]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape ExtraireDonneesFactures" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_23" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ExtraireDonneesFactures</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["OK (" &amp; tableFacturesOcr.Rows.Count.ToString &amp; " factures)"]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="errSys" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter erreur système OCR" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <ui:LogMessage DisplayName="Journaliser erreur système OCR" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Error" Message="[&quot;Défaillance technique (OCR) : &quot; &amp; errSys.Message]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer erreur technique OCR" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ExtraireDonneesFactures</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["ERREUR : " &amp; errSys.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[modeExecution = &quot;TOUT&quot; OrElse modeExecution = &quot;MOMO&quot;]" DisplayName="Rapprochement paiements Mobile Money" sap2010:WorkflowViewState.IdRef="If_5">
+      <If.Then>
+        <TryCatch DisplayName="Superviser rapprochement MoMo" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+          <TryCatch.Try>
+            <Sequence DisplayName="Exécuter réconciliation MoMo" sap2010:WorkflowViewState.IdRef="Sequence_12">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Réconcilier paiements MoMo" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_25" UnSafe="False" WorkflowFileName="Rapprochement\ReconcilierPaiementsMoMo.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_TableAnomalies">[tableEcartsMoMo]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer étape ReconcilierPaiementsMoMo" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_26" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ReconcilierPaiementsMoMo</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["OK (" &amp; tableEcartsMoMo.Rows.Count.ToString &amp; " anomalies)"]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_8">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="errSys" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Traiter erreur système MoMo" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                  <ui:LogMessage DisplayName="Journaliser erreur système MoMo" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Error" Message="[&quot;Défaillance technique (MoMo) : &quot; &amp; errSys.Message]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Tracer erreur technique MoMo" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_27" UnSafe="False" WorkflowFileName="Framework\EcrireJournal.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">ReconcilierPaiementsMoMo</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Resultat">["ERREUR : " &amp; errSys.Message]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[modeExecution = &quot;DISPATCHER&quot;]" DisplayName="Alimentation file Orchestrator Relances" sap2010:WorkflowViewState.IdRef="If_6">
+      <If.Then>
+        <TryCatch DisplayName="Superviser Dispatcher file" sap2010:WorkflowViewState.IdRef="TryCatch_6">
+          <TryCatch.Try>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Alimenter file CamDistrib_Relances" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_28" UnSafe="False" WorkflowFileName="Dispatcher\AlimenterFileRelances.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[dictConfig]</InArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_NbElementsAjoutes">[totalElementsFile]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_9">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="errSys" />
+                </ActivityAction.Argument>
+                <ui:LogMessage DisplayName="Journaliser erreur Dispatcher" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Error" Message="[&quot;Erreur AlimenterFileRelances : &quot; &amp; errSys.Message]" />
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <ui:RemoveLogFields DisplayName="Nettoyer champs de log personnalisés" sap2010:WorkflowViewState.IdRef="RemoveLogFields_1">
+      <ui:RemoveLogFields.Fields>
+        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="4">
+          <InArgument x:TypeArguments="x:String">Robot</InArgument>
+          <InArgument x:TypeArguments="x:String">ModeExecution</InArgument>
+        </scg:List>
+      </ui:RemoveLogFields.Fields>
+    </ui:RemoveLogFields>
+    <ui:LogMessage DisplayName="Journaliser fin exécution orchestrateur" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Exécution CamDistrib-Bot clôturée (mode=&quot; &amp; modeExecution &amp; &quot;).&quot;]" />
+  </Sequence>
+</Activity>

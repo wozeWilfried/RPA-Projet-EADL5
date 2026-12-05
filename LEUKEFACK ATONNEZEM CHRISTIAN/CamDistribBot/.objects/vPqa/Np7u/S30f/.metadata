@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge Swag Labs",
+  "Type": "Screen",
+  "Id": "S30fKzokTE6V2TsH9v7xbQ",
+  "Reference": "1H6WAZhES0KMsCkMVktxQQ/S30fKzokTE6V2TsH9v7xbQ",
+  "ParentRef": "1H6WAZhES0KMsCkMVktxQQ/Np7uKAtg3ki3o40vY-2Qpw",
+  "Created": "2026-12-05T13:17:57.1269768Z",
+  "Updated": "2026-12-05T13:17:57.1269768Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
