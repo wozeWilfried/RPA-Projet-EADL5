@@ -1,0 +1,79 @@
+﻿2026-12-01 16:14:12 | OK                        | TEST
+2026-12-04 04:48:52 | Your password is invalid! | ConnexionHeroku
+2026-12-04 04:48:59 | You logged into a secure area! | ConnexionHeroku
+2026-12-04 14:37:28 | InitConfig                | OK
+2026-12-04 14:37:39 | LireVentes                | OK
+2026-12-04 14:44:03 | InitConfig                | OK
+2026-12-04 14:44:13 | LireVentes                | OK
+2026-12-04 14:50:16 | InitConfig                | OK
+2026-12-04 14:50:26 | LireVentes                | OK
+2026-12-04 14:57:34 | InitConfig                | OK
+2026-12-04 14:57:44 | LireVentes                | OK
+2026-12-04 15:04:32 | InitConfig                | OK
+2026-12-04 15:04:43 | LireVentes                | OK
+2026-12-04 15:08:10 | InitConfig                | OK
+2026-12-04 15:08:20 | LireVentes                | OK
+2026-12-04 15:08:32 | ConsoliderVentes          | OK
+2026-12-04 15:23:38 | InitConfig                | OK
+2026-12-04 15:23:48 | LireVentes                | OK
+2026-12-04 15:24:03 | ConsoliderVentes          | OK
+2026-12-04 15:24:03 | GenererRapportTxt         | OK
+2026-12-04 15:24:03 | EnvoyerRapport            | OK
+2026-12-04 15:53:31 | InitConfig                | OK
+2026-12-04 15:53:40 | LireVentes                | OK
+2026-12-04 15:53:54 | ConsoliderVentes          | OK
+2026-12-04 15:53:54 | GenererRapportTxt         | OK
+2026-12-04 15:59:13 | InitConfig                | OK
+2026-12-04 15:59:23 | LireVentes                | OK
+2026-12-04 15:59:36 | ConsoliderVentes          | OK
+2026-12-04 16:04:19 | InitConfig                | OK
+2026-12-04 16:04:31 | LireVentes                | OK
+2026-12-04 16:04:43 | ConsoliderVentes          | OK
+2026-12-04 16:04:43 | GenererRapportTxt         | OK
+2026-12-04 16:04:53 | EnvoyerRapport            | OK
+2026-12-04 21:21:56 | InitConfig                | OK
+2026-12-04 21:24:24 | InitConfig                | OK
+2026-12-04 21:29:10 | InitConfig                | OK
+2026-12-04 21:39:02 | InitConfig                | OK
+2026-12-05 08:51:25 | InitConfig                | OK
+2026-12-05 08:51:31 | TraiterCommande           | BC-2026-0451 ACCEPTÉ
+2026-12-05 08:51:59 | InitConfig                | OK
+2026-12-05 09:02:51 | InitConfig                | OK
+2026-12-05 09:02:58 | TraiterCommande           | BC-2026-0451 ACCEPTÉ
+2026-12-05 09:23:36 | InitConfig                | OK
+2026-12-05 09:26:46 | TraiterCommande           | BC-2026-0451 ACCEPTÉ
+2026-12-05 09:28:50 | TraiterCommande           | BC-2026-0452 BLOQUÉ
+2026-12-05 10:35:05 | InitConfig                | OK
+2026-12-05 10:39:38 | InitConfig                | OK
+2026-12-05 10:49:05 | InitConfig                | OK
+2026-12-05 10:50:25 | InitConfig                | OK
+2026-12-05 10:51:22 | ExtraireFactures          | OK
+2026-12-05 11:02:49 | InitConfig                | OK
+2026-12-05 11:08:47 | InitConfig                | OK
+2026-12-05 11:09:42 | ExtraireFactures          | OK
+2026-12-05 11:42:18 | InitConfig                | OK
+2026-12-05 11:42:26 | RapprocherMoMo            | OK
+2026-12-05 12:01:37 | InitConfig                | OK
+2026-12-05 12:01:56 | RapprocherMoMo            | OK
+2026-12-05 12:28:14 | InitConfig                | OK
+2026-12-05 12:28:30 | RapprocherMoMo            | OK
+2026-12-05 12:44:19 | InitConfig                | OK
+2026-12-05 12:47:06 | InitConfig                | OK
+2026-12-05 12:47:11 | LireVentes                | ERREUR : The process cannot access the file 'C:\Users\User\Documents\UiPath\CamDistribBot\Data\Input\Ventes_Agences.xlsx' because it is being used by another process.
+2026-12-05 12:47:23 | InitConfig                | OK
+2026-12-05 12:47:27 | LireVentes                | ERREUR : The process cannot access the file 'C:\Users\User\Documents\UiPath\CamDistribBot\Data\Input\Ventes_Agences.xlsx' because it is being used by another process.
+2026-12-05 13:06:56 | InitConfig                | OK
+2026-12-05 13:07:13 | InitConfig                | OK
+2026-12-05 13:07:30 | LireVentes                | ERREUR : The process cannot access the file 'C:\Users\User\Documents\UiPath\CamDistribBot\Data\Input\Ventes_Agences.xlsx' because it is being used by another process.
+2026-12-05 13:10:09 | InitConfig                | OK
+2026-12-05 13:10:14 | LireVentes                | ERREUR : The process cannot access the file 'C:\Users\User\Documents\UiPath\CamDistribBot\Data\Input\Ventes_Agences.xlsx' because it is being used by another process.
+2026-12-05 15:00:07 | InitConfig                | OK
+2026-12-05 15:00:07 | LireVentes                | OK
+2026-12-05 15:00:11 | ConsoliderVentes          | OK
+2026-12-05 15:00:11 | GenererRapportTxt         | OK
+2026-12-05 15:00:17 | EnvoyerRapport            | OK
+2026-12-05 16:46:23 | InitConfig                | OK
+2026-12-05 16:48:41 | InitConfig                | OK
+2026-12-05 16:57:45 | InitConfig                | OK
+2026-12-05 17:45:35 | InitConfig                | OK
+2026-12-05 17:45:49 | ExtraireCatalogue         | OK

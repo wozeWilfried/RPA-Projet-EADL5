@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Download Excel cloud_do…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "MFSwbsks4k69xATUMEhQmw",
+  "Reference": "u0Lzcxn7902RAh3JMILNeg/MFSwbsks4k69xATUMEhQmw",
+  "ParentRef": "u0Lzcxn7902RAh3JMILNeg/iqscI_0adEGpg8JSn67hIQ",
+  "Created": "2026-12-05T14:37:09.3434606Z",
+  "Updated": "2026-12-05T14:37:09.3434606Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

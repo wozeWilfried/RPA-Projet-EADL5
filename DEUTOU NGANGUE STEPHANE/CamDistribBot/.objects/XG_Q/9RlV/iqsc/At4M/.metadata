@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Instructions EN ENROJA1…",
+  "Type": "Element",
+  "TaxonomyType": "Container",
+  "Id": "At4MhW4QzEyeIkPVM24Lhw",
+  "Reference": "u0Lzcxn7902RAh3JMILNeg/At4MhW4QzEyeIkPVM24Lhw",
+  "ParentRef": "u0Lzcxn7902RAh3JMILNeg/iqscI_0adEGpg8JSn67hIQ",
+  "Created": "2026-12-05T15:29:18.203235Z",
+  "Updated": "2026-12-05T15:29:18.203235Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

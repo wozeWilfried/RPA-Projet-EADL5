@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="BlimwieMEk-eowB2NXSYMQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="-9, -9, 1938, 1038" BrowserType="Firefox" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADlElEQVRYR+2WSyh1URTH/1ehyGMgjwxEKQy8yrukGHnkkYGIIiUUUmSgFCNRQqRMKKUYCMWEgUyQV0QGSELJM0R53a+17zmrfa9zORxf3+T71e2utfa+u//de621t8lsNpvxDzEZEbCysoK4uDhh7+7uIjQ0VBnRjyEBLi4ueHp6Era/vz9OTk6UEf0YEhAVFYXNzU1hJycnY2FhQRnRjyEBR0dHCAwMRH5+PsbHxzn+HQwJaG9vR1NTEwwsYUwAJZ2XlxcWFxc59l2+LeDq6grr6+u4u7sTW5+VlYXCwkL4+voiJiYGrq6uPFcPugQsLS2hra0NMzMzHPuMgoICtLa2Ijg4mGP2+FTA6ekpwsPDcX19zTEZBwcHvL+/s29LSEiIqBJnZ2eO2WJXwMDAACorK9knqqurUVRUhISEBI7JzM/PY2hoCCMjIxwj5ubmkJqayr6MpoDe3l7U1NSw39XVhbq6Ovb10NDQgM7OTvbtifggYH9/3+rsnp+f4ejoyP53OD4+RkBAAPtaa30QILdX2805ODjA1tYWcnNzOSZD25+TkwNPT0+OnZ2diTZNREdHY21tTRmxYCWAWmlKSoqwh4eHUVJSooxYMJlM4ntqakqUnwxlfUtLi7BthTc2NqKjo0PYFxcXoneoWAnIzs4WixO2i7y8vMDJyUnYlKAVFRXKiAXKGcodwva3hCqexFAHVbESQGVFLiULJY3M6+srn9/g4CDKy8uVEQuUpN3d3cLWEkDHQMcRFhaGnZ0djlsJsKeSoARS67m/v1+zRClOaAmwt7ss4Pz8XLRToq+vD1VVVZYZEqrAjY0NREZGKlELVPvFxcUiAW9ubjiuUltbi56eHmFrClheXkZ8fLwI0r+nXdDi/v4ebm5u7MvQn/Dx8WFfprS0VFQJcXt7Cw8PD2GzAOrzGRkZIujn5yfO6zdRd4+gcg4KChI2C5idnUV6erplBoDMzExMT0+zbwS6T7a3t9nXFEATaKItZWVl4tpNSkqCu7s7xz/j8vJSvBFGR0c1X0pvb2+i4gjNKvgKuvPpo5YlVcjDwwN30K/QTEIiLy8PExMTqvtXaG5uFm8LFSsBhN5d+Am0a7RTMh8EEN7e3qJn/yYRERH8hJfRFEBMTk6ivr4eh4eHHPsJdAPSHZGYmMgxGbsCZMbGxsRrZ3V1FXt7e3h8fOQxGWou1OtjY2ORlpYmSvkrdAn4m/wX8AdHx9WwA872tgAAAABJRU5ErkJggg==" Selector="&lt;html app='firefox.exe' title='Rpa Challenge' /&gt;" Url="https://rpachallenge.com/" Version="V3">
+      <TargetApp.SapInfo>
+        <SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+      </TargetApp.SapInfo>
+      <imageRef attrName="InformativeScreenshot" originalValue="ea9c428a1b75142624bfb7d3080a0655.jpg" xmlns="">0wuAk1o_mbUuN7vaSlBh4tg</imageRef>
+    </TargetApp>
+    <NInteractionMode x:Key="InteractionMode">Simulate</NInteractionMode>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>
