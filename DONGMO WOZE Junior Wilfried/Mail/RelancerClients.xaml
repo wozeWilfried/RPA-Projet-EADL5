@@ -469,7 +469,7 @@ foreach (var f in System.IO.Directory.GetFiles(dossier, "Relance_*.txt")) {
   var lignes = System.IO.File.ReadAllLines(f);
   var propre = "";
   foreach (var l in lignes) { if (!l.StartsWith("To:") && !l.StartsWith("Subject:") && l.Trim() != "") { propre += l + "\n"; } }
-  texte += propre + "\\n----------------------------------------\\n\\n";
+  texte += propre + "\n----------------------------------------\n\n";
 }
 System.IO.File.WriteAllText(corps, texte);
 var pj = System.IO.Path.Combine(root, "Data", "Output", "Relances_" + System.DateTime.Now.ToString("yyyy-MM-dd") + ".xlsx");
