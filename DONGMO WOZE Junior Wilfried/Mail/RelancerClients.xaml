@@ -464,9 +464,15 @@
 var root = System.Environment.CurrentDirectory;
 var dossier = System.IO.Path.Combine(root, "Data", "Output", "Emails_Simules");
 var corps = System.IO.Path.Combine(root, "Data", "Temp", "mail_relances.txt");
-var texte = "Bonjour,;";
-foreach (var f in System.IO.Directory.GetFiles(dossier, "Relance_*.txt")) { texte += System.IO.File.ReadAllText(f) + ";;"; }
+var texte = "Bonjour,\n\n";
+foreach (var f in System.IO.Directory.GetFiles(dossier, "Relance_*.txt")) {
+  var lignes = System.IO.File.ReadAllLines(f);
+  var propre = "";
+  foreach (var l in lignes) { if (!l.StartsWith("To:") && !l.StartsWith("Subject:") && l.Trim() != "") { propre += l + "\n"; } }
+  texte += propre + "\\n----------------------------------------\\n\\n";
+}
 System.IO.File.WriteAllText(corps, texte);
+var pj = System.IO.Path.Combine(root, "Data", "Output", "Relances_" + System.DateTime.Now.ToString("yyyy-MM-dd") + ".xlsx");
 var jsonPath = System.IO.Path.Combine(root, "Data", "Temp", "mail_relances.json");
 var ligne = "{" + q + "user" + q + ":" + q + utilisateurSMTP + q + "," + q + "password" + q + ":" + q + motDePasseTexte + q + "," + q + "to" + q + ":" + q + utilisateurSMTP + q + "," + q + "subject" + q + ":" + q + "CamDistrib — relances clients" + q + "," + q + "body_file" + q + ":" + q + corps + q + "," + q + "attachments" + q + ":[]}";
 System.IO.File.WriteAllText(jsonPath, ligne);

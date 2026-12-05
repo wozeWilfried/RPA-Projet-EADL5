@@ -1,4 +1,5 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+ xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities"
  xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_EnvoyerMails" Type="InArgument(x:Boolean)" />
@@ -68,6 +69,9 @@
       <Variable x:TypeArguments="x:String" Name="cheminFactures" />
       <Variable x:TypeArguments="x:String" Name="cheminCapture" />
       <Variable x:TypeArguments="x:String" Name="dossierErreurs" />
+      <Variable x:TypeArguments="x:String" Name="utilisateurSMTP" />
+      <Variable x:TypeArguments="ss:SecureString" Name="motDePasseSMTP" />
+      <Variable x:TypeArguments="x:String" Name="motDePasseTexte" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -342,10 +346,36 @@
               <uix:NTakeScreenshot DisplayName="Take Screenshot — écran d'erreur" FileNameMode="None" Version="V5" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1">
                 <uix:NTakeScreenshot.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_40">cheminCapture</CSharpValue></InArgument></uix:NTakeScreenshot.FileName>
               </uix:NTakeScreenshot>
-              <ui:WriteTextFile DisplayName="Write Text File — alerte e-mail (simulée)" sap2010:WorkflowViewState.IdRef="WriteTextFile_3">
-                <ui:WriteTextFile.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_41">config["DossierSortie"].ToString().Replace("\\", "/") + "/Emails_Simules/Alerte_Erreur.txt"</CSharpValue></InArgument></ui:WriteTextFile.FileName>
-                <ui:WriteTextFile.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_42">"To: administrateur" + Environment.NewLine + "Subject: [ALERTE] CamDistrib-Bot — échec" + Environment.NewLine + Environment.NewLine + "Exception : " + exception.GetType().FullName + Environment.NewLine + "Message : " + exception.Message + Environment.NewLine + "Capture : " + cheminCapture + Environment.NewLine + "Date : " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")</CSharpValue></InArgument></ui:WriteTextFile.Text>
+              <ui:GetRobotCredential TimeoutMS="{x:Null}" CacheStrategy="None" DisplayName="Get Robot Credential — alerte" sap2010:WorkflowViewState.IdRef="GetRobotCredential_4">
+                <ui:GetRobotCredential.FolderPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_46">"Shared"</CSharpValue></InArgument></ui:GetRobotCredential.FolderPath>
+                <ui:GetRobotCredential.AssetName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_47">config["CredentialSMTP"].ToString()</CSharpValue></InArgument></ui:GetRobotCredential.AssetName>
+                <ui:GetRobotCredential.Username><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_21">utilisateurSMTP</CSharpReference></OutArgument></ui:GetRobotCredential.Username>
+                <ui:GetRobotCredential.Password><OutArgument x:TypeArguments="ss:SecureString"><CSharpReference x:TypeArguments="ss:SecureString" sap2010:WorkflowViewState.IdRef="CSharpReference`1_22">motDePasseSMTP</CSharpReference></OutArgument></ui:GetRobotCredential.Password>
+              </ui:GetRobotCredential>
+              <Assign DisplayName="Assign — mot de passe alerte" sap2010:WorkflowViewState.IdRef="Assign_21">
+                <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_23">motDePasseTexte</CSharpReference></OutArgument></Assign.To>
+                <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_48">new System.Net.NetworkCredential("", motDePasseSMTP).Password</CSharpValue></InArgument></Assign.Value>
+              </Assign>
+              <ui:WriteTextFile DisplayName="Write Text File — corps alerte" sap2010:WorkflowViewState.IdRef="WriteTextFile_5">
+                <ui:WriteTextFile.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_49">System.IO.Path.Combine(System.Environment.CurrentDirectory, "Data", "Temp", "mail_erreur.txt")</CSharpValue></InArgument></ui:WriteTextFile.FileName>
+                <ui:WriteTextFile.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_50">"Exception : " + exception.GetType().FullName + Environment.NewLine + "Message : " + exception.Message + Environment.NewLine + "Capture : " + cheminCapture + Environment.NewLine + "Date : " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")</CSharpValue></InArgument></ui:WriteTextFile.Text>
               </ui:WriteTextFile>
+              <ui:InvokeCode ContinueOnError="{x:Null}" Language="CSharp" DisplayName="Invoke Code — envoyer alerte + capture" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+                <ui:InvokeCode.Code><![CDATA[var q = ((char)34).ToString();
+var root = System.Environment.CurrentDirectory;
+var corps = System.IO.Path.Combine(root, "Data", "Temp", "mail_erreur.txt");
+var jsonPath = System.IO.Path.Combine(root, "Data", "Temp", "mail_erreur.json");
+var ligne = "{" + q + "user" + q + ":" + q + utilisateurSMTP + q + "," + q + "password" + q + ":" + q + motDePasseTexte + q + "," + q + "to" + q + ":" + q + utilisateurSMTP + q + "," + q + "subject" + q + ":" + q + "[ALERTE] CamDistrib-Bot — echec" + q + "," + q + "body_file" + q + ":" + q + corps + q + "," + q + "attachments" + q + ":[" + q + cheminCapture + q + "]}";
+System.IO.File.WriteAllText(jsonPath, ligne);
+var psi = new System.Diagnostics.ProcessStartInfo("python3", System.IO.Path.Combine(root, "Tools", "send_mail.py") + " " + q + jsonPath + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+var proc = System.Diagnostics.Process.Start(psi);
+proc.WaitForExit();]]></ui:InvokeCode.Code>
+                <ui:InvokeCode.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+                  <InArgument x:Key="utilisateurSMTP" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">utilisateurSMTP</CSharpValue></InArgument>
+                  <InArgument x:Key="motDePasseTexte" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">motDePasseTexte</CSharpValue></InArgument>
+                  <InArgument x:Key="cheminCapture" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_53">cheminCapture</CSharpValue></InArgument>
+                </scg:Dictionary></ui:InvokeCode.Arguments>
+              </ui:InvokeCode>
               <ui:AppendLine DisplayName="Append Line — journal erreur" sap2010:WorkflowViewState.IdRef="AppendLine_2">
                 <ui:AppendLine.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">config["DossierSortie"].ToString().Replace("\\", "/") + "/journal_robot.txt"</CSharpValue></InArgument></ui:AppendLine.FileName>
                 <ui:AppendLine.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_44">DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | CamDistrib-Bot | ERREUR | " + exception.Message + " | capture=" + cheminCapture</CSharpValue></InArgument></ui:AppendLine.Text>
