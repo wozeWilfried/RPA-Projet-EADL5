@@ -64,6 +64,7 @@
       <Variable x:TypeArguments="x:String" Name="cheminRappro" />
       <Variable x:TypeArguments="x:Int32" Name="nbAnomaliesMoMo" />
       <Variable x:TypeArguments="x:Int32" Name="nbRelances" />
+      <Variable x:TypeArguments="x:String" Name="cheminFactures" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -245,7 +246,7 @@
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
     <If DisplayName="If  -  envoi des e-mails (in_EnvoyerMails)" sap2010:WorkflowViewState.IdRef="If_1">
-      <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">in_EnvoyerMails</CSharpValue></InArgument></If.Condition>
+      <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">true</CSharpValue></InArgument></If.Condition>
       <If.Then><Sequence DisplayName="Then  -  envoi rapports et relances" sap2010:WorkflowViewState.IdRef="Sequence_2">
         <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke  -  EnvoyerRapport" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Mail/EnvoyerRapport.xaml">
           <ui:InvokeWorkflowFile.Arguments>
@@ -287,6 +288,28 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
+    <TryCatch DisplayName="Try Catch — OCR (best effort)" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try><Sequence DisplayName="Try — OCR" sap2010:WorkflowViewState.IdRef="Sequence_11">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke  -  ExtraireFactures (OCR)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="OCR/ExtraireFactures.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <scg:Dictionary x:TypeArguments="x:String, Argument">
+          <InArgument x:Key="in_Config" x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_35">config</CSharpValue></InArgument>
+          <OutArgument x:Key="out_CheminFactures" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_15">cheminFactures</CSharpReference></OutArgument>
+        </scg:Dictionary>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+      </Sequence></TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument>
+            <Sequence DisplayName="Catch — OCR indisponible" sap2010:WorkflowViewState.IdRef="Sequence_12">
+              <ui:LogMessage DisplayName="Log — OCR ignoré" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Warn"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_37">"OCR ignoré (moteur indisponible) : " + exception.Message</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
     <ui:LogMessage DisplayName="Log  -  fin CamDistrib-Bot" sap:VirtualizedContainerService.HintSize="650,48" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
       <ui:LogMessage.Message>
         <InArgument x:TypeArguments="x:Object">

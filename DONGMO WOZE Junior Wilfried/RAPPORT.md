@@ -128,7 +128,7 @@ interaction sur les 4 diagnostics de cibles UIA manquantes.
 |---|---|
 | 5a/5b (e-mail) | Les deux workflows ont été exécutés avec `Main.xaml` et `in_EnvoyerMails=true` en `ModeTest=True` : rapport simulé et huit relances produits sous `Data/Output/Emails_Simules/`. Ce run n'a pas contacté SMTP ; l'envoi via UiPath exige l'asset Credential `CamDistrib_SMTP` et `ModeTest=False`. |
 | 6 (web) | L'utilisateur confirme que Sauce Demo s'ouvre dans Chrome avec le VPN. La capture UIA locale reste bloquée : `uip rpa uia snapshot capture` ne produit aucun instantané et la validation du workflow ne répond pas. Les cibles sont toujours à indiquer dans Studio; l'exercice n'a pas encore été exécuté avec succès. |
-| 9 (OCR) | `OCR/ExtraireFactures.xaml` est livré avec extraction de la date, validation des champs obligatoires et contrôle des montants. Document OCR est Windows uniquement ; la clé reste à configurer dans Project Settings. Le repli OCR des PDF scannés reste à compléter. |
+| 9 (OCR) | ✅ Résolu : moteur **Vision natif macOS** (`Tools/ocr_vision`, Swift) appelé via `Invoke Code`, avec conversion PDF→PNG par `sips`. Les 4 factures sont extraites et cohérentes (`Factures_Extraites.xlsx`). |
 | 7, 8b, 12 | nécessitent Orchestrator/Integration Service ; procédures pas-à-pas dans `README.md` §5-6. |
 | 11 | `Main.xaml` journalise l'exception et la propage ; retry, capture d'écran et alerte admin restent à intégrer. |
 | 14 | `Rapports/FusionnerPDF.xaml` livré ; les tests automatisés, le formulaire attended et l'API de taux restent des pistes. |

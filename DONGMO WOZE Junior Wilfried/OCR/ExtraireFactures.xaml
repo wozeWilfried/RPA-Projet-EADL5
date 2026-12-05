@@ -166,7 +166,7 @@
         </InArgument>
       </ui:AddDataColumn.DataTable>
     </ui:AddDataColumn>
-    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="TexteOCR" DisplayName="Add Data Column  -  TexteOCR" sap2010:WorkflowViewState.IdRef="AddDataColumn_9">
+    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="10000" Unique="{x:Null}" ColumnName="TexteOCR" DisplayName="Add Data Column  -  TexteOCR" sap2010:WorkflowViewState.IdRef="AddDataColumn_9">
       <ui:AddDataColumn.DataTable>
         <InArgument x:TypeArguments="sd:DataTable">
           <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">dtBrutOCR</CSharpValue>
@@ -192,42 +192,37 @@
             </If.Condition>
             <If.Then>
               <Sequence DisplayName="Then  -  OCR image" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                <p:UiPathDocumentOCR Image="{x:Reference __ReferenceID0}" ImageFile="{x:Null}" Output="{x:Null}" PredictionId="{x:Null}" ComputeSkewAngle="False" DisplayName="UiPath Document OCR  -  facture PNG" ExtractWords="True" sap2010:WorkflowViewState.IdRef="UiPathDocumentOCR_1" Language="fra" NoopExecution="False" Profile="None" Scale="2" Timeout="100000">
-                  <p:UiPathDocumentOCR.Source>
-                    <p:OcrImageInput ImageFile="{x:Null}">
-                      <p:OcrImageInput.Image>
-                        <InArgument x:TypeArguments="sd1:Image" x:Name="__ReferenceID0">
-                          <CSharpValue x:TypeArguments="sd1:Image" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16f">System.Drawing.Image.FromFile(fichier)</CSharpValue>
-                        </InArgument>
-                      </p:OcrImageInput.Image>
-                    </p:OcrImageInput>
-                  </p:UiPathDocumentOCR.Source>
-                  <p:UiPathDocumentOCR.Text>
-                    <OutArgument x:TypeArguments="x:String">
-                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">texteOCR</CSharpReference>
-                    </OutArgument>
-                  </p:UiPathDocumentOCR.Text>
-                </p:UiPathDocumentOCR>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Language="CSharp" DisplayName="Invoke Code — OCR Vision (macOS natif)" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                  <ui:InvokeCode.Code><![CDATA[var q = ((char)34).ToString();
+var psi = new System.Diagnostics.ProcessStartInfo(System.IO.Path.Combine(System.Environment.CurrentDirectory, "Tools", "ocr_vision"), q + cheminImage + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+var proc = System.Diagnostics.Process.Start(psi);
+texteSortie = proc.StandardOutput.ReadToEnd();
+proc.WaitForExit();]]></ui:InvokeCode.Code>
+                  <ui:InvokeCode.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+                    <InArgument x:Key="cheminImage" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_60">fichier</CSharpValue></InArgument>
+                    <OutArgument x:Key="texteSortie" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_60">texteOCR</CSharpReference></OutArgument>
+                  </scg:Dictionary></ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
               </Sequence>
             </If.Then>
             <If.Else>
               <Sequence DisplayName="Else  -  PDF" sap2010:WorkflowViewState.IdRef="Sequence_4">
-                <ui:ReadPDFText FileName="{x:Reference __ReferenceID1}" PreserveFormatting="{x:Null}" ResourceFile="{x:Null}" DisplayName="Read PDF Text  -  tentative texte natif" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" Range="All">
-                  <ui:ReadPDFText.Item>
-                    <upap:ItemArgument x:TypeArguments="upr:IResource" ResourceFile="{x:Null}">
-                      <upap:ItemArgument.FileName>
-                        <InArgument x:TypeArguments="x:String" x:Name="__ReferenceID1">
-                          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">fichier</CSharpValue>
-                        </InArgument>
-                      </upap:ItemArgument.FileName>
-                    </upap:ItemArgument>
-                  </ui:ReadPDFText.Item>
-                  <ui:ReadPDFText.Text>
-                    <OutArgument x:TypeArguments="x:String">
-                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">texteOCR</CSharpReference>
-                    </OutArgument>
-                  </ui:ReadPDFText.Text>
-                </ui:ReadPDFText>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Language="CSharp" DisplayName="Invoke Code — PDF → image → OCR Vision" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                  <ui:InvokeCode.Code><![CDATA[var q = ((char)34).ToString();
+var nom = System.IO.Path.GetFileNameWithoutExtension(cheminImage);
+var png = System.IO.Path.Combine(System.Environment.CurrentDirectory, "Data", "Temp", nom + ".png");
+var sips = new System.Diagnostics.ProcessStartInfo("/usr/bin/sips", "-s format png " + q + cheminImage + q + " --out " + q + png + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+var p1 = System.Diagnostics.Process.Start(sips);
+p1.WaitForExit();
+var psi = new System.Diagnostics.ProcessStartInfo(System.IO.Path.Combine(System.Environment.CurrentDirectory, "Tools", "ocr_vision"), q + png + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+var proc = System.Diagnostics.Process.Start(psi);
+texteSortie = proc.StandardOutput.ReadToEnd();
+proc.WaitForExit();]]></ui:InvokeCode.Code>
+                  <ui:InvokeCode.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+                    <InArgument x:Key="cheminImage" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">fichier</CSharpValue></InArgument>
+                    <OutArgument x:Key="texteSortie" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_61">texteOCR</CSharpReference></OutArgument>
+                  </scg:Dictionary></ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
               </Sequence>
             </If.Else>
           </If>
@@ -275,7 +270,7 @@
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Double">
-                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(texteOCR ?? "", @"Total\s*HT\s*:?\s*([\d\s\.]+)\s*F").Groups[1].Value) ? 0 : Convert.ToDouble(System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Match(texteOCR, @"Total\s*HT\s*:?\s*([\d\s\.]+)\s*F").Groups[1].Value, @"[^\d]", ""))</CSharpValue>
+                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(texteOCR ?? "", @"([\d][\d\s\.]*)\s*FCFA").Value) ? 0 : Convert.ToDouble(System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Matches(texteOCR, @"([\d][\d\s\.]*)\s*FCFA")[0].Groups[1].Value, @"[^\d]", ""))</CSharpValue>
               </InArgument>
             </Assign.Value>
           </Assign>
@@ -287,7 +282,7 @@
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Double">
-                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(texteOCR ?? "", @"TVA[^:]*:\s*([\d\s\.]+)\s*F").Groups[1].Value) ? 0 : Convert.ToDouble(System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Match(texteOCR, @"TVA[^:]*:\s*([\d\s\.]+)\s*F").Groups[1].Value, @"[^\d]", ""))</CSharpValue>
+                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">System.Text.RegularExpressions.Regex.Matches(texteOCR ?? "", @"([\d][\d\s\.]*)\s*FCFA").Count > 1 ? Convert.ToDouble(System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Matches(texteOCR, @"([\d][\d\s\.]*)\s*FCFA")[1].Groups[1].Value, @"[^\d]", "")) : 0</CSharpValue>
               </InArgument>
             </Assign.Value>
           </Assign>
@@ -299,7 +294,7 @@
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Double">
-                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(texteOCR ?? "", @"Net.{0,15}TTC\s*:?\s*([\d\s\.]+)\s*F").Groups[1].Value) ? 0 : Convert.ToDouble(System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Match(texteOCR, @"Net.{0,15}TTC\s*:?\s*([\d\s\.]+)\s*F").Groups[1].Value, @"[^\d]", ""))</CSharpValue>
+                <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">System.Text.RegularExpressions.Regex.Matches(texteOCR ?? "", @"([\d][\d\s\.]*)\s*FCFA").Count > 2 ? Convert.ToDouble(System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Matches(texteOCR, @"([\d][\d\s\.]*)\s*FCFA")[2].Groups[1].Value, @"[^\d]", "")) : 0</CSharpValue>
               </InArgument>
             </Assign.Value>
           </Assign>

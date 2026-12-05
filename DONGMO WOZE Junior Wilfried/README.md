@@ -90,7 +90,7 @@ de cibles UIA manquantes. Les tests PDF et commande ont utilisé des fichiers te
 | 8a | Dépôt d'un bon de commande | ✅ `Evenements/TraiterCommande.xaml`, testé (ACCEPTÉ / BLOQUÉ) |
 | 8b | Déclencheur e-mail `[RAPPORT]` | 📋 Procédure Integration Service dans §5 |
 | 8c | Tableau comparatif des déclencheurs | ✅ Dans `RAPPORT.md` |
-| 9 | OCR des factures | ⚠️ `OCR/ExtraireFactures.xaml` préparé ; UiPath Document OCR requiert un projet Windows et une clé configurée dans Studio |
+| 9 | OCR des factures | ✅ `OCR/ExtraireFactures.xaml` + moteur Vision natif macOS ; 4/4 factures extraites (`Factures_Extraites.xlsx`) |
 | 10 | Rapprochement Mobile Money | ✅ `Rapprochement/RapprocherMoMo.xaml`, exécuté (5 anomalies) |
 | 11 | Robustesse / exceptions | ⚠️ `Main.xaml` journalise le type et le message, puis propage l'erreur ; retry et alertes restent à ajouter |
 | 12 | REFramework + files d'attente | 📋 Procédure dans §6 |
@@ -164,7 +164,25 @@ la séquence n'est donc pas exécutable en l'état. Pour la terminer :
    et distinguer « connexion réussie » / « identifiants invalides » (levée d'une
    `BusinessRuleException` sur échec d'authentification).
 
-### 9. OCR des factures
+### 9. OCR des factures — solution macOS livrée ✅
+
+`OCR/ExtraireFactures.xaml` est livré et **exécuté avec succès** : les 4 factures sont extraites
+dans `Data/Output/Factures_Extraites.xlsx` (onglets `Factures` et `TexteOCR`), toutes avec le
+statut `OK`.
+
+Solution retenue (pas de package OCR tiers, pas de clé API) :
+- `Tools/ocr_vision.swift` compilé en `Tools/ocr_vision` : framework **Vision** natif de macOS
+  (Swift/Foundation/ImageIO), langue `fr-FR`, niveau `accurate`.
+- Le workflow lance cet exécutable via `Invoke Code` (helper hors-UI), récupère le texte dans
+  `texteOCR`, puis applique les regex du TP et le contrôle de cohérence
+  (`|TVA − HT×0,1925| ≤ 1` et `|HT + TVA − TTC| ≤ 1`).
+- Pour les PDF scannés : `sips -s format png` convertit le PDF en image dans `Data/Temp/`, puis le
+  même moteur Vision est appliqué (`Read PDF Text` renvoyait une chaîne vide sur ces scans).
+
+Résultats : `FAC-2026-1037` (2 607 850 FCFA), `FAC-2026-1074` (551 200),
+`FAC-2026-1111` (1 098 800), `FAC-2026-1148` (617 700) — tous cohérents.
+
+#### Ancienne procédure de référence (moteur OCR tiers)
 
 `OCR/ExtraireFactures.xaml` contient la boucle sur les images PNG et PDF, l'extraction par
 expressions régulières, les contrôles de cohérence et l'écriture de `Factures_Extraites.xlsx`
