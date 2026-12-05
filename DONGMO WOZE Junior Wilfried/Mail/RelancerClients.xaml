@@ -474,10 +474,8 @@ foreach (var f in System.IO.Directory.GetFiles(dossier, "Relance_*.txt")) {
 System.IO.File.WriteAllText(corps, texte);
 var pj = System.IO.Path.Combine(root, "Data", "Output", "Relances_" + System.DateTime.Now.ToString("yyyy-MM-dd") + ".xlsx");
 var pjOCR = System.IO.Path.Combine(root, "Data", "Output", "Factures_Extraites.xlsx");
-texte += "\nPièces jointes : " + pj + " ; " + pjOCR + "\n";
-System.IO.File.WriteAllText(corps, texte);
 var jsonPath = System.IO.Path.Combine(root, "Data", "Temp", "mail_relances.json");
-var ligne = "{" + q + "user" + q + ":" + q + utilisateurSMTP + q + "," + q + "password" + q + ":" + q + motDePasseTexte + q + "," + q + "to" + q + ":" + q + utilisateurSMTP + q + "," + q + "subject" + q + ":" + q + "CamDistrib — relances clients" + q + "," + q + "body_file" + q + ":" + q + corps + q + "," + q + "attachments" + q + ":[]}";
+var ligne = "{" + q + "user" + q + ":" + q + utilisateurSMTP + q + "," + q + "password" + q + ":" + q + motDePasseTexte + q + "," + q + "to" + q + ":" + q + utilisateurSMTP + q + "," + q + "subject" + q + ":" + q + "CamDistrib — relances clients" + q + "," + q + "body_file" + q + ":" + q + corps + q + "," + q + "attachments" + q + ":[" + q + pj + q + "," + q + pjOCR + q + "]}";
 System.IO.File.WriteAllText(jsonPath, ligne);
 var psi = new System.Diagnostics.ProcessStartInfo("python3", System.IO.Path.Combine(root, "Tools", "send_mail.py") + " " + q + jsonPath + q) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
 var proc = System.Diagnostics.Process.Start(psi);
