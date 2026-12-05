@@ -99,6 +99,13 @@ de cibles UIA manquantes. Les tests PDF et commande ont utilisé des fichiers te
 
 ## 4. Compléter les exercices restants dans Studio
 
+### Envoi réel (solution livrée)
+
+Le runtime UiPath ne peut pas joindre `smtp.gmail.com` ici. Les deux workflows mail appellent donc
+`Tools/send_mail.py` via `Invoke Code` (SMTP Gmail + mot de passe d'application lu depuis l'asset
+`CamDistrib_SMTP`, puis supprimé du JSON temporaire). **Chaque exécution envoie réellement** le
+rapport (avec PJ) et les relances à `wilfriedwoze@gmail.com`.
+
 ### 5.a Envoyer le rapport à la Direction
 
 `Mail/EnvoyerRapport.xaml` est livré : `Get Robot Credential` (asset `CamDistrib_SMTP`),
