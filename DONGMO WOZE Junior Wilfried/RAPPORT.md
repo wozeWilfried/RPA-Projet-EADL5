@@ -93,7 +93,12 @@ Accusés écrits dans `Data/Output/Accuse_<NumCommande>.txt` ; bons déplacés d
 > s'appelle `Ventes_Octobre`. Ce décalage est attendu (la date de la machine a avancé depuis la
 > première exécution du 27/11/2026) ; les deux séries de rapports sont conservées dans `Data/Output/`.
 
-## 5bis. Envoi des e-mails (04/12/2026)
+## 5bis. Envoi des e-mails
+
+Les workflows utilisent `Tools/send_mail.py` (SMTP Gmail via `Invoke Code`) : les mails partent
+vraiment à chaque exécution, avec le credential de l'asset `CamDistrib_SMTP`.
+
+### Historique (04/12/2026)
 
 Les destinataires de `Config.xlsx` ont été remplacés par **wilfriedwoze@gmail.com**. L'asset
 Credential `CamDistrib_SMTP` a été créé dans Orchestrator (dossier `Shared`) avec le mot de
