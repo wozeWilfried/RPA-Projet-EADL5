@@ -1,0 +1,176 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Ventes_ConsoliderVentes" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+ xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_dtVentes" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dtRejets" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Mois" Type="InArgument(x:String)" />
+    <x:Property Name="out_CheminRapport" Type="OutArgument(x:String)" />
+    <x:Property Name="out_dtSynthese" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_CATotal" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_NbAlerte" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String><x:String>System.Data</x:String><x:String>System.Linq</x:String>
+      <x:String>System.Collections.Generic</x:String><x:String>UiPath.Core</x:String><x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ConsoliderVentes  -  agrégats et rapport Excel" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtAgences" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtSynthese" />
+      <Variable x:TypeArguments="x:Int32" Name="nbVentes" />
+      <Variable x:TypeArguments="x:Double" Name="ca" />
+      <Variable x:TypeArguments="x:Double" Name="objectif" />
+      <Variable x:TypeArguments="x:Double" Name="taux" />
+      <Variable x:TypeArguments="x:String" Name="alerte" />
+      <Variable x:TypeArguments="x:Int32" Name="nbAlerte" />
+      <Variable x:TypeArguments="x:String" Name="cheminRapport" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="cfg" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtVentesLocal" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtRejetsLocal" />
+      <Variable x:TypeArguments="x:String" Name="moisLocal" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log  -  ConsoliderVentes" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+      <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">"ConsoliderVentes  -  mois " + moisLocal</CSharpValue></InArgument></ui:LogMessage.Message>
+    </ui:LogMessage>
+    <Assign DisplayName="Assign  -  config par défaut" sap2010:WorkflowViewState.IdRef="Assign_0">
+      <Assign.To><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_0">cfg</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_0">in_Config ?? new Dictionary&lt;string, object&gt; { { "CheminVentes", "Data/Input/Ventes_Agences.xlsx" }, { "DossierSortie", "Data/Output" }, { "SeuilTauxRealisation", "0.6" } }</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  mois par défaut" sap2010:WorkflowViewState.IdRef="Assign_00">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_00">moisLocal</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_00">String.IsNullOrEmpty(in_Mois) ? DateTime.Now.AddMonths(-1).ToString("yyyy-MM") : in_Mois</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <If DisplayName="If  -  charger les ventes si absentes" sap2010:WorkflowViewState.IdRef="If_0">
+      <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_99">in_dtVentes == null || in_dtRejets == null</CSharpValue></InArgument></If.Condition>
+      <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_0">
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke  -  LireVentes (mode autonome)" UnSafe="False" WorkflowFileName="Ventes/LireVentes.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_0">
+          <ui:InvokeWorkflowFile.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+            <InArgument x:Key="in_CheminVentes" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_98">cfg["CheminVentes"].ToString()</CSharpValue></InArgument>
+            <OutArgument x:Key="out_dtVentes" x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_98">dtVentesLocal</CSharpReference></OutArgument>
+            <OutArgument x:Key="out_dtRejets" x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_99">dtRejetsLocal</CSharpReference></OutArgument>
+          </scg:Dictionary></ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+      </Sequence></If.Then>
+      <If.Else><Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_00">
+        <Assign DisplayName="Assign  -  dtVentesLocal" sap2010:WorkflowViewState.IdRef="Assign_01"><Assign.To><OutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_96">dtVentesLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_96">in_dtVentes</CSharpValue></InArgument></Assign.Value></Assign>
+        <Assign DisplayName="Assign  -  dtRejetsLocal" sap2010:WorkflowViewState.IdRef="Assign_02"><Assign.To><OutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_97">dtRejetsLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_97">in_dtRejets</CSharpValue></InArgument></Assign.Value></Assign>
+      </Sequence></If.Else>
+    </If>
+    <ui:ReadRange AddHeaders="True" DisplayName="Read Range  -  Agences" Range="{x:Null}" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Agences">
+      <ui:ReadRange.WorkbookPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">cfg["CheminVentes"].ToString().Replace("\\", "/")</CSharpValue></InArgument></ui:ReadRange.WorkbookPath>
+      <ui:ReadRange.DataTable><OutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">dtAgences</CSharpReference></OutArgument></ui:ReadRange.DataTable>
+    </ui:ReadRange>
+    <Assign DisplayName="Assign  -  dtSynthese = clone Agences" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To><OutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">dtSynthese</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">dtAgences.Clone()</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <ui:AddDataColumn x:TypeArguments="x:Int32" ColumnName="NbVentes" DisplayName="Add Data Column  -  NbVentes" sap2010:WorkflowViewState.IdRef="AddDataColumn_1">
+      <ui:AddDataColumn.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">dtSynthese</CSharpValue></InArgument></ui:AddDataColumn.DataTable>
+    </ui:AddDataColumn>
+    <ui:AddDataColumn x:TypeArguments="x:Double" ColumnName="CA" DisplayName="Add Data Column  -  CA" sap2010:WorkflowViewState.IdRef="AddDataColumn_2">
+      <ui:AddDataColumn.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">dtSynthese</CSharpValue></InArgument></ui:AddDataColumn.DataTable>
+    </ui:AddDataColumn>
+    <ui:AddDataColumn x:TypeArguments="x:Double" ColumnName="TauxRealisation" DisplayName="Add Data Column  -  TauxRealisation" sap2010:WorkflowViewState.IdRef="AddDataColumn_3">
+      <ui:AddDataColumn.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">dtSynthese</CSharpValue></InArgument></ui:AddDataColumn.DataTable>
+    </ui:AddDataColumn>
+    <ui:AddDataColumn x:TypeArguments="x:String" ColumnName="Alerte" DisplayName="Add Data Column  -  Alerte" sap2010:WorkflowViewState.IdRef="AddDataColumn_4">
+      <ui:AddDataColumn.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">dtSynthese</CSharpValue></InArgument></ui:AddDataColumn.DataTable>
+    </ui:AddDataColumn>
+    <Assign DisplayName="Assign  -  nbAlerte = 0" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">nbAlerte</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">0</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <ui:ForEachRow ColumnNames="{x:Null}" DisplayName="For Each Row  -  6 agences" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">dtAgences</CSharpValue></InArgument></ui:ForEachRow.DataTable>
+      <ui:ForEachRow.Body><ActivityAction x:TypeArguments="sd:DataRow"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" /></ActivityAction.Argument>
+        <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Assign DisplayName="Assign  -  nbVentes" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">nbVentes</CSharpReference></OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">dtVentesLocal.AsEnumerable().Count(r =&gt; r["Agence"].ToString() == CurrentRow["Agence"].ToString())</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign  -  CA" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To><OutArgument x:TypeArguments="x:Double"><CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">ca</CSharpReference></OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:Double"><CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">dtVentesLocal.AsEnumerable().Where(r =&gt; r["Agence"].ToString() == CurrentRow["Agence"].ToString()).Sum(r =&gt; Convert.ToDouble(r["Montant"]))</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign  -  objectif" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To><OutArgument x:TypeArguments="x:Double"><CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">objectif</CSharpReference></OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:Double"><CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">Convert.ToDouble(CurrentRow["Objectif_Mensuel_FCFA"])</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign  -  taux" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign.To><OutArgument x:TypeArguments="x:Double"><CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">taux</CSharpReference></OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:Double"><CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">objectif == 0 ? 0 : ca / objectif</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign  -  alerte" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">alerte</CSharpReference></OutArgument></Assign.To>
+            <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">taux &lt; Convert.ToDouble(cfg["SeuilTauxRealisation"]) ? "OUI" : "NON"</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+          <ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row  -  synthèse agence" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+            <ui:AddDataRow.ArrayRow><InArgument x:TypeArguments="s:Object[]"><CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">new object[] { CurrentRow["Agence"], CurrentRow["Responsable"], CurrentRow["Email"], CurrentRow["Objectif_Mensuel_FCFA"], nbVentes, ca, taux, alerte }</CSharpValue></InArgument></ui:AddDataRow.ArrayRow>
+            <ui:AddDataRow.DataTable><InOutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_9">dtSynthese</CSharpReference></InOutArgument></ui:AddDataRow.DataTable>
+          </ui:AddDataRow>
+          <If DisplayName="If  -  agence en alerte" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">alerte == "OUI"</CSharpValue></InArgument></If.Condition>
+            <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3"><Assign DisplayName="Assign  -  nbAlerte++" sap2010:WorkflowViewState.IdRef="Assign_8"><Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_10">nbAlerte</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">nbAlerte + 1</CSharpValue></InArgument></Assign.Value></Assign></Sequence></If.Then>
+          </If>
+        </Sequence>
+      </ActivityAction></ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <Assign DisplayName="Assign  -  out_CATotal" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To><OutArgument x:TypeArguments="x:Double"><CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_11">out_CATotal</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:Double"><CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">dtVentesLocal.AsEnumerable().Sum(r =&gt; Convert.ToDouble(r["Montant"]))</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  out_NbAlerte" sap2010:WorkflowViewState.IdRef="Assign_10">
+      <Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_12">out_NbAlerte</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">nbAlerte</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  chemin rapport" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_13">cheminRapport</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">cfg["DossierSortie"].ToString().Replace("\\", "/") + "/Rapport_Ventes_" + moisLocal + ".xlsx"</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <ui:WriteRange DisplayName="Write Range  -  Detail" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Detail" StartingCell="{x:Null}" >
+      <ui:WriteRange.WorkbookPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">cheminRapport</CSharpValue></InArgument></ui:WriteRange.WorkbookPath>
+      <ui:WriteRange.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">dtVentesLocal</CSharpValue></InArgument></ui:WriteRange.DataTable>
+    </ui:WriteRange>
+    <ui:WriteRange DisplayName="Write Range  -  Synthese" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Synthese" StartingCell="{x:Null}" >
+      <ui:WriteRange.WorkbookPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_62">cheminRapport</CSharpValue></InArgument></ui:WriteRange.WorkbookPath>
+      <ui:WriteRange.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">dtSynthese</CSharpValue></InArgument></ui:WriteRange.DataTable>
+    </ui:WriteRange>
+    <ui:WriteRange DisplayName="Write Range  -  Rejets" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="Rejets" StartingCell="{x:Null}" >
+      <ui:WriteRange.WorkbookPath><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_63">cheminRapport</CSharpValue></InArgument></ui:WriteRange.WorkbookPath>
+      <ui:WriteRange.DataTable><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">dtRejetsLocal</CSharpValue></InArgument></ui:WriteRange.DataTable>
+    </ui:WriteRange>
+    <Assign DisplayName="Assign  -  out_CheminRapport" sap2010:WorkflowViewState.IdRef="Assign_12">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_14">out_CheminRapport</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">cheminRapport</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  out_dtSynthese" sap2010:WorkflowViewState.IdRef="Assign_13">
+      <Assign.To><OutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_15">out_dtSynthese</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">dtSynthese</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log  -  bilan consolidation" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info">
+      <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">"ConsoliderVentes  -  CA total " + out_CATotal + " FCFA, " + out_NbAlerte + " alerte(s)"</CSharpValue></InArgument></ui:LogMessage.Message>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

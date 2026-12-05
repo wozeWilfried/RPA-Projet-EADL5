@@ -1,0 +1,14 @@
+﻿{
+  "Name": "TODO Indicate  -  Table Extraction : Nom, Description, Prix",
+  "Type": "Element",
+  "TaxonomyType": "Container",
+  "Id": "nWnsq4LFAE6g4XlD99upHQ",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/nWnsq4LFAE6g4XlD99upHQ",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/CRx1R5OziEm8D2lRAju0nA",
+  "Created": "2026-12-04T22:59:09.103155Z",
+  "Updated": "2026-12-04T22:59:09.103155Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.7.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

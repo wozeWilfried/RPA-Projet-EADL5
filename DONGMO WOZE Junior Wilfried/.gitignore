@@ -1,0 +1,8 @@
+.local/
+.DS_Store
+dist/
+Data/Output/
+Data/Temp/
+Data/Traites/
+Data/Input/Traites/
+Data/Input/Depot_Commandes/Traites/

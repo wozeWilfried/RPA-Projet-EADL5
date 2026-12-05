@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Username Field",
+  "Description": "Username input field on the SauceDemo login page",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "VSeGAZL0lkuDE0OBCI1yZQ",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/VSeGAZL0lkuDE0OBCI1yZQ",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/CRx1R5OziEm8D2lRAju0nA",
+  "Created": "2026-12-04T21:26:28.609609Z",
+  "Updated": "2026-12-04T21:26:28.609609Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.7.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

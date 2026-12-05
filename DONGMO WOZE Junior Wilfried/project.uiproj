@@ -1,0 +1,6 @@
+{
+  "Name": "tp4",
+  "ProjectType": "Process",
+  "Description": "Projet",
+  "MainFile": "Main.xaml"
+}

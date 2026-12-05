@@ -1,0 +1,13 @@
+﻿{
+  "Name": "SauceDemoLogin",
+  "Description": "Page de connexion Sauce Demo dans Chrome",
+  "Type": "Screen",
+  "Id": "HQUz4AqN30WajYzKiQD4QQ",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/HQUz4AqN30WajYzKiQD4QQ",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/Dp7bZtcteUuReCpVuxhmTA",
+  "Created": "2026-12-04T21:40:18.72101Z",
+  "Updated": "2026-12-04T21:40:18.72101Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Password Field",
+  "Description": "Password input field on the SauceDemo login page",
+  "Type": "Element",
+  "TaxonomyType": "Password",
+  "Id": "nOFbi0WLpkq1hl6xL_mKow",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/nOFbi0WLpkq1hl6xL_mKow",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/CRx1R5OziEm8D2lRAju0nA",
+  "Created": "2026-12-04T21:26:28.644749Z",
+  "Updated": "2026-12-04T21:26:28.644749Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.7.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

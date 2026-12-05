@@ -1,0 +1,116 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Rapports_GenererRapportTxt" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+ xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_dtSynthese" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Mois" Type="InArgument(x:String)" />
+    <x:Property Name="in_CATotal" Type="InArgument(x:Double)" />
+    <x:Property Name="in_NbVentes" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_NbRejets" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_NbAlerte" Type="InArgument(x:Int32)" />
+    <x:Property Name="out_CheminTxt" Type="OutArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String><x:String>System.Data</x:String><x:String>System.Linq</x:String>
+      <x:String>System.Collections.Generic</x:String><x:String>System.Globalization</x:String>
+      <x:String>UiPath.Core</x:String><x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GenererRapportTxt  -  rapport + journal" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="modele" />
+      <Variable x:TypeArguments="x:String" Name="lignesAgences" />
+      <Variable x:TypeArguments="x:String" Name="alertes" />
+      <Variable x:TypeArguments="x:String" Name="rapport" />
+      <Variable x:TypeArguments="x:String" Name="cheminTxt" />
+      <Variable x:TypeArguments="x:String" Name="cheminJournal" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="cfg" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtSyntheseLocal" />
+      <Variable x:TypeArguments="x:Double" Name="caLocal" />
+      <Variable x:TypeArguments="x:Int32" Name="nbAlerteLocal" />
+      <Variable x:TypeArguments="x:Int32" Name="nbVentesLocal" />
+      <Variable x:TypeArguments="x:Int32" Name="nbRejetsLocal" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log  -  GenererRapportTxt" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+      <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">"GenererRapportTxt  -  mois " + in_Mois</CSharpValue></InArgument></ui:LogMessage.Message>
+    </ui:LogMessage>
+    <Assign DisplayName="Assign  -  config par défaut" sap2010:WorkflowViewState.IdRef="Assign_0">
+      <Assign.To><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_0">cfg</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_0">in_Config ?? new Dictionary&lt;string, object&gt; { { "DossierSortie", "Data/Output" } }</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <If DisplayName="If  -  synthèse absente (mode autonome)" sap2010:WorkflowViewState.IdRef="If_0">
+      <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_99">in_dtSynthese == null</CSharpValue></InArgument></If.Condition>
+      <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_0">
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke  -  ConsoliderVentes (mode autonome)" UnSafe="False" WorkflowFileName="Ventes/ConsoliderVentes.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_0">
+          <ui:InvokeWorkflowFile.Arguments><scg:Dictionary x:TypeArguments="x:String, Argument">
+            <OutArgument x:Key="out_dtSynthese" x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_98">dtSyntheseLocal</CSharpReference></OutArgument>
+            <OutArgument x:Key="out_CATotal" x:TypeArguments="x:Double"><CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_97">caLocal</CSharpReference></OutArgument>
+            <OutArgument x:Key="out_NbAlerte" x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_96">nbAlerteLocal</CSharpReference></OutArgument>
+          </scg:Dictionary></ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+        <Assign DisplayName="Assign  -  nbVentesLocal" sap2010:WorkflowViewState.IdRef="Assign_01"><Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_95">nbVentesLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_98">dtSyntheseLocal.AsEnumerable().Sum(r =&gt; Convert.ToInt32(r["NbVentes"]))</CSharpValue></InArgument></Assign.Value></Assign>
+        <Assign DisplayName="Assign  -  nbRejetsLocal" sap2010:WorkflowViewState.IdRef="Assign_02"><Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_94">nbRejetsLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_97">2</CSharpValue></InArgument></Assign.Value></Assign>
+      </Sequence></If.Then>
+      <If.Else><Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_00">
+        <Assign DisplayName="Assign  -  dtSyntheseLocal" sap2010:WorkflowViewState.IdRef="Assign_03"><Assign.To><OutArgument x:TypeArguments="sd:DataTable"><CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_93">dtSyntheseLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="sd:DataTable"><CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_96">in_dtSynthese</CSharpValue></InArgument></Assign.Value></Assign>
+        <Assign DisplayName="Assign  -  caLocal" sap2010:WorkflowViewState.IdRef="Assign_04"><Assign.To><OutArgument x:TypeArguments="x:Double"><CSharpReference x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpReference`1_92">caLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Double"><CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_95">in_CATotal</CSharpValue></InArgument></Assign.Value></Assign>
+        <Assign DisplayName="Assign  -  nbAlerteLocal" sap2010:WorkflowViewState.IdRef="Assign_05"><Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_91">nbAlerteLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_94">in_NbAlerte</CSharpValue></InArgument></Assign.Value></Assign>
+        <Assign DisplayName="Assign  -  nbVentesLocal" sap2010:WorkflowViewState.IdRef="Assign_06"><Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_90">nbVentesLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_93">in_NbVentes</CSharpValue></InArgument></Assign.Value></Assign>
+        <Assign DisplayName="Assign  -  nbRejetsLocal" sap2010:WorkflowViewState.IdRef="Assign_07"><Assign.To><OutArgument x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_89">nbRejetsLocal</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32"><CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_92">in_NbRejets</CSharpValue></InArgument></Assign.Value></Assign>
+      </Sequence></If.Else>
+    </If>
+    <ui:ReadTextFile FileName="Modeles/Modele_Rapport.txt" DisplayName="Read Text File  -  modèle" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+      <ui:ReadTextFile.Content><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">modele</CSharpReference></OutArgument></ui:ReadTextFile.Content>
+    </ui:ReadTextFile>
+    <Assign DisplayName="Assign  -  lignesAgences" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">lignesAgences</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">string.Join(Environment.NewLine, dtSyntheseLocal.AsEnumerable().Select(r =&gt; r["Agence"].ToString().PadRight(18) + " | " + r["NbVentes"].ToString().PadLeft(4) + " ventes | CA " + Convert.ToDouble(r["CA"]).ToString("N0", new CultureInfo("fr-FR")).PadLeft(14) + " | " + (Convert.ToDouble(r["TauxRealisation"]) * 100).ToString("N1", new CultureInfo("fr-FR")) + " %"))</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  alertes" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">alertes</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">nbAlerteLocal == 0 ? "Aucune agence sous le seuil." : string.Join(Environment.NewLine, dtSyntheseLocal.AsEnumerable().Where(r =&gt; r["Alerte"].ToString() == "OUI").Select(r =&gt; r["Agence"].ToString() + " : " + (Convert.ToDouble(r["TauxRealisation"]) * 100).ToString("N1", new CultureInfo("fr-FR")) + " % &lt; seuil"))</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  rapport = modèle avec balises remplacées" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">rapport</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">modele.Replace("{Mois}", in_Mois).Replace("{DateGeneration}", DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")).Replace("{NbVentes}", nbVentesLocal.ToString()).Replace("{NbRejets}", nbRejetsLocal.ToString()).Replace("{CATotal}", caLocal.ToString("N0", new CultureInfo("fr-FR"))).Replace("{LignesAgences}", lignesAgences).Replace("{Alertes}", alertes)</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign  -  chemin fichier TXT" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">cheminTxt</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">cfg["DossierSortie"].ToString().Replace("\\", "/") + "/Rapport_Ventes_" + in_Mois + ".txt"</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <ui:WriteTextFile DisplayName="Write Text File  -  rapport" sap2010:WorkflowViewState.IdRef="WriteTextFile_1">
+      <ui:WriteTextFile.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">cheminTxt</CSharpValue></InArgument></ui:WriteTextFile.FileName>
+      <ui:WriteTextFile.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">rapport</CSharpValue></InArgument></ui:WriteTextFile.Text>
+    </ui:WriteTextFile>
+    <Assign DisplayName="Assign  -  chemin journal" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">cheminJournal</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">cfg["DossierSortie"].ToString().Replace("\\", "/") + "/journal_robot.txt"</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+    <ui:AppendLine DisplayName="Append Line  -  journal" sap2010:WorkflowViewState.IdRef="AppendLine_1">
+      <ui:AppendLine.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">cheminJournal</CSharpValue></InArgument></ui:AppendLine.FileName>
+      <ui:AppendLine.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | GenererRapportTxt | OK | " + in_NbVentes + " ventes, " + in_NbRejets + " rejets, " + in_NbAlerte + " alertes"</CSharpValue></InArgument></ui:AppendLine.Text>
+    </ui:AppendLine>
+    <Assign DisplayName="Assign  -  out_CheminTxt" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">out_CheminTxt</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">cheminTxt</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

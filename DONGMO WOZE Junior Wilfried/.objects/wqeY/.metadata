@@ -1,0 +1,11 @@
+﻿{
+  "Name": "SauceDemoLogin",
+  "Type": "App",
+  "Id": "wqeYc9N2BEukZtDTJfBCIA",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/wqeYc9N2BEukZtDTJfBCIA",
+  "Created": "2026-12-04T21:40:17.882439Z",
+  "Updated": "2026-12-04T21:40:17.882439Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

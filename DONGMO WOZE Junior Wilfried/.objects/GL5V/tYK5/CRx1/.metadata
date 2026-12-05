@@ -1,0 +1,14 @@
+﻿{
+  "Name": "SauceDemo Login Page",
+  "Description": "The SauceDemo login page used before catalogue extraction",
+  "Type": "Screen",
+  "Id": "CRx1R5OziEm8D2lRAju0nA",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/CRx1R5OziEm8D2lRAju0nA",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/tYK5IISTyUeDO0TZZo7m5Q",
+  "Created": "2026-12-04T21:25:31.115319Z",
+  "Updated": "2026-12-04T21:25:31.115319Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.7.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

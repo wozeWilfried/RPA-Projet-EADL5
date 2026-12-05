@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Login Button",
+  "Description": "Login button on the SauceDemo login page",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "n6VOhS-ysU6d3iYUJKEkFg",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/n6VOhS-ysU6d3iYUJKEkFg",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/CRx1R5OziEm8D2lRAju0nA",
+  "Created": "2026-12-04T21:26:28.663168Z",
+  "Updated": "2026-12-04T21:26:28.663168Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.7.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

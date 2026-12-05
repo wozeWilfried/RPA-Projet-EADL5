@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Products Title",
+  "Description": "Products title displayed on the SauceDemo inventory page",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "bq-yac82FEWC_-d1agTFdA",
+  "Reference": "kI3nJSvaqUOvVEElmQMxBw/bq-yac82FEWC_-d1agTFdA",
+  "ParentRef": "kI3nJSvaqUOvVEElmQMxBw/CRx1R5OziEm8D2lRAju0nA",
+  "Created": "2026-12-04T21:29:00.593524Z",
+  "Updated": "2026-12-04T21:29:00.593524Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.7.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
