@@ -1,0 +1,6 @@
+{
+  "Name": "tp4_CamDistrib-Bot",
+  "ProjectType": "Process",
+  "Description": "réalisation de CamDistrib-Bot, un ensemble de robots logiciels UiPath qui automatisent ces tâches répétitives, s'exécutent à heure fixe (planification) ou dès qu'un événement survient (dépôt d'un fichier, réception d'un e-mail), et rendent compte par des rapports TXT/Excel et des e-mails.",
+  "MainFile": "Main.xaml"
+}

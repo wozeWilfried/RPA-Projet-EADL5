@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Edge Swag Labs",
+  "Type": "App",
+  "Id": "5ba5wZs2a0uk-AXVIBztNQ",
+  "Reference": "JD7uIuiZJkmMDNRe0xhyfQ/5ba5wZs2a0uk-AXVIBztNQ",
+  "Created": "2026-12-04T14:17:42.5650929Z",
+  "Updated": "2026-12-04T14:17:42.5650929Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

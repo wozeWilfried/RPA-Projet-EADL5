@@ -1,0 +1,61 @@
+{
+  "name": "tp4_CamDistrib-Bot",
+  "projectId": "43c20413-308d-4ac1-b8ee-8abb6d4018a1",
+  "description": "réalisation de CamDistrib-Bot, un ensemble de robots logiciels UiPath qui automatisent ces tâches répétitives, s'exécutent à heure fixe (planification) ou dès qu'un événement survient (dépôt d'un fichier, réception d'un e-mail), et rendent compte par des rapports TXT/Excel et des e-mails.",
+  "main": "Main.xaml",
+  "dependencies": {
+    "UiPath.Excel.Activities": "[3.6.0-preview]",
+    "UiPath.Mail.Activities": "[2.13.0-preview]",
+    "UiPath.PDF.Activities": "[4.7.0]",
+    "UiPath.System.Activities": "[26.10.2]",
+    "UiPath.UIAutomation.Activities": "[26.10.10]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "26.0.194.0",
+  "projectVersion": "1.0.2",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "e4d85ef7-88a3-4cce-b8a9-9a4772802229",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows"
+}

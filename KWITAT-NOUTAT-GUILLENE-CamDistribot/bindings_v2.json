@@ -1,0 +1,45 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Get Credential",
+      "activityId": "GetRobotCredential_1",
+      "resource": "asset",
+      "key": "carmelguillene93@gmail.com's workspace.CamDistrib_SMTP",
+      "id": "assetcarmelguillene93@gmail.com's workspace.CamDistrib_SMTPcarmelguillene93@gmail.com's workspaceFalseCamDistrib_SMTPFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "carmelguillene93@gmail.com's workspace",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "CamDistrib_SMTP",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Send SMTP Email",
+      "activityId": "SendMail_1",
+      "resource": "Connection",
+      "key": "e75f57db-888f-48a3-88be-be07854e124e",
+      "id": "Connectione75f57db-888f-48a3-88be-be07854e124ee75f57db-888f-48a3-88be-be07854e124eFalse",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "e75f57db-888f-48a3-88be-be07854e124e",
+          "isExpression": false,
+          "displayName": "Connexion",
+          "description": "La connexion à utiliser"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "UseConnectionService": "True",
+        "Connector": "uipath-mail-mail"
+      }
+    }
+  ]
+}
