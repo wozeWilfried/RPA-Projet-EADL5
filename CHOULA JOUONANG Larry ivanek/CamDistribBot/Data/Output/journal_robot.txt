@@ -1,0 +1,98 @@
+﻿2026-12-02 22:35:29 | Démarrage | OK
+2026-12-02 23:10:41 | Démarrage | OK
+2026-12-02 23:10:41 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-02 23:10:41 | Rapport Excel | OK : 
+2026-12-02 23:10:41 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-02 23:10:41 | Fin | OK
+2026-12-02 23:20:30 | Démarrage | OK
+2026-12-02 23:20:30 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-02 23:20:30 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-02 23:20:30 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-02 23:20:30 | Fin | OK
+2026-12-03 13:29:05 | Démarrage | OK
+2026-12-03 13:29:05 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:29:05 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:29:05 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:29:05 | Fin | OK
+2026-12-03 13:39:47 | Démarrage | OK
+2026-12-03 13:39:47 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:39:47 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:39:47 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:39:47 | Fin | OK
+2026-12-03 13:48:23 | Démarrage | OK
+2026-12-03 13:48:23 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:48:23 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:48:23 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:48:23 | Fin | OK
+2026-12-03 13:55:55 | Démarrage | OK
+2026-12-03 13:55:55 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:55:55 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:55:55 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:55:55 | Envoi e-mail | OK
+2026-12-03 13:55:55 | Fin | OK
+2026-12-03 21:50:12 | Démarrage | OK
+2026-12-03 21:50:12 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 21:50:12 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 21:50:12 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 21:50:12 | Envoi e-mail | OK
+2026-12-03 21:50:12 | Fin | OK
+2026-12-03 21:54:11 | Démarrage | OK
+2026-12-03 21:54:11 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 21:54:11 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 21:54:11 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 21:54:11 | Envoi e-mail | OK
+2026-12-03 21:54:11 | Fin | OK
+2026-12-05 16:04:13 | Démarrage | OK
+2026-12-05 16:04:13 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 16:04:13 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 16:04:13 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 16:04:13 | Envoi e-mail | OK
+2026-12-05 16:04:13 | Fin | OK
+2026-12-05 16:04:43 | Démarrage | OK
+2026-12-05 16:04:43 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 16:04:43 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 16:04:43 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 16:04:43 | Envoi e-mail | OK
+2026-12-05 16:04:43 | Fin | OK
+2026-12-05 16:05:38 | Catalogue web | OK
+2026-12-05 16:05:44 | Envoi catalogue | OK
+2026-12-05 16:32:32 | Démarrage | OK
+2026-12-05 16:32:32 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 16:32:32 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 16:32:32 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 16:32:33 | Envoi e-mail | OK
+2026-12-05 16:32:33 | Fin | OK
+2026-12-05 16:33:18 | Relances clients | OK : 8 relances
+2026-12-05 16:33:26 | Catalogue web | OK
+2026-12-05 16:33:33 | Envoi catalogue | OK
+2026-12-05 16:49:27 | Démarrage | OK
+2026-12-05 16:49:27 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 16:49:27 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 16:49:27 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 16:56:48 | Démarrage | OK
+2026-12-05 16:56:48 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 16:56:48 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 16:56:48 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 16:56:52 | Envoi e-mail | OK
+2026-12-05 16:57:13 | Relances clients | OK : 8 relances
+2026-12-05 16:57:19 | Catalogue web | OK
+2026-12-05 16:57:21 | Envoi catalogue | OK
+2026-12-05 16:57:21 | Fin | OK
+2026-12-05 18:49:47 | Démarrage | OK
+2026-12-05 18:49:47 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 18:49:47 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 18:49:47 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 18:49:55 | Envoi e-mail | OK
+2026-12-05 18:50:43 | Relances clients | OK : 8 relances
+2026-12-05 18:50:51 | Catalogue web | OK
+2026-12-05 18:50:56 | Envoi catalogue | OK
+2026-12-05 18:50:56 | Fin | OK
+2026-12-05 18:56:39 | Démarrage | OK
+2026-12-05 18:56:39 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-05 18:56:39 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-05 18:56:39 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-05 18:56:55 | Envoi e-mail | OK
+2026-12-05 18:57:34 | Relances clients | OK : 8 relances
+2026-12-05 18:57:42 | Catalogue web | OK
+2026-12-05 18:57:49 | Envoi catalogue | OK
+2026-12-05 18:57:49 | Fin | OK

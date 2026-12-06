@@ -1,0 +1,23 @@
+﻿=====================================================
+   CAMDISTRIB SA – RAPPORT AUTOMATIQUE DES VENTES
+=====================================================
+Période            : 2026-10
+Généré le          : 05/12/2026 18:56
+Robot              : CamDistrib-Bot (UiPath)
+-----------------------------------------------------
+Nombre de ventes   : 107
+Lignes rejetées    : 2
+CA total           : 21 044 300 FCFA
+-----------------------------------------------------
+CA PAR AGENCE
+  Douala-Akwa        2 552 850 FCFA  | taux 42,5 %
+  Yaoundé-Mvan       2 811 300 FCFA  | taux 51,1 %
+  Ebolowa            4 504 650 FCFA  | taux 180,2 %
+  Bafoussam          5 401 550 FCFA  | taux 180,1 %
+  Garoua             3 883 150 FCFA  | taux 138,7 %
+  Kribi              1 890 800 FCFA  | taux 94,5 %
+-----------------------------------------------------
+ALERTES
+  - Douala-Akwa : taux 42,5 %
+  - Yaoundé-Mvan : taux 51,1 %
+=====================================================

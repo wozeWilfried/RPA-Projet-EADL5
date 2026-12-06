@@ -1,0 +1,236 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TesterConnexion" this:TesterConnexion.in_MotDePasse="SuperSecretPassword!" this:TesterConnexion.in_Utilisateur="tomsmith" this:TesterConnexion.in_UrlLogin="https://the-internet.herokuapp.com/login" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_Reussite" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_Message" Type="OutArgument(x:String)" />
+    <x:Property Name="in_MotDePasse" Type="InArgument(x:String)" />
+    <x:Property Name="in_Utilisateur" Type="InArgument(x:String)" />
+    <x:Property Name="in_UrlLogin" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>TesterConnexion_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TesterConnexion" sap:VirtualizedContainerService.HintSize="661.3333333333333,1456" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Firefox The Internet" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,1433.3333333333333" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" ScopeGuid="36f6b0b3-5d4a-4624-b9b6-05c56fda44f7" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Faire" sap:VirtualizedContainerService.HintSize="450,1238.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Username'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,248" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="36f6b0b3-5d4a-4624-b9b6-05c56fda44f7" Text="[in_Utilisateur]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="the-internet.herokuapp.com/login" ContentHash="59O1Kz0wnE6DpZ1O4iTATA" DesignTimeRectangle="245, 679, 703, 49" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='username' tag='INPUT' type='text' class='' aaname='Username' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="e7b4e76a-d498-4303-94a2-ae01e13c2842" InformativeScreenshot="cb9cbce76bfe9c9257b73816cc225bc8.jpg" IsResponsive="True" Reference="3EqgX2JnU02mk8h_3y2Rtg/FQV2jf6fBkuHEwQReSkrOA" ScopeSelectorArgument="&lt;html app='firefox.exe' title='The Internet' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target DesignTimeRectangle="245, 654, 703, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='Username' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Username' /&gt;" Guid="aaf5b90c-1e56-4d27-a5f5-544ad21e01e4" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Password'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,248" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="36f6b0b3-5d4a-4624-b9b6-05c56fda44f7" Text="[in_MotDePasse]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="the-internet.herokuapp.com/login" ContentHash="u1SNWKwVv0CMpnCXurmh2Q" DesignTimeRectangle="245, 774, 703, 48" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='password' tag='INPUT' type='password' class='' aaname='Password' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="3897ebeb-05aa-4653-b59a-65b3ad251e19" InformativeScreenshot="317707ed8335c5ecb21497aa07801824.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/5ur-nH2PP0ycrWgCa1rSkA" ScopeSelectorArgument="&lt;html app='firefox.exe' title='The Internet' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target DesignTimeRectangle="245, 749, 703, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Password' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Password' /&gt;" Guid="2463b7ad-60d8-48db-af05-ad82b6dacf9c" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Login'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,195.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="36f6b0b3-5d4a-4624-b9b6-05c56fda44f7" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="the-internet.herokuapp.com/login" ContentHash="MyjucFAk6022nlUfq2thWQ" DesignTimeRectangle="245, 843, 244, 89" ElementType="Button" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='radius' aaname=' Login' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Login' /&gt;" Guid="9ed3fcb6-d73f-4476-ac55-583b0852aa33" InformativeScreenshot="ecba3d828b9705d7c3cfb878b9068e75.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/YW4-aEiWr0mUtPz8NDHf0w" ScopeSelectorArgument="&lt;html app='firefox.exe' title='The Internet' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target DesignTimeRectangle="281, 864, 171, 48" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='I' type='' class='fa fa-2x fa-sign-in' aaname=' Login' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Login' /&gt;" Guid="d0132c5d-9755-4ccc-a4c4-b03ee5e4f8df" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NGetText DisplayName="Get Text 'Your password is invali…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143.33333333333334" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="36f6b0b3-5d4a-4624-b9b6-05c56fda44f7" TextString="[out_Message]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="the-internet.herokuapp.com/login" ContentHash="7iJtfocXjU2wFgkFPW9fNg" DesignTimeRectangle="244, 327, 1455, 53" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='flash' tag='DIV' /&gt;" Guid="829c769c-4b84-482d-9667-6b2161f2c612" InformativeScreenshot="c1e8e2aff2057d02b5135ef825a7463c.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/oWXjRBJLd0eEANUzqfdbUw" ScopeSelectorArgument="&lt;html app='firefox.exe' title='The Internet' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <Assign sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">[out_Reussite]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">[out_Message.Contains("You logged into a secure area")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TesterConnexion : &quot; + If(out_Reussite, &quot;connexion réussie&quot;, &quot;identifiants invalides&quot;) + &quot; | message = &quot; + out_Message.Replace(&quot;×&quot;, &quot;&quot;).Trim]" />
+            <If Condition="[out_Reussite]" DisplayName="If connexion réussie (Logout)" sap:VirtualizedContainerService.HintSize="416,400" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,255" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Logout'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,195" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="36f6b0b3-5d4a-4624-b9b6-05c56fda44f7" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="the-internet.herokuapp.com/secure" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='A' href='/logout' /&gt;" Guid="a7e4b2c1-8d3f-4e91-b5a2-6f1c9d0e3b48" ScopeSelectorArgument="&lt;html app='firefox.exe' title='The Internet' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-11, -11, 1942, 1102" BrowserType="Firefox" ContentHash="7uvasy3WVUCJuCZW1admjA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAABJTSURBVGhDxZgHVFTntoCPBdGIir3R1FiiUUHqMHSGYRpFUQQFxQJEUSyJ8T1SLNxcvYmF5EZNMdEYjb2gYlfS1KixRFGxAIIUO2I0FmS+t/4zMwYyZt3k3pf3XOs7M2efGdf+/r33/49K0v/DH+5FBnEvooiqiCSqIqT/BKvA/wFJ3ItA5q6hiLsG6T/BKvAXk8RdA9yLhCpZACr1M6nUS/8uVoG/jDu6aCr1UCkEIkwC4v0dPdzWuXJbJ/07WAX+Em5oXLipreS2Tqx47dUXycMtbRE3NPbc0IjP/imsAn8JFerNXAuHGxrTisvJP1t9uKkVz3KtvvcHsAr8r1MSEsTVUCgLgwq1WG1T4pbkxf1NDVwPF8+XUaEWwn8Yq8Bz2egYRLZzEtnO0p+mIHAZV4KhJARKQ+G6xpT0LUvy8uojV6g8DMpUkylTSX8Uq4AVX7ZbyNpOsNFxJhsdhUxdvla68rVSvFpzVmFPvhIu+UNBIBQFm5IUqy2StmBafdOzUhWUhCZREir9EawCdVjSZhmft4GV7WFtp5ms7SQ9Y73Sle3KkzW7lbNqdiul58EpryTO+MA5X7jgZxIRlRCJioSv1cK0+sjtVhwCV0JduRIqURblSlmUeH0uVoFnvNtuIVlt4KPWsEyWmMnK9pLMIr+ZfKGE9Urur/eLub/eT3oeHB2wjBMe8JMX5JlFLgeYkhQrLRBJi/kQr/Lqh1gEKilU2VcXR62gPCqJ8ijpeVgFZGZ3TuLvHWBeW/igNXzSCpa3yWV5G4lMv2XM84MlfgiJJyuVwU9WKqXnwcF+ufzgCscGUEekMAh5LkSiImGBkPp19aFIBQWqk/kHIxWURkJZRBJlEdJvsQrwhrMLbztWktkJ5raH+W3hw1bwaSuY4b2MGUrI9EOWWOwHS5XRLFVKFrJ9rrhuU5TM3K4o2Xw0Obvy5NSVnM74jJKPp3H/QLRJxFIJMReFYjaCTFikhEChEAjj0Tl15pMiwxlK9VCqc6VUJ9Wmzo3M610284YzzHSAdzrCP9rDgjawyCyxoi2s7gArXoSl/WGxYiaLFdImz4KkLd5FRdsUJezwLWWnbxm7fMvkV3Ev4tv8L3Jo/EZu5YyE8+a5uGiejWdCIabVFwKXw+CimntndUuMxTq4qj3JVa1Umzo3TOoRxKsvwn91gTedYFZn+HtHeLcdLGxtklhaS2KDA2zqUpk7eEPuJp8itvpeZYeyjN3KcvYqK9inrGCvsly+32mW2OxVyCbfPE7M+tDUTmcVpork+8GFALgUDJdDTclfUsOFcJ6c05wxXtFAsQZKwpMoCZcsPHsjk9ZrM5N6wGvd4L9d4C0nmC0kOsB7ZonF1hJP1vRh76BcNgdUsC3wOjsDbrDb/zr7/K6xX3lNFtmjLJcrsdWnmI2el1njdo6D4xfDKW84rYA8JZwNgPNBkB8CF0yrT344nNdiLAjHeEUNxWFFFIdJFp69YWxfF1J7w4ReMKU7TOsKGS7wtiNkdoY5QqJt3Up80Ra+6gDrO8sSh5I3sDn0NltDbpMTfIudQTfZHXCDPQHXZaFdynJOZazh/IL3OTlzCTlROziUvgBO+MBJX/jJH04HQl4InFXBOTWc18A5LVzQYCwMgysqgStXVJJAvsiM6jeZsS/DuN4wsadJ4nUh4QwzhEQns0StdhIz8UUbk8S6zrDZibKsUewcfI7NYZVsUVWyNdQkkxN0k5zA6+wKv0zBx3PNwxrMzz8M5PHhUDjqCz/6wfFAOBkMp1RwWg1nNJCnM1chzDQbRaqFFKkkgXyRSXDbzKh+kCwkXoL0njD1RZjtDB85wApH2OoC27qKvoe1zvBJW8sWC6vkww42mT5XNG8yObH5bAivYlPYXbao7rAl9BabA6+xUXmVo9NWmIZWDK/gjB8c8ocfAuFIMBxTwXE1nNDAKR2c08kCRjEbBWG5FIRJAvkiE+9eSaIrJok+MP4l+Jvzr4ltdIQtzrC9K+zqDvt6wte9YVcPWO8E6x1gZTtY01GuhPz8uDvZIwpZo/2ZdZoq1qsrWRdyk7UBZaz2KeT8+zORf2pYEBX4NhC+D4aDKjishiMaOKaDM2aBi+FwSUYSyBeZIZ4Q7w4jXGF0P0jpA1N6wPL2sLqjKUGR2LYusPNF2NMDDrwE3/SBQ/3g6AA46Yn800FskRf9ubj2HZZFPWRFxC+s1N9nlfYeq8JuszKogi99i1gdcJzHR0NMu5GFbwNgfwjkquAbNXyngYM6yAvHeCkMY75GngfyNa7ki5/T+RqJKEUQg7wh1hOGDagr8VoPWNER1pmrkO0COZYq9ILc3vDdy3C4v+nEPeUpJ3JkyVKWDHnKxzFPWDrwMZ9HPWSZ4WeWh99hecg1lvld4TOPcxyfMdv0HQuHFbAjBHaFwZ5w2KeFA3o4rcJ4MQTjGa1pqM9rgzgvzoHzWgmDMohIBSYJD2uJib1gTlf4zAk2ONetwv6XOL80mey3VrF0wgnmxj/k3WHVzI+vISvOyD+H1rBocDUfDXzExxH3+VR7h09DK/jEr4iPPc+xTr/ZJF6b7BDIVsM2DeToYKcB8v3lLdZ4XAs/iYrog8gT/ybO00sP3aOS0Cl5rsSzwTZvsQu7mqqwvStlX6j4YPgOMgxFvBFTzltxt3h7eBWzEh+QmfiIOcOfMC++moWxT/hg0CM+jPyZRdrbLA4tZ5FfIR965PHBy0fhUP+6ZAfC2nBYr4WNetgbLh92xtOBGA/pMB7Tw3FDEsfF/0ocN0h3+sYMItyfuhLmdrIMtthiX+kNM7rLs3B7hQcZIfuYqjrFVEM+r8YU8VpcGdMSbjB9xB0yRlbx9oj7zB7+gDlDH/BezAMWRFaRpbnJ+yFXeV95iSz3n1jQ5zBVG/1NsyTIdYVN/rBcA1/q4KsIOOgPPykwHg+kJteA8XsDj76LGPTouwhJEpfippODa4JCsJKwDHaCGyT1hzF9YXpP+fT9JG4uaYpc0kJ+IE13irRB50mLK2BiQgmTRpQzdeQNpo24RcbwO8wYeofMQXeYG3GLd9UVvBd0hXmK87zndoJ3X/qOR9musKcX7HoZdrjBqgBYooNPDRjXauCIN/yooOabUGp2RWDcH8mT/ZHBT/ZHSpK4lDWdGvSwfzSEBtaVGGiWiHOH4W4wsr9pLr5yYH70AlK8dpEc+DVjNYcZG3WCsUPySB52kdSEQsYnFpOeUMrUYeVMjy3nzYHlzNKX8o6qmDn+l5jjdZo5/Y7w9x65sLU7bOkNm/rDBndYGoRxoYGaxRGwTwHfe8vDXbNXRU12JMYdUbA7Kojd4t8Du6Ok3c3Ht7njNBICQyA0CNQBoPWDCF+I9oHBXjDUPBeipeZ3Zc/riSR5bmWk305GqA4wQn+QEYOOMTL2FKPizzJ2WD6p8ZeYMLSAKTEFTIssIENzibeD85mtyCNzwI9k9v6OdRHzYHUvWNUXvnSDFV4YF6qpmRONcU0g7PWEA97wjYKnG7TUrIvCuCWam+uiu91cFy1J4tLYOaJ+aYsJJTUKtUkiJAjCzBIGX4jy+bWlRDWS+/Hgi26kBKxmmGILwwJ3EK/eR7zhW+IHHmb44GOMGHKSUYN/ImXQGdIi85isPcO00NP8t99J3vQ8xoy+B5nRYz8n00fAp33gY1f4yAOW+PB0VgQ1nwTBVg/I8YRd3rBXQfXySGpWRvN07cC7TVwMDZq4GCRJXAQFdpNWPeg1GJQqCAiBYCERCBp/0NdqKUs1ZnRnx/RhxCs2E++7hfiA7cSpdhOnPUBcxDfER31PYuRhRhmOkKI5SlroESYH/MBr3geZ7votb/Taz3zX1bCwDyzoD/M9YJ4PxrkB1CwIhtXusN4DNnlBtg81a4OoXhLN088G8svng3J++XyQJJAvgny7SckVrV4BHzX4ColQCA42zYXa//nVmNuNJaOnmyQEymziA3OIC91FnHov8eH7SVQdYHRwLql+uaR5H2Cy2z5e7bOb6T13UT5JDbP6w0wPmOkNs3whyxOWDoDl7vClJ6z2gnU+VH+koTprEE8Xx1C1KGZa1aIYSSBfBMtaprQvtZvEvReHgnc4+IaBf2jdlrJUwzIbQmR2d5aMfv1XCbki2cT7bSXefzvD/bcz0jeHMV45vOKWw4S+OWT038SxIaPhVTeY6gFTfWC6Aua6Q9YA+NDd1E5LvWCZN8blvjx+J5rqf8TwdOFgTs2I6XlqRowkkC+CRo76+hfs0teU2o/jiWsEeIWDIqxWS1mqYZ4Nua3MIqn9OZahZ0zQV3VFzCR4b2GUx1ZS3Lax0PeflA7Vwmh3GOMFKT4miRlukDnAJDHPA7K84J/e8JEP1f9Q8/jNGKpnD+FeZuwOW+eIBrbOEZJAvlj4qmVq31K7dMrbjqbGQ4/RS2NuqVrVELOh+o2IqIhorSQ3vokcxXzVXDJDsuTkxyhX87egLFapMsiPjDGd8jFeEOcFozxgghtMcYPXB0CGO7ztCZleMMcb3vPB+K4fD6cM4vG0WKozhpI/NVaXPzVWsvDsjaCRo77hBbv0tSXN0rjhkECNuwGjp9ZcDbWpGrXbyiKi8TOdHWJG5GH3MSU52LMW4t7r1xNe3pIHmCqRKkQ8YIonTPOCDG942wcyFfwyPpKHKbE8nhDHz5PjD9o6GWxtnQyShWdv5JsOIfVWtkzpe9Uuvaq4+StUdR/KU/dIUzWEiJgNS1vVrohoLTEj4hC0VMUiIyoj2kzsYEJKFvMybQLytuwJiV4w2gtSvWGCD0xRwDRfHo9Tcz9uKA9HDuPx2OGsGxjrKnKUOoSIXE3UuekQItk4am2ON5v41tVmE7nSIoU73eKoHhBFjXsERg+dqa2eKxJctyoWGVEZi5BoNVmqlpggxgfiFJCogNG+kKrkcaKae9o4HkQP51FsIldjE+bZOOlsbJx0Um3q3MiBDiH1bJ30zS7ape+62iyNKy2SqXAYTrXbQJ7KIobfiJhnxM+89f5WRlTGIiR2MSFVW8xCpBJilBDnx6PIcCp9h/FzcCIPwkdSqU86ZOusb261+s+rgEwnff0pbUd0LbKblCfmoahFMiXtRnC/95BaIqIi5tYSMyKG3VIVIWOpTFDwr0LiZ4qQsohZ5CxoA7jva+B2nwSqBozkvvdo7vqPyXvdLbab1FlbT+qslaywCphp4KBrmNo+oXuRXfpZUyVSuGyfxA2XOB71GyyLiNZ66h5hnhEdeGrqyojK1BYS27GQsohZ5IKDeeqn4la3WG50TuJO1zHc7ZlCVd/Uqk/7JLo3dNI1bOikk56HVeDZg3bh9Ro46WyS2yf0KLKbdPZqswkUt0il0H40l1snct0ljof9BvPEdRDVbtE8HRBZR8ZUGXObCaHaUuKkF2JKFdXe4dx+cTBlbZO41nYsN9ukcrv9eK47pJ1N7hLfy8ZJ28jGSSv9HlaBOg87hdazcdLbjG2f0POcXfp6cUaUNB8vV6PAfhQXWyZS5hBPZY9YHvWL4YmbRcZcGXeDSUjMjBCSK6ShxkPLvd5RXHcaSknrUZS1Hov4GXO9ZRo37dMptk/fPa7T8B42zlobqVNIPamTaOvfwSrwWzqGC4lGTZwNbXa0GJd81W5SldihSpqPk0UK7cdw2X6kLFPUfhglneO43iWW612GcL3rEG50HSxzs+sQyhziKOkwnMKWo7jScgwl9imU2Y+josUErjWfREWzKVXHW6TPbOJsaNvIUWcjFlDqFCoW8vexCjwPZ029eg76ho2d9M2HdRj28o/NJmYJkVJZZDzizBAyRS3Gyi1WIDPqGSJW2GKsvKOJNhTfES1ZZjeJcrspVLzwGvl2U9cndBjep7Gz3r6Bk66h5BBWT3IIk/4lVoHfw1FdT+oc3qCRo9a2ibO+Vbwskp5V3HTyVfEjULSXSEoMvEjQxDhzsmnyMyEsPlvWdArlL7xKyQuvXT3edErWrNZjleZVbyQ5aupLjhrpD2MV+Fd0Dqtf38HQ0NZR17ixs751YxeD4+JWyfqDzSdmXrCbvKe46ZRSkWBdpsoJF7/waumFplP3/Nh0ctaSlqk68V3xd9g665vUd9A0lDrq6kkdddKfwirwR2mnqV/fQdugoYOuka2j3q6xs75VY2d9RzkpF0OXxi4RXesiYgYn+TPOhta2TvqmDR20Ng06aRpIHcLqSx3CpH8Lq8CfpV2YOGDqS53DGzZw1NjYOOoa2TrpbBu7GBo3cYmUaewS0djWSWsrnjVwFDuLtoHkoK0vdQyrJ3UMk/4T/gci8+NIXWsAzAAAAABJRU5ErkJggg==" InformativeScreenshot="5b5586e1c9115800a10c51d6d71c44bb.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/VZx29IQDMk6jWHUjunKC2g" Selector="&lt;html app='firefox.exe' title='The Internet' /&gt;" Url="[in_UrlLogin]" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

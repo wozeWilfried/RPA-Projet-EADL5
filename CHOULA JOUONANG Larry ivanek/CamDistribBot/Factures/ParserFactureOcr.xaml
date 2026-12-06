@@ -1,0 +1,230 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ParserFactureOcr" this:ParserFactureOcr.in_TauxTVA="0.1925" this:ParserFactureOcr.in_TexteBrut="" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TexteBrut" Type="InArgument(x:String)" />
+    <x:Property Name="in_TauxTVA" Type="InArgument(x:Double)" />
+    <x:Property Name="out_Fournisseur" Type="OutArgument(x:String)" />
+    <x:Property Name="out_NumFacture" Type="OutArgument(x:String)" />
+    <x:Property Name="out_DateFacture" Type="OutArgument(x:String)" />
+    <x:Property Name="out_TotalHT" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_TVA" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_NetTTC" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_Statut" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Motif" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ParserFactureOcr_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ParserFactureOcr" sap:VirtualizedContainerService.HintSize="650,2400" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strTexte" />
+      <Variable x:TypeArguments="x:String" Name="strHtBrut" />
+      <Variable x:TypeArguments="x:String" Name="strTvaBrut" />
+      <Variable x:TypeArguments="x:String" Name="strTtcBrut" />
+      <Variable x:TypeArguments="x:Boolean" Name="blnExtractionOk" />
+      <Variable x:TypeArguments="x:Boolean" Name="blnTvaOk" />
+      <Variable x:TypeArguments="x:Boolean" Name="blnTtcOk" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Normaliser texte" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strTexte]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_TexteBrut, "")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extraire Fournisseur" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_Fournisseur]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(strTexte.Split({vbCrLf, vbLf}, StringSplitOptions.RemoveEmptyEntries).Select(Function(l) System.Text.RegularExpressions.Regex.Replace(l, "^[\s\|_~\[\]\-]+|[\s\|_~\[\]\-]+$", "").Trim()).FirstOrDefault(Function(l) l.Length &gt;= 4 AndAlso Not l.ToUpper().Contains("FACTURE") AndAlso Not l.ToUpper().Contains("NIU") AndAlso System.Text.RegularExpressions.Regex.IsMatch(l, "[A-Za-zÀ-ÿ]{3,}")), "")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extraire N° Facture" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_NumFacture]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(strTexte, "FAC-\d{4}-\d{4}", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Value.ToUpper()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extraire Date" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_DateFacture]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(System.Text.RegularExpressions.Regex.Match(strTexte, "Date\s*[:\-]?\s*(\d{2}/\d{2}/\d{4})", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Success, System.Text.RegularExpressions.Regex.Match(strTexte, "Date\s*[:\-]?\s*(\d{2}/\d{2}/\d{4})", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Groups(1).Value, System.Text.RegularExpressions.Regex.Match(strTexte, "\b\d{2}/\d{2}/\d{4}\b").Value)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Nettoyer Total HT brut" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strHtBrut]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Match(strTexte, "Total\s+HT\s*[:\-]?\s*([\d\s\u00A0.,]+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Groups(1).Value, "[^\d.,]", "").Replace(",", ".").Trim("."c)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Convertir Total HT" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">[out_TotalHT]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">[If(System.Text.RegularExpressions.Regex.IsMatch(strHtBrut, "^\d+(\.\d+)?$"), Double.Parse(strHtBrut, System.Globalization.CultureInfo.InvariantCulture), 0.0)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Nettoyer TVA brut" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strTvaBrut]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Match(strTexte, "TVA[^:\r\n]*[:\-]\s*([\d\s\u00A0.,]+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Groups(1).Value, "[^\d.,]", "").Replace(",", ".").Trim("."c)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Convertir TVA" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">[out_TVA]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">[If(System.Text.RegularExpressions.Regex.IsMatch(strTvaBrut, "^\d+(\.\d+)?$"), Double.Parse(strTvaBrut, System.Globalization.CultureInfo.InvariantCulture), 0.0)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Nettoyer Net TTC brut" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strTtcBrut]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Match(strTexte, "(?:Net\s+[àa]\s+payer\s+)?TTC\s*[:\-]?\s*([\d\s\u00A0.,]+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Groups(1).Value, "[^\d.,]", "").Replace(",", ".").Trim("."c)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Convertir Net TTC" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_10">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">[out_NetTTC]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">[If(System.Text.RegularExpressions.Regex.IsMatch(strTtcBrut, "^\d+(\.\d+)?$"), Double.Parse(strTtcBrut, System.Globalization.CultureInfo.InvariantCulture), 0.0)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Vérifier champs obligatoires" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[blnExtractionOk]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrWhiteSpace(out_Fournisseur) AndAlso Not String.IsNullOrWhiteSpace(out_NumFacture) AndAlso Not String.IsNullOrWhiteSpace(out_DateFacture) AndAlso out_TotalHT &gt; 0 AndAlso out_NetTTC &gt; 0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Contrôle TVA 19,25 %" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_12">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[blnTvaOk]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Math.Abs(out_TVA - out_TotalHT * in_TauxTVA) &lt;= 1.0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Contrôle HT + TVA = TTC" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_13">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[blnTtcOk]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Math.Abs(out_TotalHT + out_TVA - out_NetTTC) &lt;= 1.0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Statut final" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_14">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_Statut]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(blnExtractionOk AndAlso blnTvaOk AndAlso blnTtcOk, "OK", "À VÉRIFIER")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Motif contrôle" sap:VirtualizedContainerService.HintSize="450,176" sap2010:WorkflowViewState.IdRef="Assign_15">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_Motif]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(out_Statut = "OK", "Contrôles TVA et TTC conformes", String.Join(" ; ", {If(Not blnExtractionOk, "Champ(s) manquant(s)", ""), If(Not blnTvaOk, "Écart TVA", ""), If(Not blnTtcOk, "Écart TTC", "")}.Where(Function(s) Not String.IsNullOrEmpty(s))))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,167" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ParserFactureOcr : &quot; + out_NumFacture + &quot; | &quot; + out_Fournisseur + &quot; | HT=&quot; + out_TotalHT.ToString(&quot;0&quot;) + &quot; | TVA=&quot; + out_TVA.ToString(&quot;0&quot;) + &quot; | TTC=&quot; + out_NetTTC.ToString(&quot;0&quot;) + &quot; | Statut=&quot; + out_Statut]" />
+  </Sequence>
+</Activity>

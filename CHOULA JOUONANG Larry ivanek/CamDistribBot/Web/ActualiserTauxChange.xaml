@@ -1,0 +1,186 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ActualiserTauxChange" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActualiserTauxChange_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_TauxUSD_FCFA" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_Source" Type="OutArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Http</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Text.Json</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Text.Json</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ActualiserTauxChange" sap:VirtualizedContainerService.HintSize="640,1700" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strUrlApi" />
+      <Variable x:TypeArguments="x:String" Name="strDossierSortie" />
+      <Variable x:TypeArguments="x:String" Name="strCheminSortie" />
+      <Variable x:TypeArguments="x:String" Name="strRapportTaux" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début ActualiserTauxChange" sap:VirtualizedContainerService.HintSize="520,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Début de l'exercice 14.b : récupération du taux de change USD -&gt; FCFA (XAF) via API REST&quot;]" />
+    <If Condition="[in_Config Is Nothing]" DisplayName="Charger Config si absente" sap:VirtualizedContainerService.HintSize="520,300" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke InitConfig" sap:VirtualizedContainerService.HintSize="334,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+    </If>
+    <Assign DisplayName="URL API taux de change" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strUrlApi]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">https://open.er-api.com/v6/latest/USD</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Appeler API taux de change avec repli" sap:VirtualizedContainerService.HintSize="520,560" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Appel REST avec RetryScope" sap:VirtualizedContainerService.HintSize="460,400" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:RetryScope DisplayName="Retry HTTP GET open.er-api.com" NumberOfRetries="3" RetryInterval="00:00:05" sap:VirtualizedContainerService.HintSize="420,260" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <ui:InvokeCode ContinueOnError="{x:Null}" DisplayName="Invoke Code - GET USD/XAF" Language="VBNet" sap:VirtualizedContainerService.HintSize="360,180" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Url">[strUrlApi]</InArgument>
+                    <OutArgument x:TypeArguments="x:Double" x:Key="out_Taux">[out_TauxUSD_FCFA]</OutArgument>
+                  </ui:InvokeCode.Arguments>
+                  <ui:InvokeCode.Code>
+                    <x:String>Using client As New System.Net.Http.HttpClient()
+    client.Timeout = System.TimeSpan.FromSeconds(15)
+    Dim json As String = client.GetStringAsync(in_Url).GetAwaiter().GetResult()
+    Using doc As System.Text.Json.JsonDocument = System.Text.Json.JsonDocument.Parse(json)
+        Dim xaf As Double = doc.RootElement.GetProperty("rates").GetProperty("XAF").GetDouble()
+        If xaf &lt;= 0 Then Throw New System.InvalidOperationException("Taux XAF invalide : " &amp; xaf.ToString())
+        out_Taux = xaf
+    End Using
+End Using</x:String>
+                  </ui:InvokeCode.Code>
+                </ui:InvokeCode>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+          </ui:RetryScope>
+          <Assign DisplayName="Source API" sap:VirtualizedContainerService.HintSize="420,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_Source]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">API REST open.er-api.com (XAF)</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="480,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Repli vers Config.xlsx" sap:VirtualizedContainerService.HintSize="440,340" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Assign DisplayName="Taux de repli Config" sap:VirtualizedContainerService.HintSize="400,114" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Double">[out_TauxUSD_FCFA]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Double">[If(in_Config IsNot Nothing AndAlso in_Config.ContainsKey("TauxUSD_FCFA"), Convert.ToDouble(in_Config("TauxUSD_FCFA").ToString().Replace(",", "."), System.Globalization.CultureInfo.InvariantCulture), 600.0)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Source Repli" sap:VirtualizedContainerService.HintSize="400,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_Source]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Config.xlsx (repli suite erreur API : " &amp; ex.Message &amp; ")"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log Message - Repli taux" sap:VirtualizedContainerService.HintSize="400,141" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Warn" Message="[&quot;API inaccessible (&quot; &amp; ex.Message &amp; &quot;), taux de repli utilisé : &quot; &amp; out_TauxUSD_FCFA.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture) &amp; &quot; FCFA/USD&quot;]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <Assign DisplayName="Dossier Sortie" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strDossierSortie]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_Config IsNot Nothing AndAlso in_Config.ContainsKey("DossierSortie"), in_Config("DossierSortie").ToString(), System.IO.Path.Combine("Data", "Output"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Créer dossier Data/Output" sap:VirtualizedContainerService.HintSize="520,112" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[System.IO.Path.Combine(Environment.CurrentDirectory, strDossierSortie)]" />
+    <Assign DisplayName="Chemin fichier taux" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strCheminSortie]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Environment.CurrentDirectory, strDossierSortie, "Taux_Change_USD_FCFA.txt")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire résumé taux" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strRapportTaux]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Date : " &amp; Now.ToString("yyyy-MM-dd HH:mm:ss") &amp; Environment.NewLine &amp; "Source : " &amp; out_Source &amp; Environment.NewLine &amp; "Taux : 1 USD = " &amp; out_TauxUSD_FCFA.ToString("N2", New System.Globalization.CultureInfo("fr-FR")) &amp; " FCFA (XAF)"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteTextFile File="{x:Null}" DisplayName="Écrire Taux_Change_USD_FCFA.txt" Encoding="UTF-8" FileName="[strCheminSortie]" Text="[strRapportTaux]" sap:VirtualizedContainerService.HintSize="520,165" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" />
+    <ui:LogMessage DisplayName="Log Message - Résultat taux" sap:VirtualizedContainerService.HintSize="520,141" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Taux USD -&gt; FCFA : &quot; &amp; out_TauxUSD_FCFA.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture) &amp; &quot; | Source : &quot; &amp; out_Source]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - ActualiserTauxChange" sap:VirtualizedContainerService.HintSize="520,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">["1 USD = " &amp; out_TauxUSD_FCFA.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) &amp; " FCFA (" &amp; out_Source &amp; ")"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">ActualiserTauxChange (Ex. 14.b)</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[System.IO.Path.Combine(strDossierSortie, "journal_robot.txt")]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

@@ -1,0 +1,413 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Performer_Relances" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Performer_Relances_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_NomFile" Type="InArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <StateMachine InitialState="{x:Reference __ReferenceID0}" DisplayName="Performer_Relances (REFramework)" sap:VirtualizedContainerService.HintSize="700,720" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Double x:Key="StateContainerWidth">660</x:Double>
+        <x:Double x:Key="StateContainerHeight">660</x:Double>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <StateMachine.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="config" />
+      <Variable x:TypeArguments="s:Exception" Name="exSystemError" />
+      <Variable x:TypeArguments="x:String" Name="strNomFile" />
+      <Variable x:TypeArguments="x:String" Name="strModeleRelance" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolShouldStop" />
+      <Variable x:TypeArguments="ui:QueueItem" Name="txItem" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtResultats" />
+    </StateMachine.Variables>
+    <State x:Name="__ReferenceID0" DisplayName="Init" sap:VirtualizedContainerService.HintSize="200,80" sap2010:WorkflowViewState.IdRef="State_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <av:Point x:Key="ShapeLocation">220,40</av:Point>
+          <av:Size x:Key="ShapeSize">200,80</av:Size>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <State.Entry>
+        <TryCatch DisplayName="Try Init REFramework" sap:VirtualizedContainerService.HintSize="486,900" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <TryCatch.Try>
+            <Sequence DisplayName="Initialisation Performer" sap:VirtualizedContainerService.HintSize="450,760" sap2010:WorkflowViewState.IdRef="Sequence_1">
+              <ui:LogMessage DisplayName="Log Message - Init Performer" sap:VirtualizedContainerService.HintSize="416,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[REFramework Init] Démarrage du Performer Relances&quot;]" />
+              <Assign DisplayName="Reset SystemError" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:Exception">[exSystemError]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:Exception">[Nothing]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke InitConfig" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[config]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <Assign DisplayName="Nom file Orchestrator" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[strNomFile]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_NomFile), "CamDistrib_Relances", in_NomFile.Trim())]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:ReadTextFile File="{x:Null}" Content="[strModeleRelance]" DisplayName="Lire Modele_Mail_Relance.txt" FileName="[config(&quot;ModeleMailRelance&quot;).ToString()]" sap:VirtualizedContainerService.HintSize="416,112" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+              <ui:BuildDataTable DataTable="[dtResultats]" DisplayName="Build DataTable - Résultats Queue" sap:VirtualizedContainerService.HintSize="416,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;CodeClient&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;RaisonSociale&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Email&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;MontantImpaye&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;DateEnvoi&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Motif&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exInit" />
+                </ActivityAction.Argument>
+                <Assign DisplayName="Capturer erreur Init" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="s:Exception">[exSystemError]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="s:Exception">[exInit]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </State.Entry>
+      <State.Transitions>
+        <Transition Condition="[exSystemError Is Nothing]" DisplayName="Init réussie" To="{x:Reference __ReferenceID1}" sap2010:WorkflowViewState.IdRef="Transition_1" />
+        <Transition Condition="[exSystemError IsNot Nothing]" DisplayName="Init en erreur" To="{x:Reference __ReferenceID2}" sap2010:WorkflowViewState.IdRef="Transition_5" />
+      </State.Transitions>
+    </State>
+    <State x:Name="__ReferenceID1" DisplayName="Get Transaction Data" sap:VirtualizedContainerService.HintSize="200,80" sap2010:WorkflowViewState.IdRef="State_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <av:Point x:Key="ShapeLocation">220,200</av:Point>
+          <av:Size x:Key="ShapeSize">200,80</av:Size>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <State.Entry>
+        <TryCatch DisplayName="Try Get Transaction Item" sap:VirtualizedContainerService.HintSize="486,560" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+          <TryCatch.Try>
+            <Sequence DisplayName="Récupérer prochain Queue Item" sap:VirtualizedContainerService.HintSize="450,420" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <ui:ShouldStop DisplayName="Should Stop" Result="[boolShouldStop]" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ShouldStop_1" />
+              <If Condition="[boolShouldStop]" DisplayName="Stop demandé ou lire Queue" sap:VirtualizedContainerService.HintSize="416,260" sap2010:WorkflowViewState.IdRef="If_1">
+                <If.Then>
+                  <Assign DisplayName="txItem = Nothing (ShouldStop)" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="ui:QueueItem">[txItem]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="ui:QueueItem">[Nothing]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </If.Then>
+                <If.Else>
+                  <ui:GetQueueItem ContinueOnError="False" DisplayName="Get Transaction Item" QueueType="[strNomFile]" TransactionItem="[txItem]" sap:VirtualizedContainerService.HintSize="334,180" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" />
+                </If.Else>
+              </If>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,22" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exGet" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Erreur GetTransactionData" sap:VirtualizedContainerService.HintSize="376,220" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Assign DisplayName="Enregistrer erreur" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="Assign_5">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="s:Exception">[exSystemError]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="s:Exception">[exGet]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="txItem = Nothing" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="Assign_6">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="ui:QueueItem">[txItem]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="ui:QueueItem">[Nothing]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </State.Entry>
+      <State.Transitions>
+        <Transition Condition="[txItem IsNot Nothing]" DisplayName="Nouvel élément à traiter" To="{x:Reference __ReferenceID3}" sap2010:WorkflowViewState.IdRef="Transition_2" />
+        <Transition Condition="[txItem Is Nothing]" DisplayName="Fin file ou erreur" To="{x:Reference __ReferenceID2}" sap2010:WorkflowViewState.IdRef="Transition_4" />
+      </State.Transitions>
+    </State>
+    <State x:Name="__ReferenceID3" DisplayName="Process Transaction" sap:VirtualizedContainerService.HintSize="200,80" sap2010:WorkflowViewState.IdRef="State_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <av:Point x:Key="ShapeLocation">220,380</av:Point>
+          <av:Size x:Key="ShapeSize">200,80</av:Size>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <State.Entry>
+        <Sequence DisplayName="Traitement transaction" sap:VirtualizedContainerService.HintSize="520,1600" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="strCodeClient" />
+            <Variable x:TypeArguments="x:String" Name="strRaisonSociale" />
+            <Variable x:TypeArguments="x:String" Name="strEmail" />
+            <Variable x:TypeArguments="x:Double" Name="dblMontant" />
+            <Variable x:TypeArguments="x:String" Name="strEcheance" />
+          </Sequence.Variables>
+          <Assign DisplayName="CodeClient" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strCodeClient]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(txItem.SpecificContent.ContainsKey("Code"), txItem.SpecificContent("Code").ToString(), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="RaisonSociale" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="Assign_8">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strRaisonSociale]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(txItem.SpecificContent.ContainsKey("RaisonSociale"), txItem.SpecificContent("RaisonSociale").ToString(), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Email" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="Assign_9">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strEmail]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(txItem.SpecificContent.ContainsKey("Email"), txItem.SpecificContent("Email").ToString(), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Montant" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="Assign_10">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Double">[dblMontant]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Double">[If(txItem.SpecificContent.ContainsKey("Montant"), CDbl(txItem.SpecificContent("Montant")), 0.0)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Echeance" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="Assign_11">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strEcheance]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(txItem.SpecificContent.ContainsKey("Échéance"), txItem.SpecificContent("Échéance").ToString(), If(txItem.SpecificContent.ContainsKey("Echeance"), txItem.SpecificContent("Echeance").ToString(), ""))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:AddLogFields DisplayName="Add Log Fields (CodeClient)" sap:VirtualizedContainerService.HintSize="486,122" sap2010:WorkflowViewState.IdRef="AddLogFields_1">
+            <ui:AddLogFields.Fields>
+              <InArgument x:TypeArguments="x:String" x:Key="CodeClient">[strCodeClient]</InArgument>
+            </ui:AddLogFields.Fields>
+          </ui:AddLogFields>
+          <TryCatch DisplayName="TryCatch Process Transaction" sap:VirtualizedContainerService.HintSize="486,900" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+            <TryCatch.Try>
+              <Sequence DisplayName="Envoyer relance et marquer Successful" sap:VirtualizedContainerService.HintSize="450,760" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="strCorps" />
+                  <Variable x:TypeArguments="x:String" Name="strDestinataire" />
+                </Sequence.Variables>
+                <If Condition="[String.IsNullOrWhiteSpace(strEmail) OrElse Not strEmail.Contains(&quot;@&quot;) OrElse dblMontant &lt;= 0]" DisplayName="Valider règles métier" sap:VirtualizedContainerService.HintSize="416,240" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If.Then>
+                    <Throw DisplayName="Throw BusinessRuleException" Exception="[New UiPath.Core.BusinessRuleException(&quot;Données client invalides pour relance (&quot; &amp; strCodeClient &amp; &quot;)&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Destinataire effectif" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Assign_12">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strDestinataire]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(CBool(config("ModeTest")), config("MailDestinataireDG").ToString(), strEmail)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Formater corps mail" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Assign_13">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strCorps]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Replace(strModeleRelance, "^Objet :.*\r?\n\r?\n", "").Replace("{CodeClient}", strCodeClient).Replace("{RaisonSociale}", strRaisonSociale).Replace("{MontantImpaye}", dblMontant.ToString("N0", New System.Globalization.CultureInfo("fr-FR"))).Replace("{DateEcheance}", strEcheance)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:RetryScope DisplayName="Retry Scope - Envoi Mail Performer" NumberOfRetries="3" RetryInterval="00:00:05" sap:VirtualizedContainerService.HintSize="416,260" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+                  <ui:RetryScope.ActivityBody>
+                    <ActivityAction>
+                      <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" Email="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" Port="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" Server="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[strCorps]" ConnectionId="062ee477-a4ae-4cc3-99f2-ec94ac805f3" ConnectionMode="IntegrationService" CreatedAfterSolutionSupport="True" DisplayName="Send Email - Relance Queue" EnableSSL="True" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" SecureConnection="Auto" Subject="[&quot;Relance - facture impayée &quot; &amp; strCodeClient]" To="[strDestinataire]" UseISConnection="True" UseRichTextEditor="False">
+                        <ui:SendMail.AttachmentsBackup>
+                          <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                            <usau:BackupSlot.BackupValues>
+                              <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                            </usau:BackupSlot.BackupValues>
+                          </usau:BackupSlot>
+                        </ui:SendMail.AttachmentsBackup>
+                        <ui:SendMail.ConnectionDetailsBackupSlot>
+                          <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="IntegrationService">
+                            <usau:BackupSlot.BackupValues>
+                              <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                            </usau:BackupSlot.BackupValues>
+                          </usau:BackupSlot>
+                        </ui:SendMail.ConnectionDetailsBackupSlot>
+                        <ui:SendMail.Files>
+                          <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                        </ui:SendMail.Files>
+                      </ui:SendMail>
+                    </ActivityAction>
+                  </ui:RetryScope.ActivityBody>
+                </ui:RetryScope>
+                <ui:SetTransactionStatus ContinueOnError="{x:Null}" Reason="{x:Null}" DisplayName="Set Transaction Status - Successful" ErrorType="Business" Status="Successful" TransactionItem="[txItem]" sap:VirtualizedContainerService.HintSize="416,180" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" />
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New System.Collections.Generic.List(Of Object) From {strCodeClient, strRaisonSociale, strEmail, dblMontant, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;OK&quot;, &quot;&quot;}.ToArray()]" DataTable="[dtResultats]" DisplayName="Ajouter résultat OK" sap:VirtualizedContainerService.HintSize="416,140" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="400,22" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="breTx" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Échec Business" sap:VirtualizedContainerService.HintSize="376,340" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <ui:LogMessage DisplayName="Log Message - BusinessRuleException" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Warn" Message="[&quot;[Performer] BusinessRuleException (&quot; &amp; strCodeClient &amp; &quot;) : &quot; &amp; breTx.Message]" />
+                    <ui:SetTransactionStatus ContinueOnError="{x:Null}" DisplayName="Set Transaction Status - Failed Business" ErrorType="Business" Reason="[breTx.Message]" Status="Failed" TransactionItem="[txItem]" sap:VirtualizedContainerService.HintSize="334,180" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" />
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New System.Collections.Generic.List(Of Object) From {strCodeClient, strRaisonSociale, strEmail, dblMontant, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;ÉCHEC_BUSINESS&quot;, breTx.Message}.ToArray()]" DataTable="[dtResultats]" DisplayName="Ajouter résultat Business Failed" sap:VirtualizedContainerService.HintSize="334,140" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,22" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exApp" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Échec Application" sap:VirtualizedContainerService.HintSize="376,420" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke GererErreurSysteme" sap:VirtualizedContainerService.HintSize="334,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Framework\GererErreurSysteme.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[exApp]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_NomEtape">["Performer_Relances (" &amp; strCodeClient &amp; ")"]</InArgument>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[config]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <ui:SetTransactionStatus ContinueOnError="{x:Null}" DisplayName="Set Transaction Status - Failed Application" ErrorType="Application" Reason="[exApp.Message]" Status="Failed" TransactionItem="[txItem]" sap:VirtualizedContainerService.HintSize="334,180" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_3" />
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New System.Collections.Generic.List(Of Object) From {strCodeClient, strRaisonSociale, strEmail, dblMontant, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;ÉCHEC_APPLICATION&quot;, exApp.Message}.ToArray()]" DataTable="[dtResultats]" DisplayName="Ajouter résultat Application Failed" sap:VirtualizedContainerService.HintSize="334,140" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </Sequence>
+      </State.Entry>
+      <State.Transitions>
+        <Transition DisplayName="Élément suivant" To="{x:Reference __ReferenceID1}" sap2010:WorkflowViewState.IdRef="Transition_3" />
+      </State.Transitions>
+    </State>
+    <State x:Name="__ReferenceID2" DisplayName="End Process" IsFinal="True" sap:VirtualizedContainerService.HintSize="200,80" sap2010:WorkflowViewState.IdRef="State_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <av:Point x:Key="ShapeLocation">440,200</av:Point>
+          <av:Size x:Key="ShapeSize">200,80</av:Size>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <State.Entry>
+        <Sequence DisplayName="Clôture Performer" sap:VirtualizedContainerService.HintSize="450,560" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <If Condition="[dtResultats IsNot Nothing AndAlso dtResultats.Rows.Count &gt; 0 AndAlso config IsNot Nothing]" DisplayName="Écrire bilan Relances_Queue si résultats" sap:VirtualizedContainerService.HintSize="416,280" sap2010:WorkflowViewState.IdRef="If_4">
+            <If.Then>
+              <ui:WriteRange StartingCell="{x:Null}" DataTable="[dtResultats]" DisplayName="Write Range - Relances_Queue" SheetName="Relances_Queue" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, config(&quot;DossierSortie&quot;).ToString(), &quot;Relances_Queue_&quot; &amp; Now.ToString(&quot;yyyy-MM-dd&quot;) &amp; &quot;.xlsx&quot;)]" sap:VirtualizedContainerService.HintSize="334,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" />
+            </If.Then>
+          </If>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Performer" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Statut">[If(exSystemError Is Nothing, "OK : " &amp; If(dtResultats IsNot Nothing, dtResultats.Rows.Count.ToString(), "0") &amp; " traités", "ERREUR INIT")]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Performer Relances REFramework</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[If(config IsNot Nothing AndAlso config.ContainsKey("DossierSortie"), System.IO.Path.Combine(config("DossierSortie").ToString(), "journal_robot.txt"), System.IO.Path.Combine("Data", "Output", "journal_robot.txt"))]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:LogMessage DisplayName="Log Message - Fin Performer" sap:VirtualizedContainerService.HintSize="416,141" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;[REFramework End] Fin du Performer Relances&quot;]" />
+        </Sequence>
+      </State.Entry>
+    </State>
+  </StateMachine>
+</Activity>
