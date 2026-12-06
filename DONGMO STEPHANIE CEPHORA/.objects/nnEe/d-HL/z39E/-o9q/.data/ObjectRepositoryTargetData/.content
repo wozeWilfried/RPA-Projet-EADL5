@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="K4yJZIRA7Uis7lULRR4BFQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" CVScreenId="4db2b57f-353a-4ce9-9c71-0c3f5699aea7" CvElementArea="737, 593, 444, 77" CvTextArea="927, 620, 63, 28" CvTextArgument="Login" CvType="Button" DesignTimeRectangle="737, 593, 444, 77" ElementType="Button" ElementVisibilityArgument="Interactive" Guid="115449c7-56d2-45e0-8243-a6d92555f9f9" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='Swag Labs - Google Chrome' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="453cc8de14f4593565513c3a4148c720.jpg" xmlns="">0CoGOANc2XEqj_65vsfS2_Q</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

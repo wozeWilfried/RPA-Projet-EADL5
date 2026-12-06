@@ -1,0 +1,6 @@
+{
+  "Name": "CamDistribBot1",
+  "ProjectType": "Process",
+  "Description": "Processus vierge",
+  "MainFile": "Main.xaml"
+}

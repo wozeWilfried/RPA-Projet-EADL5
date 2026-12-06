@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="O34fWiqVXUGNZS_sJW9lKw" Reference="H7821wBjoUyQ7DKG50fJog/KamVW90Bs0SIDKtr3Hqr5Q" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="the-internet.herokuapp.com/login" DesignTimeRectangle="209, 337, 1501, 118" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;uia automationid='flash-messages' cls='large-12 columns' name='Messages' /&gt;" Guid="4a6fc2ad-aa3d-4d1d-8c1b-cac2431178ad" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='The Internet - Google Chrome' /&gt;" SearchSteps="Selector" SelectionStrategy="UIA" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="3844e4093a5b5efd6517c9b06347a881.jpg" xmlns="">0ppl5AerOoEexsKwkHkaXlQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

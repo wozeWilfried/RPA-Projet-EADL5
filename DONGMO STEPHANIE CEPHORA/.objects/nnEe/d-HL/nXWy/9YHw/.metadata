@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Open Menu",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "9YHwdyo1gECo621TPq1xeg",
+  "Reference": "H7821wBjoUyQ7DKG50fJog/9YHwdyo1gECo621TPq1xeg",
+  "ParentRef": "H7821wBjoUyQ7DKG50fJog/nXWyqcX1mE-pPrOvaA0pBw",
+  "Created": "2026-12-05T15:22:40.3679382Z",
+  "Updated": "2026-12-05T15:22:40.3679382Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

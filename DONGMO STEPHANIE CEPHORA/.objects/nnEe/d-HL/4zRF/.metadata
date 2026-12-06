@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome The Internet",
+  "Type": "Screen",
+  "Id": "4zRFx635-UelZWME3Fvy1A",
+  "Reference": "H7821wBjoUyQ7DKG50fJog/4zRFx635-UelZWME3Fvy1A",
+  "ParentRef": "H7821wBjoUyQ7DKG50fJog/d-HLK_vFPkqPguwjHOrvMw",
+  "Created": "2026-12-06T05:39:54.0566896Z",
+  "Updated": "2026-12-06T05:39:54.0566896Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

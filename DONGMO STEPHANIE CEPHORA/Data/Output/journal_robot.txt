@@ -1,0 +1,21 @@
+﻿2026-12-02 07:32:53 | Génération du rapport TXT | OK
+2026-12-02 07:33:29 | Génération du rapport TXT | OK
+2026-12-02 11:32:49 | Génération du rapport TXT | OK
+2026-12-02 11:37:08 | Génération du rapport TXT | OK
+2026-12-02 16:32:13 | Génération du rapport TXT | OK
+2026-12-02 16:48:12 | Génération du rapport TXT | OK
+2026-12-02 16:54:32 | Génération du rapport TXT | OK
+2026-12-02 17:07:43 | Génération du rapport TXT | OK
+2026-12-02 19:07:26 | Génération du rapport TXT | OK
+2026-12-02 19:10:23 | Génération du rapport TXT | OK
+2026-12-02 20:25:34 | Génération du rapport TXT | OK
+2026-12-02 20:32:57 | Génération du rapport TXT | OK
+2026-12-02 20:35:44 | Génération du rapport TXT | OK
+2026-12-05 16:11:15 | Génération du rapport TXT | OK
+2026-12-05 16:14:58 | Génération du rapport TXT | OK
+2026-12-05 18:56:22 | Génération du rapport TXT | OK
+2026-12-05 19:02:00 | Génération du rapport TXT | OK
+2026-12-05 19:04:29 | Génération du rapport TXT | OK
+2026-12-06 14:35:21 | Génération du rapport TXT | OK
+2026-12-06 16:10:17 | Extraction OCR Factures (4 fichiers | Tesseract=0.0%, Microsoft=0.0%) | OK
+2026-12-06 17:27:39 | Performer Relances REFramework (0 traités) | OK

@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Swag Labs - Google Chrome",
+  "Type": "App",
+  "Id": "nnEeKGti-Ui3w2VZo4hYwQ",
+  "Reference": "H7821wBjoUyQ7DKG50fJog/nnEeKGti-Ui3w2VZo4hYwQ",
+  "Created": "2026-12-04T17:57:04.1104607Z",
+  "Updated": "2026-12-04T17:57:04.1104607Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Swag Labs - Google Chrome",
+  "Type": "Screen",
+  "Id": "6lroP4i0vUaM0GyNmx4vbQ",
+  "Reference": "H7821wBjoUyQ7DKG50fJog/6lroP4i0vUaM0GyNmx4vbQ",
+  "ParentRef": "H7821wBjoUyQ7DKG50fJog/d-HLK_vFPkqPguwjHOrvMw",
+  "Created": "2026-12-04T17:57:04.2526311Z",
+  "Updated": "2026-12-04T17:57:04.2526311Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="DsbLzQTnkUyROnD9gRzZfQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="740, 372, 439, 60" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;uia automationid='root' role='Groupe' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;&lt;uia cls='login_wrapper' /&gt;&lt;uia name='Login' role='formulaire' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;&lt;uia automationid='user-name' cls='input_error form_input' name='Username' role='Modifier' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' matching:name='fuzzy' fuzzylevel:name='0.0' /&gt;" Guid="bc98b604-1037-4b8c-95f3-59a8b004ebd0" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='Swag Labs - Google Chrome' /&gt;" SearchSteps="FuzzySelector" SelectionStrategy="UIA" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="a4dfd63f22cd0246a8c9bdc13d2c2fd0.jpg" xmlns="">0Sm3ZFqbiFkaCmdKdQaiQQQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

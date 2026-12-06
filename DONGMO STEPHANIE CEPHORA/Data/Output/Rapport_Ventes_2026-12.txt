@@ -1,0 +1,23 @@
+=====================================================
+   CAMDISTRIB SA – RAPPORT AUTOMATIQUE DES VENTES
+=====================================================
+Période            : 2026-12
+Généré le          : 06/12/2026 14:35:21
+Robot              : CamDistrib-Bot (UiPath)
+-----------------------------------------------------
+Nombre de ventes   : 107
+Lignes rejetées    : 2
+CA total           : 21 044 300 FCFA
+-----------------------------------------------------
+CA PAR AGENCE
+Douala-Akwa       Mme EKANE Solange        CA 2 552 850 FCFA | Objectif 6 000 000 FCFA | Taux 43 % | Alerte OUI
+Yaoundé-Mvan      M. ATANGANA Paul         CA 2 811 300 FCFA | Objectif 5 500 000 FCFA | Taux 51 % | Alerte OUI
+Ebolowa           M. ZE NDONG Hervé        CA 4 504 650 FCFA | Objectif 2 500 000 FCFA | Taux 180 % | Alerte NON
+Bafoussam         Mme TCHOUPO Linda        CA 5 401 550 FCFA | Objectif 3 000 000 FCFA | Taux 180 % | Alerte NON
+Garoua            M. ALIOU Bouba           CA 3 883 150 FCFA | Objectif 2 800 000 FCFA | Taux 139 % | Alerte NON
+Kribi             Mme NGO BATANG Ruth      CA 1 890 800 FCFA | Objectif 2 000 000 FCFA | Taux 95 % | Alerte NON
+-----------------------------------------------------
+ALERTES
+Douala-Akwa - Taux : 43 %
+Yaoundé-Mvan - Taux : 51 %
+=====================================================

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="NPfXRtK1g0OonoSnUlmoLA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="740, 595, 439, 74" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;uia automationid='root' role='Groupe' /&gt;&lt;uia cls='login_wrapper' /&gt;&lt;uia name='Login' role='formulaire' /&gt;&lt;uia automationid='login-button' cls='submit-button btn_action' name='Login' /&gt;" Guid="c64e16bb-6136-4a9d-8cda-e48910474db5" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='Swag Labs - Google Chrome' /&gt;" SearchSteps="Selector" SelectionStrategy="UIA" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="23c0e6186411f099eb54c77aaa59db27.jpg" xmlns="">0huJq32vyNUOpwZ6Ql5JZHA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

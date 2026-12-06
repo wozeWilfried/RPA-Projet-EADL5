@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="PZ6p_8YJHUu1tyKP8PXwCw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" CVScreenId="82dfb849-eceb-4e60-b917-99bb666d8845" CvElementArea="733, 454, 449, 58" CvType="InputBox" DesignTimeRectangle="733, 454, 449, 58" ElementType="InputBox" ElementVisibilityArgument="Interactive" Guid="10d9dacf-968d-46fa-a4bb-624552334eef" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='Swag Labs - Google Chrome' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="82dfb849-eceb-4e60-b917-99bb666d8845" CvTextArea="738, 471, 94, 21" CvTextArgument="Password" CvType="Text" DesignTimeRectangle="738, 471, 94, 21" ElementType="Text" Guid="9886363c-fdbf-414b-84f7-d558df102b1b" SearchSteps="CV" TargetType="ComputerVisionBased" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="93e52f98cfe9d74740448d38acb4f24b.jpg" xmlns="">0kv4_0LaiiU-7pRC5vx7Syw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

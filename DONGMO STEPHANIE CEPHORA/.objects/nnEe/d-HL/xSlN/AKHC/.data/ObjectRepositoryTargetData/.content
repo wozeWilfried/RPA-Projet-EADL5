@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="06p6iGundkG25yBUUMT2dQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="420, 449, 439, 118" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;uia automationid='root' role='Groupe' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;&lt;uia automationid='inventory_container' role='principal' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;&lt;uia role='Texte' automationid='' matching:automationid='fuzzy' fuzzylevel:automationid='0.0' /&gt;" Guid="793bc995-0fb7-4ce6-8223-97b6cdebfc9e" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='Swag Labs - Google Chrome' /&gt;" SearchSteps="FuzzySelector" SelectionStrategy="UIA" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="ee6909d07b130e8343ec21e5d94653b4.jpg" xmlns="">0k-8551uxw0OFBIIAU0nGkg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>
