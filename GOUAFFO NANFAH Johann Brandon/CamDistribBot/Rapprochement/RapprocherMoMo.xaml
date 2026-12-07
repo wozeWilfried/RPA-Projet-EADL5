@@ -1,0 +1,217 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="RapprocherMoMo" this:RapprocherMoMo.in_CheminRegistre="Data\Input\Registre_Interne_MoMo.xlsx" this:RapprocherMoMo.in_CheminReleve="Data\Input\Releve_Operateur_MoMo.xlsx" this:RapprocherMoMo.in_DossierSortie="Data\Output" this:RapprocherMoMo.in_DestinataireFinances="" this:RapprocherMoMo.in_NomCredentialSMTP="CamDistrib_SMTP" this:RapprocherMoMo.in_ServeurSMTP="smtp.gmail.com" this:RapprocherMoMo.in_PortSMTP="587" this:RapprocherMoMo.in_EnvoyerEmail="False" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/credentials" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_CheminRegistre" Type="InArgument(x:String)" />
+    <x:Property Name="in_CheminReleve" Type="InArgument(x:String)" />
+    <x:Property Name="in_DossierSortie" Type="InArgument(x:String)" />
+    <x:Property Name="in_DestinataireFinances" Type="InArgument(x:String)" />
+    <x:Property Name="in_NomCredentialSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_ServeurSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_PortSMTP" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_EnvoyerEmail" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_CheminRapportMoMo" Type="OutArgument(x:String)" />
+    <x:Property Name="out_NbAnomalies" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>RapprocherMoMo_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>CredentialManagement</x:String>
+      <x:String>UiPath.Credentials.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>System.Text</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RapprocherMoMo" sap:VirtualizedContainerService.HintSize="700,2600" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtRegistre" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtReleve" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtJoin" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtTout" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtAnomalies" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtSynthese" />
+      <Variable x:TypeArguments="x:String" Name="strHtmlAnomalies" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secPassword" />
+      <Variable x:TypeArguments="x:String" Name="strLogin" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début" sap:VirtualizedContainerService.HintSize="488,174" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;RapprocherMoMo : début du rapprochement Mobile Money&quot;]" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtRegistre]" DisplayName="Read Range - Registre Interne" sap:VirtualizedContainerService.HintSize="488,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Registre" WorkbookPathResource="[UiPath.Platform.ResourceHandling.LocalResource.FromPath(in_CheminRegistre)]" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtReleve]" DisplayName="Read Range - Relevé Opérateur" sap:VirtualizedContainerService.HintSize="488,120" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Releve" WorkbookPathResource="[UiPath.Platform.ResourceHandling.LocalResource.FromPath(in_CheminReleve)]" />
+    <Assign DisplayName="Renommer Montant_Registre" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dtRegistre.Columns("Montant").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">Montant_Registre</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer Montant_Releve" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dtReleve.Columns("Montant").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">Montant_Releve</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:JoinDataTables DataTable1="[dtRegistre]" DataTable2="[dtReleve]" DisplayName="Join Data Tables - Full Join IdTransaction" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="JoinDataTables_1" JoinType="Full" OutputDataTable="[dtJoin]">
+      <ui:JoinDataTables.Arguments>
+        <scg:List x:TypeArguments="ui:JoinOperationArgument" Capacity="4">
+          <ui:JoinOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EQ">
+            <ui:JoinOperationArgument.Column1>
+              <InArgument x:TypeArguments="x:String">["IdTransaction"]</InArgument>
+            </ui:JoinOperationArgument.Column1>
+            <ui:JoinOperationArgument.Column2>
+              <InArgument x:TypeArguments="x:String">["IdTransaction"]</InArgument>
+            </ui:JoinOperationArgument.Column2>
+          </ui:JoinOperationArgument>
+        </scg:List>
+      </ui:JoinDataTables.Arguments>
+    </ui:JoinDataTables>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="dtTout = New DataTable()&#xD;&#xA;dtTout.Columns.Add(&quot;IdTransaction&quot;, GetType(String))&#xD;&#xA;dtTout.Columns.Add(&quot;Date&quot;, GetType(String))&#xD;&#xA;dtTout.Columns.Add(&quot;NumeroPayeur&quot;, GetType(String))&#xD;&#xA;dtTout.Columns.Add(&quot;Operateur&quot;, GetType(String))&#xD;&#xA;dtTout.Columns.Add(&quot;NumVente&quot;, GetType(String))&#xD;&#xA;dtTout.Columns.Add(&quot;Montant_Registre&quot;, GetType(Double))&#xD;&#xA;dtTout.Columns.Add(&quot;Montant_Releve&quot;, GetType(Double))&#xD;&#xA;dtTout.Columns.Add(&quot;Ecart&quot;, GetType(Double))&#xD;&#xA;dtTout.Columns.Add(&quot;Statut&quot;, GetType(String))&#xD;&#xA;&#xD;&#xA;dtAnomalies = dtTout.Clone()&#xD;&#xA;&#xD;&#xA;For Each r As DataRow In dtJoin.Rows&#xD;&#xA;    Dim hasReg As Boolean = Not IsDBNull(r(&quot;IdTransaction&quot;)) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;IdTransaction&quot;).ToString)&#xD;&#xA;    Dim idTx As String = If(hasReg, r(&quot;IdTransaction&quot;).ToString, r(&quot;IdTransaction_1&quot;).ToString)&#xD;&#xA;    Dim dtVal As String = If(hasReg, r(&quot;Date&quot;).ToString, r(&quot;Date_1&quot;).ToString)&#xD;&#xA;    Dim numPayeur As String = If(hasReg, r(&quot;NumeroPayeur&quot;).ToString, r(&quot;NumeroPayeur_1&quot;).ToString)&#xD;&#xA;    Dim oper As String = If(hasReg, r(&quot;Operateur&quot;).ToString, r(&quot;Operateur_1&quot;).ToString)&#xD;&#xA;    Dim numVente As String = If(IsDBNull(r(&quot;NumVente&quot;)), &quot;&quot;, r(&quot;NumVente&quot;).ToString)&#xD;&#xA;    Dim mReg As Double = If(IsDBNull(r(&quot;Montant_Registre&quot;)) OrElse String.IsNullOrWhiteSpace(r(&quot;Montant_Registre&quot;).ToString), 0.0, Convert.ToDouble(r(&quot;Montant_Registre&quot;)))&#xD;&#xA;    Dim mRel As Double = If(IsDBNull(r(&quot;Montant_Releve&quot;)) OrElse String.IsNullOrWhiteSpace(r(&quot;Montant_Releve&quot;).ToString), 0.0, Convert.ToDouble(r(&quot;Montant_Releve&quot;)))&#xD;&#xA;    Dim regPresent As Boolean = Not IsDBNull(r(&quot;Montant_Registre&quot;)) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;Montant_Registre&quot;).ToString)&#xD;&#xA;    Dim relPresent As Boolean = Not IsDBNull(r(&quot;Montant_Releve&quot;)) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;Montant_Releve&quot;).ToString)&#xD;&#xA;    Dim statut As String&#xD;&#xA;    If Not regPresent Then&#xD;&#xA;        statut = &quot;Inconnue du registre interne&quot;&#xD;&#xA;    ElseIf Not relPresent Then&#xD;&#xA;        statut = &quot;Absente du relevé opérateur&quot;&#xD;&#xA;    ElseIf Math.Abs(mReg - mRel) &gt; 0.01 Then&#xD;&#xA;        statut = &quot;Écart de montant&quot;&#xD;&#xA;    Else&#xD;&#xA;        statut = &quot;OK&quot;&#xD;&#xA;    End If&#xD;&#xA;    Dim ecart As Double = mReg - mRel&#xD;&#xA;    dtTout.Rows.Add(idTx, dtVal, numPayeur, oper, numVente, mReg, mRel, ecart, statut)&#xD;&#xA;    If statut &lt;&gt; &quot;OK&quot; Then&#xD;&#xA;        dtAnomalies.Rows.Add(idTx, dtVal, numPayeur, oper, numVente, mReg, mRel, ecart, statut)&#xD;&#xA;    End If&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;dtSynthese = New DataTable()&#xD;&#xA;dtSynthese.Columns.Add(&quot;Statut&quot;, GetType(String))&#xD;&#xA;dtSynthese.Columns.Add(&quot;Nombre&quot;, GetType(Integer))&#xD;&#xA;dtSynthese.Columns.Add(&quot;Montant_Registre_Total&quot;, GetType(Double))&#xD;&#xA;dtSynthese.Columns.Add(&quot;Montant_Releve_Total&quot;, GetType(Double))&#xD;&#xA;&#xD;&#xA;Dim groups = dtTout.AsEnumerable().GroupBy(Function(row) row(&quot;Statut&quot;).ToString)&#xD;&#xA;For Each g In groups&#xD;&#xA;    dtSynthese.Rows.Add(g.Key, g.Count(), g.Sum(Function(x) Convert.ToDouble(x(&quot;Montant_Registre&quot;))), g.Sum(Function(x) Convert.ToDouble(x(&quot;Montant_Releve&quot;))))&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;Dim sb As New System.Text.StringBuilder()&#xD;&#xA;sb.Append(&quot;&lt;h3&gt;Anomalies de rapprochement Mobile Money&lt;/h3&gt;&quot;)&#xD;&#xA;sb.Append(&quot;&lt;table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;font-family:Arial,sans-serif;'&gt;&quot;)&#xD;&#xA;sb.Append(&quot;&lt;tr style='background-color:#c0392b;color:white;'&gt;&lt;th&gt;IdTransaction&lt;/th&gt;&lt;th&gt;Opérateur&lt;/th&gt;&lt;th&gt;Montant Registre&lt;/th&gt;&lt;th&gt;Montant Relevé&lt;/th&gt;&lt;th&gt;Écart&lt;/th&gt;&lt;th&gt;Statut&lt;/th&gt;&lt;/tr&gt;&quot;)&#xD;&#xA;For Each r As DataRow In dtAnomalies.Rows&#xD;&#xA;    sb.AppendFormat(&quot;&lt;tr&gt;&lt;td&gt;{0}&lt;/td&gt;&lt;td&gt;{1}&lt;/td&gt;&lt;td align='right'&gt;{2:N0}&lt;/td&gt;&lt;td align='right'&gt;{3:N0}&lt;/td&gt;&lt;td align='right'&gt;{4:N0}&lt;/td&gt;&lt;td&gt;&lt;b&gt;{5}&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&quot;, r(&quot;IdTransaction&quot;), r(&quot;Operateur&quot;), r(&quot;Montant_Registre&quot;), r(&quot;Montant_Releve&quot;), r(&quot;Ecart&quot;), r(&quot;Statut&quot;))&#xD;&#xA;Next&#xD;&#xA;sb.Append(&quot;&lt;/table&gt;&quot;)&#xD;&#xA;strHtmlAnomalies = sb.ToString()" DisplayName="Invoke Code - Rapprochement et Synthèse" sap:VirtualizedContainerService.HintSize="488,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dtJoin">[dtJoin]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dtTout">[dtTout]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dtAnomalies">[dtAnomalies]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dtSynthese">[dtSynthese]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="strHtmlAnomalies">[strHtmlAnomalies]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <Assign DisplayName="Chemin Rapport MoMo" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_CheminRapportMoMo]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_DossierSortie, "Rapprochement_MoMo.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Nombre d'anomalies" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_NbAnomalies]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[dtAnomalies.Rows.Count]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteRange DataTable="[dtTout]" DisplayName="Write Range - Tout" sap:VirtualizedContainerService.HintSize="488,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Tout" StartingCell="A1" WorkbookPath="[out_CheminRapportMoMo]" />
+    <ui:WriteRange DataTable="[dtAnomalies]" DisplayName="Write Range - Anomalies" sap:VirtualizedContainerService.HintSize="488,148" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Anomalies" StartingCell="A1" WorkbookPath="[out_CheminRapportMoMo]" />
+    <ui:WriteRange DataTable="[dtSynthese]" DisplayName="Write Range - Synthèse par statut" sap:VirtualizedContainerService.HintSize="488,148" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="Synthèse par statut" StartingCell="A1" WorkbookPath="[out_CheminRapportMoMo]" />
+    <ui:LogMessage DisplayName="Log Message - Résultat MoMo" sap:VirtualizedContainerService.HintSize="488,174" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;RapprocherMoMo : &quot; + dtTout.Rows.Count.ToString + &quot; transactions traitées, &quot; + out_NbAnomalies.ToString + &quot; anomalies détectées -&gt; &quot; + out_CheminRapportMoMo]" />
+    <If Condition="[in_EnvoyerEmail AndAlso out_NbAnomalies &gt; 0 AndAlso Not String.IsNullOrWhiteSpace(in_DestinataireFinances)]" DisplayName="If - Alerte Finances" sap:VirtualizedContainerService.HintSize="488,500" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,400" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <p:GetSecureCredential CredentialType="Generic" DisplayName="Get Secure Credentials SMTP" sap:VirtualizedContainerService.HintSize="416,122" sap2010:WorkflowViewState.IdRef="GetSecureCredential_1" Password="[secPassword]" PersistanceType="Enterprise" Target="[in_NomCredentialSMTP]" Username="[strLogin]" />
+          <ui:RetryScope DisplayName="Retry Scope - Alerte MoMo" sap:VirtualizedContainerService.HintSize="416,380" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:05">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[strHtmlAnomalies]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email - Anomalies MoMo" Email="[strLogin]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="416,340" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" Name="[strLogin]" Port="[in_PortSMTP]" ResourceAttachments="[New UiPath.Platform.ResourceHandling.IResource() { UiPath.Platform.ResourceHandling.LocalResource.FromPath(out_CheminRapportMoMo) }]" SecureConnection="StartTls" SecurePassword="[secPassword]" Server="[in_ServeurSMTP]" Subject="[&quot;[ALERTE] Rapprochement Mobile Money : &quot; + out_NbAnomalies.ToString + &quot; anomalie(s)&quot;]" To="[in_DestinataireFinances]" UseISConnection="False" UseOAuth="False" UseRichTextEditor="True">
+                  <ui:SendMail.AttachmentsBackup>
+                    <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.AttachmentsBackup>
+                  <ui:SendMail.ConnectionDetailsBackupSlot>
+                    <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                          <x:Null />
+                        </scg:List>
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.ConnectionDetailsBackupSlot>
+                  <ui:SendMail.Files>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </ui:SendMail.Files>
+                </ui:SendMail>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+            <ui:RetryScope.Condition>
+              <ActivityFunc x:TypeArguments="x:Boolean" />
+            </ui:RetryScope.Condition>
+          </ui:RetryScope>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,89" sap2010:WorkflowViewState.IdRef="Sequence_3" />
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Firefox Swag Labs",
+  "Type": "Screen",
+  "Id": "LgBLeywVSEeO3LIF8zanqw",
+  "Reference": "3EqgX2JnU02mk8h_3y2Rtg/LgBLeywVSEeO3LIF8zanqw",
+  "ParentRef": "3EqgX2JnU02mk8h_3y2Rtg/mwnrN1xX2U-Ol9QCGh-7pg",
+  "Created": "2026-12-04T13:36:10.1559105Z",
+  "Updated": "2026-12-04T13:36:10.1559105Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.10.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

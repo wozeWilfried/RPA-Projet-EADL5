@@ -1,0 +1,393 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" this:Main.in_Mode="COMPLET" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Mode" Type="InArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="940.4000000000001,3172.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="intNbRelances" />
+      <Variable x:TypeArguments="x:String" Name="strCheminRapport" />
+      <Variable x:TypeArguments="x:String" Name="strCheminJournal" />
+      <Variable x:TypeArguments="x:String" Name="variable1" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtSynthese" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtAgences" />
+      <Variable x:TypeArguments="x:String" Name="strCheminRapportTxt" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtRejets" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtVentes" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="Config" />
+      <Variable x:TypeArguments="x:Int32" Name="intNbFactures" />
+      <Variable x:TypeArguments="x:Int32" Name="intNbAVerifier" />
+      <Variable x:TypeArguments="x:String" Name="strCheminFactures" />
+      <Variable x:TypeArguments="x:Int32" Name="intNbAnomaliesMoMo" />
+      <Variable x:TypeArguments="x:String" Name="strCheminMoMo" />
+      <Variable x:TypeArguments="x:Double" Name="dblTauxUSD" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:AddLogFields DisplayName="Add Log Fields - Contexte" sap:VirtualizedContainerService.HintSize="449.6,120" sap2010:WorkflowViewState.IdRef="AddLogFields_1">
+      <ui:AddLogFields.Fields>
+        <InArgument x:TypeArguments="x:String" x:Key="Projet">CamDistribBot</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="Mode">[in_Mode]</InArgument>
+      </ui:AddLogFields.Fields>
+    </ui:AddLogFields>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Démarrage Main (Mode=&quot; + in_Mode + &quot;)&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="InitConfig - Invoke Workflow File (Framework\InitConfig.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[Config]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;UrlBoutique = &quot; + Config(&quot;UrlBoutique&quot;).ToString]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="LireVentes - Invoke Workflow File (Ventes\LireVentes.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Ventes\LireVentes.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtAgences">[dtAgences]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminVentes">[Config("CheminVentes").ToString]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtVentes">[dtVentes]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtRejets">[dtRejets]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Main : &quot; + dtVentes.Rows.Count.ToString + &quot; ventes valides, &quot; + dtRejets.Rows.Count.ToString + &quot; rejets&quot;]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Main : &quot; + dtAgences.Rows.Count.ToString + &quot; agences&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ConsoliderVentes - Invoke Workflow File (Ventes\ConsoliderVentes.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Ventes\ConsoliderVentes.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtSynthese">[dtSynthese]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:Double" x:Key="in_SeuilTaux">[Convert.ToDouble(Config("SeuilTauxRealisation"), System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtAgences">[dtAgences]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapport">[strCheminRapport]</OutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtRejets">[dtRejets]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtVentes">[dtVentes]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Main : synthèse de &quot; + dtSynthese.Rows.Count.ToString + &quot; agences&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GenererRapportTxt - Invoke Workflow File (Rapports\GenererRapportTxt.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Rapports\GenererRapportTxt.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapportTxt">[strCheminRapportTxt]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Mois">[CType(dtVentes.Rows(0)("Date"), DateTime).ToString("yyyy-MM")]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtSynthese">[dtSynthese]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtRejets">[dtRejets]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtVentes">[dtVentes]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strCheminJournal]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Config("DossierSortie").ToString, "journal_robot.txt")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Invoke Workflow File (Utilitaires\EcrireJournal.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">OK</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Démarrage</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Invoke Workflow File (Utilitaires\EcrireJournal.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">["OK : " + dtVentes.Rows.Count.ToString + " valides, " + dtRejets.Rows.Count.ToString + " rejets"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Lecture des ventes</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Invoke Workflow File (Utilitaires\EcrireJournal.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">["OK : " + strCheminRapport]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Rapport Excel</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Invoke Workflow File (Utilitaires\EcrireJournal.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">["OK : " + strCheminRapportTxt]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Rapport TXT</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Invoke Workflow File (Utilitaires\EcrireJournal.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">OK</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Envoi e-mail</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EcrireJournal - Invoke Workflow File (Utilitaires\EcrireJournal.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Utilitaires\EcrireJournal.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">OK</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">Fin</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EnvoyerRapport - Invoke Workflow File (Mail\EnvoyerRapport.xaml)" sap:VirtualizedContainerService.HintSize="449.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="Mail\EnvoyerRapport.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtSynthese">[dtSynthese]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtVentes">[dtVentes]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Mois">[CType(dtVentes.Rows(0)("Date"), DateTime).ToString("yyyy-MM")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminTxt">[strCheminRapportTxt]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminExcel">[strCheminRapport]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NomCredential">[Config("CredentialSMTP").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_Port">587</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Serveur">[Config("SMTPServeur").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Copie">[Config("MailCopie").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Destinataire">[Config("MailDestinataireDG").ToString]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="RelancerClients - Invoke Workflow File (Mail\RelancerClients.xaml)" sap:VirtualizedContainerService.HintSize="449.6,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="Mail\RelancerClients.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminModele">Modeles\Modele_Mail_Relance.txt</InArgument>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="out_NbRelances">[intNbRelances]</OutArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_ModeTest">[CBool(Config("ModeTest"))]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Destinataire">[Config("MailDestinataireDG").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:Double" x:Key="in_SeuilRelance">[CDbl(Config("SeuilRelance"))]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminClients">[Config("CheminClients").ToString]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[in_Mode.Equals(&quot;COMPLET&quot;, StringComparison.OrdinalIgnoreCase) OrElse in_Mode.Equals(&quot;OCR&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If - Module OCR (Ex 9)" sap:VirtualizedContainerService.HintSize="449.6,350" sap2010:WorkflowViewState.IdRef="If_OCR">
+      <If.Then>
+        <TryCatch DisplayName="Try Catch - ExtraireFactures" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="TryCatch_OCR">
+          <TryCatch.Try>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ExtraireFactures - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="OCR\ExtraireFactures.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DossierFactures">[Config("DossierFactures").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="in_TauxTVA">[Convert.ToDouble(Config("TVA"), System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_CheminFactures">[strCheminFactures]</OutArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_NbFactures">[intNbFactures]</OutArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_NbAVerifier">[intNbAVerifier]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch_OCR_BRE">
+              <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="bre" />
+                </ActivityAction.Argument>
+                <ui:LogMessage DisplayName="Log Warn OCR" sap:VirtualizedContainerService.HintSize="380,174" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Warn" Message="[&quot;OCR BusinessRuleException : &quot; + bre.Message]" />
+              </ActivityAction>
+            </Catch>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_OCR_SYS">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                </ActivityAction.Argument>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GererErreurSysteme - OCR" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_16" UnSafe="False" WorkflowFileName="Utilitaires\GererErreurSysteme.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[ex]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Source">ExtraireFactures</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DestinataireAdmin">[Config("MailDestinataireDG").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_NomCredentialSMTP">[Config("CredentialSMTP").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ServeurSMTP">[Config("SMTPServeur").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_PortSMTP">[CInt(Config("SMTPPort"))]</InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="in_EnvoyerEmail">False</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[in_Mode.Equals(&quot;COMPLET&quot;, StringComparison.OrdinalIgnoreCase) OrElse in_Mode.Equals(&quot;MOMO&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If - Module MoMo (Ex 10)" sap:VirtualizedContainerService.HintSize="449.6,350" sap2010:WorkflowViewState.IdRef="If_MoMo">
+      <If.Then>
+        <TryCatch DisplayName="Try Catch - RapprocherMoMo" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="TryCatch_MoMo">
+          <TryCatch.Try>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="RapprocherMoMo - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_17" UnSafe="False" WorkflowFileName="Rapprochement\RapprocherMoMo.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_CheminRegistre">Data\Input\Registre_Interne_MoMo.xlsx</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_CheminReleve">Data\Input\Releve_Operateur_MoMo.xlsx</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DestinataireFinances">[Config("MailDestinataireDG").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_NomCredentialSMTP">[Config("CredentialSMTP").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ServeurSMTP">[Config("SMTPServeur").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:Int32" x:Key="in_PortSMTP">[CInt(Config("SMTPPort"))]</InArgument>
+                <InArgument x:TypeArguments="x:Boolean" x:Key="in_EnvoyerEmail">True</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapportMoMo">[strCheminMoMo]</OutArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_NbAnomalies">[intNbAnomaliesMoMo]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_MoMo_SYS">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                </ActivityAction.Argument>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GererErreurSysteme - MoMo" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_18" UnSafe="False" WorkflowFileName="Utilitaires\GererErreurSysteme.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[ex]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Source">RapprocherMoMo</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DestinataireAdmin">[Config("MailDestinataireDG").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_NomCredentialSMTP">[Config("CredentialSMTP").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ServeurSMTP">[Config("SMTPServeur").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_PortSMTP">[CInt(Config("SMTPPort"))]</InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="in_EnvoyerEmail">False</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <If Condition="[in_Mode.Equals(&quot;COMPLET&quot;, StringComparison.OrdinalIgnoreCase) OrElse in_Mode.Equals(&quot;WEB&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If - Module Web (Ex 6 &amp; 14d)" sap:VirtualizedContainerService.HintSize="449.6,350" sap2010:WorkflowViewState.IdRef="If_Web">
+      <If.Then>
+        <TryCatch DisplayName="Try Catch - Web Boutique" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="TryCatch_Web">
+          <TryCatch.Try>
+            <Sequence DisplayName="Web Sequence" sap:VirtualizedContainerService.HintSize="416,350" sap2010:WorkflowViewState.IdRef="Sequence_Web">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ActualiserTauxUSD - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_19" UnSafe="False" WorkflowFileName="Web\ActualiserTauxUSD.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_UrlAPI">https://open.er-api.com/v6/latest/USD</InArgument>
+                  <InArgument x:TypeArguments="x:Double" x:Key="in_TauxParDefaut">[Convert.ToDouble(Config("TauxUSD_FCFA"), System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                  <OutArgument x:TypeArguments="x:Double" x:Key="out_TauxUSD_XAF">[dblTauxUSD]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ConnexionBoutique - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_20" UnSafe="False" WorkflowFileName="Web\ConnexionBoutique.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:Double" x:Key="in_TauxUSD">[dblTauxUSD]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_UrlBoutique">[Config("UrlBoutique").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomCredential">[Config("CredentialBoutique").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:Boolean" x:Key="in_EnvoyerEmail">True</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Destinataire">[Config("MailDestinataireDG").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_ServeurSMTP">[Config("SMTPServeur").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:Int32" x:Key="in_PortSMTP">[CInt(Config("SMTPPort"))]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_NomCredentialSMTP">[Config("CredentialSMTP").ToString]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TestLoginEchec - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" UnSafe="False" WorkflowFileName="Web\TestLoginEchec.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_UrlLoginTest">[Config("UrlLoginTest").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_CheminJournal">[strCheminJournal]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_Web_SYS">
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
+                </ActivityAction.Argument>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GererErreurSysteme - Web" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="Utilitaires\GererErreurSysteme.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[ex]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Source">ModuleWeb</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[Config("DossierSortie").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DestinataireAdmin">[Config("MailDestinataireDG").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_NomCredentialSMTP">[Config("CredentialSMTP").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ServeurSMTP">[Config("SMTPServeur").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_PortSMTP">[CInt(Config("SMTPPort"))]</InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="in_EnvoyerEmail">False</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

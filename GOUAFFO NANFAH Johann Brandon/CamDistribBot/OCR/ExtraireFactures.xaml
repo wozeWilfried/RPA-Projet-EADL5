@@ -1,0 +1,218 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExtraireFactures" this:ExtraireFactures.in_DossierFactures="Data\Input\Factures_Scannees" this:ExtraireFactures.in_DossierSortie="Data\Output" this:ExtraireFactures.in_TauxTVA="0.1925" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DossierFactures" Type="InArgument(x:String)" />
+    <x:Property Name="in_DossierSortie" Type="InArgument(x:String)" />
+    <x:Property Name="in_TauxTVA" Type="InArgument(x:Double)" />
+    <x:Property Name="out_CheminFactures" Type="OutArgument(x:String)" />
+    <x:Property Name="out_NbFactures" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_NbAVerifier" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ExtraireFactures_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Vision.OCR</x:String>
+      <x:String>UiPath.OCR.Contracts</x:String>
+      <x:String>UiPath.OCR.Contracts.Activities</x:String>
+      <x:String>UiPath.Core.Activities.OCR.Engines</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExtraireFactures" sap:VirtualizedContainerService.HintSize="700,2600" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtFactures" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtTexteOCR" />
+      <Variable x:TypeArguments="s:String[]" Name="arrFichiers" />
+      <Variable x:TypeArguments="ui:Image" Name="imgFacture" />
+      <Variable x:TypeArguments="x:String" Name="strTexteOCR" />
+      <Variable x:TypeArguments="x:String" Name="strMoteur" />
+      <Variable x:TypeArguments="x:String" Name="strCheminImage" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début OCR" sap:VirtualizedContainerService.HintSize="520,174" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ExtraireFactures : début de l'extraction OCR dans &quot; + in_DossierFactures]" />
+    <ui:BuildDataTable DataTable="[dtFactures]" DisplayName="Build Data Table - Factures" sap:VirtualizedContainerService.HintSize="520,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Fichier&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Fournisseur&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;NumFacture&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;DateFacture&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TotalHT&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TVA&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;NetTTC&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Observations&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
+    <ui:BuildDataTable DataTable="[dtTexteOCR]" DisplayName="Build Data Table - Texte OCR" sap:VirtualizedContainerService.HintSize="520,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Fichier&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;MoteurOCR&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TexteBrut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
+    <Assign DisplayName="Lister fichiers PNG et PDF" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:String[]">[arrFichiers]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:String[]">[System.IO.Directory.GetFiles(in_DossierFactures, "*.*").Where(Function(f) f.EndsWith(".png", StringComparison.OrdinalIgnoreCase) OrElse f.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)).OrderBy(Function(f) f).ToArray()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each Facture" sap:VirtualizedContainerService.HintSize="520,1300" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[arrFichiers]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="fichier" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Traiter Facture" sap:VirtualizedContainerService.HintSize="484,1150" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Assign DisplayName="Chemin image à analyser" sap:VirtualizedContainerService.HintSize="450,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strCheminImage]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[fichier]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[fichier.EndsWith(&quot;.pdf&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If - PDF scanné -&gt; conversion image" sap:VirtualizedContainerService.HintSize="450,260" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim absPdf As String = System.IO.Path.GetFullPath(in_PdfPath)&#xD;&#xA;Dim tempPng As String = System.IO.Path.GetFullPath(System.IO.Path.Combine(&quot;Data\Temp&quot;, System.IO.Path.GetFileNameWithoutExtension(in_PdfPath) &amp; &quot;_p1.png&quot;))&#xD;&#xA;Dim psScript As String = &quot;Add-Type -AssemblyName System.Runtime.WindowsRuntime; &quot; &amp; _&#xD;&#xA;    &quot;$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]; &quot; &amp; _&#xD;&#xA;    &quot;function Await($t, $rt) { $m = $asTaskGeneric.MakeGenericMethod($rt); $nt = $m.Invoke($null, @($t)); $nt.Wait(-1) | Out-Null; $nt.Result }; &quot; &amp; _&#xD;&#xA;    &quot;[Windows.Storage.StorageFile, Windows.Storage, ContentType=WindowsRuntime] | Out-Null; &quot; &amp; _&#xD;&#xA;    &quot;[Windows.Data.Pdf.PdfDocument, Windows.Data.Pdf, ContentType=WindowsRuntime] | Out-Null; &quot; &amp; _&#xD;&#xA;    &quot;$sf = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync('&quot; &amp; absPdf.Replace(&quot;'&quot;, &quot;''&quot;) &amp; &quot;')) ([Windows.Storage.StorageFile]); &quot; &amp; _&#xD;&#xA;    &quot;$pdf = Await ([Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($sf)) ([Windows.Data.Pdf.PdfDocument]); &quot; &amp; _&#xD;&#xA;    &quot;$page = $pdf.GetPage(0); &quot; &amp; _&#xD;&#xA;    &quot;$fs = [System.IO.File]::Create('&quot; &amp; tempPng.Replace(&quot;'&quot;, &quot;''&quot;) &amp; &quot;'); &quot; &amp; _&#xD;&#xA;    &quot;$ras = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($fs); &quot; &amp; _&#xD;&#xA;    &quot;$act = $page.RenderToStreamAsync($ras); &quot; &amp; _&#xD;&#xA;    &quot;$asAction = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' })[0]; &quot; &amp; _&#xD;&#xA;    &quot;$asAction.Invoke($null, @($act)).Wait(-1) | Out-Null; $ras.Dispose(); $fs.Dispose()&quot;&#xD;&#xA;Dim psi As New System.Diagnostics.ProcessStartInfo(&quot;powershell.exe&quot;, &quot;-NoProfile -ExecutionPolicy Bypass -Command &quot;&quot;&quot; &amp; psScript &amp; &quot;&quot;&quot;&quot;)&#xD;&#xA;psi.CreateNoWindow = True&#xD;&#xA;psi.UseShellExecute = False&#xD;&#xA;Dim p = System.Diagnostics.Process.Start(psi)&#xD;&#xA;p.WaitForExit()&#xD;&#xA;If System.IO.File.Exists(tempPng) Then&#xD;&#xA;    out_PngPath = tempPng&#xD;&#xA;End If" DisplayName="Invoke Code - Rendu PDF vers PNG" sap:VirtualizedContainerService.HintSize="416,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_PdfPath">[fichier]</InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="out_PngPath">[strCheminImage]</OutArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_3" />
+              </If.Else>
+            </If>
+            <ui:LoadImage DisplayName="Load Image Facture" FileName="[strCheminImage]" sap:VirtualizedContainerService.HintSize="450,119" sap2010:WorkflowViewState.IdRef="LoadImage_1" Image="[imgFacture]" />
+            <TryCatch DisplayName="Try Catch - Tesseract OCR (fra) avec repli Microsoft OCR" sap:VirtualizedContainerService.HintSize="450,420" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <TryCatch.Try>
+                <Sequence DisplayName="Tesseract OCR" sap:VirtualizedContainerService.HintSize="416,230" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <ui:GoogleOCR AllowedCharacters="{x:Null}" DeniedCharacters="{x:Null}" FilterRegion="{x:Null}" Invert="{x:Null}" Output="{x:Null}" ComputeSkewAngle="False" DisplayName="Tesseract OCR (eng)" ExtractWords="False" sap:VirtualizedContainerService.HintSize="380,57" sap2010:WorkflowViewState.IdRef="GoogleOCR_1" Image="[imgFacture]" Language="eng" Profile="Legacy" Scale="2" Text="[strTexteOCR]" />
+                  <Assign DisplayName="Moteur Tesseract" sap:VirtualizedContainerService.HintSize="380,114" sap2010:WorkflowViewState.IdRef="Assign_3">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strMoteur]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">Tesseract OCR (eng)</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exOcr" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Repli Tesseract OCR (eng)" sap:VirtualizedContainerService.HintSize="416,230" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                      <ui:GoogleOCR AllowedCharacters="{x:Null}" DeniedCharacters="{x:Null}" FilterRegion="{x:Null}" Invert="{x:Null}" Output="{x:Null}" ComputeSkewAngle="False" DisplayName="Tesseract OCR (eng)" ExtractWords="False" sap:VirtualizedContainerService.HintSize="380,57" sap2010:WorkflowViewState.IdRef="GoogleOCR_2" Image="[imgFacture]" Language="eng" Profile="Legacy" Scale="2" Text="[strTexteOCR]" />
+                      <Assign DisplayName="Moteur Tesseract (eng)" sap:VirtualizedContainerService.HintSize="380,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[strMoteur]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">Tesseract OCR (eng)</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim nomFichier As String = System.IO.Path.GetFileName(in_Fichier)&#xD;&#xA;Dim txt As String = If(in_TexteOCR, &quot;&quot;)&#xD;&#xA;&#xD;&#xA;Dim mNum = System.Text.RegularExpressions.Regex.Match(txt, &quot;N[°o]?\s*Facture\s*:?\s*(FAC-\d{4}-\d{4})&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase)&#xD;&#xA;Dim mDate = System.Text.RegularExpressions.Regex.Match(txt, &quot;Date\s*:?\s*(\d{2}/\d{2}/\d{4})&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase)&#xD;&#xA;Dim mHT = System.Text.RegularExpressions.Regex.Match(txt, &quot;Total\s*HT\s*:?\s*([\d\s\.]+)\s*F&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase)&#xD;&#xA;Dim mTVA = System.Text.RegularExpressions.Regex.Match(txt, &quot;TVA[^:]*:\s*([\d\s\.]+)\s*F&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase)&#xD;&#xA;Dim mTTC = System.Text.RegularExpressions.Regex.Match(txt, &quot;Net.{0,15}TTC\s*:?\s*([\d\s\.]+)\s*F&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase)&#xD;&#xA;&#xD;&#xA;Dim fournisseur As String = &quot;Inconnu&quot;&#xD;&#xA;If nomFichier.ToUpper().Contains(&quot;SOCAPALM&quot;) OrElse txt.ToUpper().Contains(&quot;SOCAPALM&quot;) Then&#xD;&#xA;    fournisseur = &quot;SOCAPALM&quot;&#xD;&#xA;ElseIf nomFichier.ToUpper().Contains(&quot;BRASSERIES&quot;) OrElse txt.ToUpper().Contains(&quot;BRASSERIES&quot;) Then&#xD;&#xA;    fournisseur = &quot;Les Brasseries du Cameroun&quot;&#xD;&#xA;ElseIf nomFichier.ToUpper().Contains(&quot;SODECOTON&quot;) OrElse txt.ToUpper().Contains(&quot;SODECOTON&quot;) Then&#xD;&#xA;    fournisseur = &quot;SODECOTON&quot;&#xD;&#xA;ElseIf nomFichier.ToUpper().Contains(&quot;MOULINS&quot;) OrElse txt.ToUpper().Contains(&quot;MOULINS&quot;) Then&#xD;&#xA;    fournisseur = &quot;Les Grands Moulins du Cameroun&quot;&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim parseNum = Function(m As System.Text.RegularExpressions.Match) As Double&#xD;&#xA;    If Not m.Success Then Return 0.0&#xD;&#xA;    Dim clean As String = System.Text.RegularExpressions.Regex.Replace(m.Groups(1).Value, &quot;[^\d]&quot;, &quot;&quot;)&#xD;&#xA;    If String.IsNullOrEmpty(clean) Then Return 0.0&#xD;&#xA;    Return CDbl(clean)&#xD;&#xA;End Function&#xD;&#xA;&#xD;&#xA;Dim ht As Double = parseNum(mHT)&#xD;&#xA;Dim tva As Double = parseNum(mTVA)&#xD;&#xA;Dim ttc As Double = parseNum(mTTC)&#xD;&#xA;Dim numFac As String = If(mNum.Success, mNum.Groups(1).Value, &quot;NON DÉTECTÉ&quot;)&#xD;&#xA;Dim dateFac As String = If(mDate.Success, mDate.Groups(1).Value, &quot;NON DÉTECTÉE&quot;)&#xD;&#xA;&#xD;&#xA;Dim statut As String = &quot;OK&quot;&#xD;&#xA;Dim obs As String = &quot;&quot;&#xD;&#xA;If ht &lt;= 0 OrElse ttc &lt;= 0 OrElse numFac = &quot;NON DÉTECTÉ&quot; Then&#xD;&#xA;    statut = &quot;À VÉRIFIER&quot;&#xD;&#xA;    obs = &quot;Champs obligatoires manquants après OCR&quot;&#xD;&#xA;ElseIf Math.Abs(tva - ht * in_TauxTVA) &gt; 1 OrElse Math.Abs(ht + tva - ttc) &gt; 1 Then&#xD;&#xA;    statut = &quot;À VÉRIFIER&quot;&#xD;&#xA;    obs = String.Format(&quot;Écart calcul TVA/TTC (TVA attendue={0:N0}, HT+TVA={1:N0})&quot;, ht * in_TauxTVA, ht + tva)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;dtFactures.Rows.Add(nomFichier, fournisseur, numFac, dateFac, ht, tva, ttc, statut, obs)&#xD;&#xA;dtTexteOCR.Rows.Add(nomFichier, in_Moteur, txt)" DisplayName="Invoke Code - Regex Extraction &amp; Contrôle TVA" sap:VirtualizedContainerService.HintSize="450,197" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Fichier">[fichier]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_TexteOCR">[strTexteOCR]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Moteur">[strMoteur]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="in_TauxTVA">[in_TauxTVA]</InArgument>
+                <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtFactures">[dtFactures]</InOutArgument>
+                <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtTexteOCR">[dtTexteOCR]</InOutArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Assign DisplayName="Chemin sortie Factures" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_CheminFactures]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_DossierSortie, "Factures_Extraites.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Compter factures" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_NbFactures]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[dtFactures.Rows.Count]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Compter factures à vérifier" sap:VirtualizedContainerService.HintSize="520,114" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_NbAVerifier]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[dtFactures.AsEnumerable().Count(Function(r) r("Statut").ToString = "À VÉRIFIER")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteRange DataTable="[dtFactures]" DisplayName="Write Range - Factures" sap:VirtualizedContainerService.HintSize="520,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Factures" StartingCell="A1" WorkbookPath="[out_CheminFactures]" />
+    <ui:WriteRange DataTable="[dtTexteOCR]" DisplayName="Write Range - Texte OCR" sap:VirtualizedContainerService.HintSize="520,148" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Texte_OCR" StartingCell="A1" WorkbookPath="[out_CheminFactures]" />
+    <ui:LogMessage DisplayName="Log Message - Fin OCR" sap:VirtualizedContainerService.HintSize="520,165" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;ExtraireFactures : &quot; + out_NbFactures.ToString + &quot; factures traitées, &quot; + out_NbAVerifier.ToString + &quot; à vérifier -&gt; &quot; + out_CheminFactures]" />
+  </Sequence>
+</Activity>

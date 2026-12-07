@@ -1,0 +1,127 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SurveillerDepotCommandes" this:SurveillerDepotCommandes.in_DossierDepot="Data\Input\Depot_Commandes" this:SurveillerDepotCommandes.in_CheminClients="Data\Input\Clients.xlsx" this:SurveillerDepotCommandes.in_SeuilRelance="250000" this:SurveillerDepotCommandes.in_DossierSortie="Data\Output" this:SurveillerDepotCommandes.in_DestinataireCommercial="" this:SurveillerDepotCommandes.in_ModeTest="True" this:SurveillerDepotCommandes.in_ServeurSMTP="smtp.gmail.com" this:SurveillerDepotCommandes.in_PortSMTP="587" this:SurveillerDepotCommandes.in_NomCredentialSMTP="CamDistrib_SMTP" this:SurveillerDepotCommandes.in_EnvoyerEmail="False" this:SurveillerDepotCommandes.in_Continu="True" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DossierDepot" Type="InArgument(x:String)" />
+    <x:Property Name="in_CheminClients" Type="InArgument(x:String)" />
+    <x:Property Name="in_SeuilRelance" Type="InArgument(x:Double)" />
+    <x:Property Name="in_DossierSortie" Type="InArgument(x:String)" />
+    <x:Property Name="in_DestinataireCommercial" Type="InArgument(x:String)" />
+    <x:Property Name="in_ModeTest" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_ServeurSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_PortSMTP" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_NomCredentialSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_EnvoyerEmail" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_Continu" Type="InArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>SurveillerDepotCommandes_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="SurveillerDepotCommandes" sap:VirtualizedContainerService.HintSize="680,1200" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:String[]" Name="arrFichiers" />
+      <Variable x:TypeArguments="x:String" Name="strStatut" />
+      <Variable x:TypeArguments="x:String" Name="strCheminAccuse" />
+      <Variable x:TypeArguments="x:Boolean" Default="True" Name="blnContinuer" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début surveillance" sap:VirtualizedContainerService.HintSize="488,174" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;SurveillerDepotCommandes : surveillance de &quot; + in_DossierDepot]" />
+    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[blnContinuer]" DisplayName="While - Surveillance dépôt commandes" sap:VirtualizedContainerService.HintSize="488,900" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+      <ui:InterruptibleWhile.Body>
+        <Sequence DisplayName="Cycle de surveillance" sap:VirtualizedContainerService.HintSize="452,750" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Assign DisplayName="Lister fichiers xlsx" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="s:String[]">[arrFichiers]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="s:String[]">[System.IO.Directory.GetFiles(in_DossierDepot, "*.xlsx")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each Fichier Commande" sap:VirtualizedContainerService.HintSize="416,350" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[arrFichiers]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="fichier" />
+                </ActivityAction.Argument>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TraiterCommande - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="380,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Evenements\TraiterCommande.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_CheminFichier">[fichier]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_CheminClients">[in_CheminClients]</InArgument>
+                    <InArgument x:TypeArguments="x:Double" x:Key="in_SeuilRelance">[in_SeuilRelance]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[in_DossierSortie]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_DestinataireCommercial">[in_DestinataireCommercial]</InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="in_ModeTest">[in_ModeTest]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ServeurSMTP">[in_ServeurSMTP]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_PortSMTP">[in_PortSMTP]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_NomCredentialSMTP">[in_NomCredentialSMTP]</InArgument>
+                    <InArgument x:TypeArguments="x:Boolean" x:Key="in_EnvoyerEmail">[in_EnvoyerEmail]</InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="out_Statut">[strStatut]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="out_CheminAccuse">[strCheminAccuse]</OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+          <If Condition="[Not in_Continu]" DisplayName="If - Mode batch unique" sap:VirtualizedContainerService.HintSize="416,180" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Assign DisplayName="Arrêter boucle" sap:VirtualizedContainerService.HintSize="380,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[blnContinuer]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                </Assign.Value>
+              </Assign>
+            </If.Then>
+            <If.Else>
+              <Delay DisplayName="Attendre 3 secondes" Duration="00:00:03" sap:VirtualizedContainerService.HintSize="380,122" sap2010:WorkflowViewState.IdRef="Delay_1" />
+            </If.Else>
+          </If>
+        </Sequence>
+      </ui:InterruptibleWhile.Body>
+    </ui:InterruptibleWhile>
+  </Sequence>
+</Activity>

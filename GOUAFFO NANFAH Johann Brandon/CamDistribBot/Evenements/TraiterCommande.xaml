@@ -1,0 +1,196 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TraiterCommande" this:TraiterCommande.in_CheminClients="Data\Input\Clients.xlsx" this:TraiterCommande.in_SeuilRelance="250000" this:TraiterCommande.in_DossierSortie="Data\Output" this:TraiterCommande.in_DestinataireCommercial="" this:TraiterCommande.in_ModeTest="True" this:TraiterCommande.in_ServeurSMTP="smtp.gmail.com" this:TraiterCommande.in_PortSMTP="587" this:TraiterCommande.in_NomCredentialSMTP="CamDistrib_SMTP" this:TraiterCommande.in_EnvoyerEmail="False" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/credentials" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_CheminFichier" Type="InArgument(x:String)" />
+    <x:Property Name="in_CheminClients" Type="InArgument(x:String)" />
+    <x:Property Name="in_SeuilRelance" Type="InArgument(x:Double)" />
+    <x:Property Name="in_DossierSortie" Type="InArgument(x:String)" />
+    <x:Property Name="in_DestinataireCommercial" Type="InArgument(x:String)" />
+    <x:Property Name="in_ModeTest" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_ServeurSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_PortSMTP" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_NomCredentialSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_EnvoyerEmail" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_Statut" Type="OutArgument(x:String)" />
+    <x:Property Name="out_CheminAccuse" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>TraiterCommande_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>CredentialManagement</x:String>
+      <x:String>UiPath.Credentials.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>System.Text</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TraiterCommande" sap:VirtualizedContainerService.HintSize="680,2200" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtCommande" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtClients" />
+      <Variable x:TypeArguments="x:String" Name="strNumCommande" />
+      <Variable x:TypeArguments="x:String" Name="strContenuAccuse" />
+      <Variable x:TypeArguments="x:String" Name="strDossierTraites" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secPassword" />
+      <Variable x:TypeArguments="x:String" Name="strLogin" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début" sap:VirtualizedContainerService.HintSize="488,174" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TraiterCommande : traitement du fichier &quot; + in_CheminFichier]" />
+    <ui:RetryScope DisplayName="Retry Scope - Lecture bon de commande (gestion verrou)" sap:VirtualizedContainerService.HintSize="488,240" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:02">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtCommande]" DisplayName="Read Range - Commande" sap:VirtualizedContainerService.HintSize="450,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Commande" WorkbookPathResource="[UiPath.Platform.ResourceHandling.LocalResource.FromPath(in_CheminFichier)]" />
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean" />
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtClients]" DisplayName="Read Range - Clients" sap:VirtualizedContainerService.HintSize="488,120" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Clients" WorkbookPathResource="[UiPath.Platform.ResourceHandling.LocalResource.FromPath(in_CheminClients)]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If dtCommande.Rows.Count = 0 Then&#xD;&#xA;    Throw New BusinessRuleException(&quot;Bon de commande vide : &quot; &amp; in_CheminFichier)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;strNumCommande = dtCommande.Rows(0)(&quot;NumCommande&quot;).ToString.Trim&#xD;&#xA;Dim codeClient As String = dtCommande.Rows(0)(&quot;CodeClient&quot;).ToString.Trim&#xD;&#xA;Dim clientRows As DataRow() = dtClients.Select(&quot;CodeClient = '&quot; &amp; codeClient.Replace(&quot;'&quot;, &quot;''&quot;) &amp; &quot;'&quot;)&#xD;&#xA;If clientRows.Length = 0 Then&#xD;&#xA;    Throw New BusinessRuleException(&quot;Client introuvable : &quot; &amp; codeClient)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim clientRow As DataRow = clientRows(0)&#xD;&#xA;Dim raisonSociale As String = clientRow(&quot;RaisonSociale&quot;).ToString&#xD;&#xA;Dim impaye As Double = 0&#xD;&#xA;If Not IsDBNull(clientRow(&quot;MontantImpaye&quot;)) AndAlso Not String.IsNullOrWhiteSpace(clientRow(&quot;MontantImpaye&quot;).ToString) Then&#xD;&#xA;    impaye = Convert.ToDouble(clientRow(&quot;MontantImpaye&quot;))&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;out_Statut = If(impaye &gt;= in_SeuilRelance, &quot;BLOQUÉ&quot;, &quot;ACCEPTÉ&quot;)&#xD;&#xA;&#xD;&#xA;Dim sb As New System.Text.StringBuilder()&#xD;&#xA;sb.AppendLine(&quot;=====================================================&quot;)&#xD;&#xA;sb.AppendLine(&quot;   CAMDISTRIB SA - ACCUSÉ DE TRAITEMENT DE COMMANDE&quot;)&#xD;&#xA;sb.AppendLine(&quot;=====================================================&quot;)&#xD;&#xA;sb.AppendLine(&quot;Date traitement : &quot; &amp; Now.ToString(&quot;dd/MM/yyyy HH:mm:ss&quot;))&#xD;&#xA;sb.AppendLine(&quot;N° Commande     : &quot; &amp; strNumCommande)&#xD;&#xA;sb.AppendLine(&quot;Client          : &quot; &amp; codeClient &amp; &quot; - &quot; &amp; raisonSociale)&#xD;&#xA;sb.AppendLine(&quot;Montant impayé  : &quot; &amp; impaye.ToString(&quot;N0&quot;, New System.Globalization.CultureInfo(&quot;fr-FR&quot;)) &amp; &quot; FCFA (Seuil : &quot; &amp; in_SeuilRelance.ToString(&quot;N0&quot;, New System.Globalization.CultureInfo(&quot;fr-FR&quot;)) &amp; &quot; FCFA)&quot;)&#xD;&#xA;sb.AppendLine(&quot;Statut          : &quot; &amp; out_Statut)&#xD;&#xA;sb.AppendLine(&quot;-----------------------------------------------------&quot;)&#xD;&#xA;sb.AppendLine(&quot;LIGNES DE COMMANDE :&quot;)&#xD;&#xA;For Each r As DataRow In dtCommande.Rows&#xD;&#xA;    sb.AppendLine(&quot;  - &quot; &amp; r(&quot;Produit&quot;).ToString &amp; &quot; | Qté : &quot; &amp; r(&quot;Quantite&quot;).ToString)&#xD;&#xA;Next&#xD;&#xA;sb.AppendLine(&quot;=====================================================&quot;)&#xD;&#xA;strContenuAccuse = sb.ToString()" DisplayName="Invoke Code - Contrôle Client &amp; Accusé" sap:VirtualizedContainerService.HintSize="488,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dtCommande">[dtCommande]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dtClients">[dtClients]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminFichier">[in_CheminFichier]</InArgument>
+        <InArgument x:TypeArguments="x:Double" x:Key="in_SeuilRelance">[in_SeuilRelance]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="strNumCommande">[strNumCommande]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_Statut">[out_Statut]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="strContenuAccuse">[strContenuAccuse]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <Assign DisplayName="Chemin Accusé" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_CheminAccuse]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_DossierSortie, "Accuse_" + strNumCommande + ".txt")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteTextFile File="{x:Null}" DisplayName="Write Text File - Accusé" FileName="[out_CheminAccuse]" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[strContenuAccuse]" />
+    <If Condition="[in_EnvoyerEmail AndAlso Not String.IsNullOrWhiteSpace(in_DestinataireCommercial)]" DisplayName="If - Envoyer e-mail commercial" sap:VirtualizedContainerService.HintSize="488,500" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,400" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <p:GetSecureCredential CredentialType="Generic" DisplayName="Get Secure Credentials SMTP" sap:VirtualizedContainerService.HintSize="416,122" sap2010:WorkflowViewState.IdRef="GetSecureCredential_1" Password="[secPassword]" PersistanceType="Enterprise" Target="[in_NomCredentialSMTP]" Username="[strLogin]" />
+          <ui:RetryScope DisplayName="Retry Scope - Envoi SMTP Commande" sap:VirtualizedContainerService.HintSize="416,380" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="3" RetryInterval="00:00:05">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[strContenuAccuse]" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email - Commande" Email="[strLogin]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="416,340" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Name="[strLogin]" Port="[in_PortSMTP]" ResourceAttachments="[New UiPath.Platform.ResourceHandling.IResource() { UiPath.Platform.ResourceHandling.LocalResource.FromPath(out_CheminAccuse) }]" SecureConnection="StartTls" SecurePassword="[secPassword]" Server="[in_ServeurSMTP]" Subject="[&quot;[Commande &quot; + strNumCommande + &quot;] Statut : &quot; + out_Statut]" To="[in_DestinataireCommercial]" UseISConnection="False" UseOAuth="False" UseRichTextEditor="True">
+                  <ui:SendMail.AttachmentsBackup>
+                    <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.AttachmentsBackup>
+                  <ui:SendMail.ConnectionDetailsBackupSlot>
+                    <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                          <x:Null />
+                        </scg:List>
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.ConnectionDetailsBackupSlot>
+                  <ui:SendMail.Files>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </ui:SendMail.Files>
+                </ui:SendMail>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+            <ui:RetryScope.Condition>
+              <ActivityFunc x:TypeArguments="x:Boolean" />
+            </ui:RetryScope.Condition>
+          </ui:RetryScope>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,89" sap2010:WorkflowViewState.IdRef="Sequence_3" />
+      </If.Else>
+    </If>
+    <Assign DisplayName="Dossier Traites" sap:VirtualizedContainerService.HintSize="488,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strDossierTraites]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(System.IO.Path.GetDirectoryName(in_CheminFichier), "Traites")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="True" DisplayName="Create Folder - Traites" sap:VirtualizedContainerService.HintSize="488,112" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[strDossierTraites]" />
+    <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[System.IO.Path.Combine(strDossierTraites, System.IO.Path.GetFileName(in_CheminFichier))]" DisplayName="Move File vers Traites" sap:VirtualizedContainerService.HintSize="488,191" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[in_CheminFichier]" />
+    <ui:LogMessage DisplayName="Log Message - Fin" sap:VirtualizedContainerService.HintSize="488,165" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;TraiterCommande : &quot; + strNumCommande + &quot; -&gt; &quot; + out_Statut + &quot; (accusé : &quot; + out_CheminAccuse + &quot;)&quot;]" />
+  </Sequence>
+</Activity>

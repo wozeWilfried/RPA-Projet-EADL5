@@ -1,0 +1,102 @@
+﻿2026-12-02 22:35:29 | Démarrage | OK
+2026-12-02 23:10:41 | Démarrage | OK
+2026-12-02 23:10:41 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-02 23:10:41 | Rapport Excel | OK : 
+2026-12-02 23:10:41 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-02 23:10:41 | Fin | OK
+2026-12-02 23:20:30 | Démarrage | OK
+2026-12-02 23:20:30 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-02 23:20:30 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-02 23:20:30 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-02 23:20:30 | Fin | OK
+2026-12-03 13:29:05 | Démarrage | OK
+2026-12-03 13:29:05 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:29:05 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:29:05 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:29:05 | Fin | OK
+2026-12-03 13:39:47 | Démarrage | OK
+2026-12-03 13:39:47 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:39:47 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:39:47 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:39:47 | Fin | OK
+2026-12-03 13:48:23 | Démarrage | OK
+2026-12-03 13:48:23 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:48:23 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:48:23 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:48:23 | Fin | OK
+2026-12-03 13:55:55 | Démarrage | OK
+2026-12-03 13:55:55 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 13:55:55 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 13:55:55 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 13:55:55 | Envoi e-mail | OK
+2026-12-03 13:55:55 | Fin | OK
+2026-12-03 21:50:12 | Démarrage | OK
+2026-12-03 21:50:12 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 21:50:12 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 21:50:12 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 21:50:12 | Envoi e-mail | OK
+2026-12-03 21:50:12 | Fin | OK
+2026-12-03 21:54:11 | Démarrage | OK
+2026-12-03 21:54:11 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-03 21:54:11 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-03 21:54:11 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-03 21:54:11 | Envoi e-mail | OK
+2026-12-03 21:54:11 | Fin | OK
+2026-12-06 18:07:18 | Démarrage | OK
+2026-12-06 18:07:18 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-06 18:07:18 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-06 18:07:18 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-06 18:07:18 | Envoi e-mail | OK
+2026-12-06 18:07:18 | Fin | OK
+2026-12-06 18:17:02 | Démarrage | OK
+2026-12-06 18:17:02 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-06 18:17:02 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-06 18:17:02 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-06 18:17:02 | Envoi e-mail | OK
+2026-12-06 18:17:02 | Fin | OK
+2026-12-06 18:47:50 | Démarrage | OK
+2026-12-06 18:47:50 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-06 18:47:50 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-06 18:47:50 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-06 18:47:50 | Envoi e-mail | OK
+2026-12-06 18:47:50 | Fin | OK
+2026-12-06 20:36:28 | TestLoginEchec (Mauvais MDP) | identifiants invalides
+2026-12-06 20:36:33 | TestLoginEchec (Bon MDP) | connexion réussie
+2026-12-06 20:36:53 | TestLoginEchec (Mauvais MDP) | identifiants invalides
+2026-12-06 20:36:57 | TestLoginEchec (Bon MDP) | connexion réussie
+2026-12-06 20:47:53 | Démarrage | OK
+2026-12-06 20:47:53 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-06 20:47:53 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-06 20:47:53 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-06 20:47:53 | Envoi e-mail | OK
+2026-12-06 20:47:53 | Fin | OK
+2026-12-06 21:00:33 | Démarrage | OK
+2026-12-06 21:00:33 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-06 21:00:33 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-06 21:00:33 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-06 21:00:33 | Envoi e-mail | OK
+2026-12-06 21:00:33 | Fin | OK
+2026-12-07 08:20:38 | Démarrage | OK
+2026-12-07 08:20:38 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-07 08:20:38 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-07 08:20:38 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-07 08:20:38 | Envoi e-mail | OK
+2026-12-07 08:20:38 | Fin | OK
+2026-12-07 08:22:14 | TestLoginEchec (Mauvais MDP) | identifiants invalides
+2026-12-07 08:22:17 | TestLoginEchec (Bon MDP) | connexion réussie
+2026-12-07 09:52:26 | Démarrage | OK
+2026-12-07 09:52:26 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-07 09:52:26 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-07 09:52:26 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-07 09:52:26 | Envoi e-mail | OK
+2026-12-07 09:52:26 | Fin | OK
+2026-12-07 09:54:18 | TestLoginEchec (Mauvais MDP) | identifiants invalides
+2026-12-07 09:54:22 | TestLoginEchec (Bon MDP) | connexion réussie
+2026-12-07 13:37:54 | Démarrage | OK
+2026-12-07 13:37:54 | Lecture des ventes | OK : 107 valides, 2 rejets
+2026-12-07 13:37:54 | Rapport Excel | OK : Data\Output\Rapport_Ventes_2026-10.xlsx
+2026-12-07 13:37:54 | Rapport TXT | OK : Data\Output\Rapport_Ventes_2026-10.txt
+2026-12-07 13:37:54 | Envoi e-mail | OK
+2026-12-07 13:37:54 | Fin | OK
+2026-12-07 13:41:32 | TestLoginEchec (Mauvais MDP) | identifiants invalides
+2026-12-07 13:41:35 | TestLoginEchec (Bon MDP) | connexion réussie

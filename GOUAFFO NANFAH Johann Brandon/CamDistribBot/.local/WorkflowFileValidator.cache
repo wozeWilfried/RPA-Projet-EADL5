@@ -1,0 +1,14 @@
+Web/ActualiserTauxUSD.xaml|639321790584127155
+Framework/InitConfig.xaml|639320817879173096
+Utilitaires/EcrireJournal.xaml|639320817881820520
+Ventes/ConsoliderVentes.xaml|639320817575413571
+Ventes/LireVentes.xaml|639320817575688339
+OCR/ExtraireFactures.xaml|639321835802262740
+Utilitaires/GererErreurSysteme.xaml|639321806848282678
+Rapprochement/RapprocherMoMo.xaml|639321786522205861
+Rapports/GenererRapportTxt.xaml|639320817881507556
+Mail/EnvoyerRapport.xaml|639321740160821210
+Mail/RelancerClients.xaml|639321724518567915
+Web/TestLoginEchec.xaml|639321828285262845
+Web/ConnexionBoutique.xaml|639322245787913535
+Main.xaml|639321790991629880

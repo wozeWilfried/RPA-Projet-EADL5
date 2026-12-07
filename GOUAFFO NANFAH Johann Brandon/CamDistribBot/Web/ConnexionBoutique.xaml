@@ -1,0 +1,367 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ConnexionBoutique" this:ConnexionBoutique.in_DossierSortie="Data\Output" this:ConnexionBoutique.in_TauxUSD="600" this:ConnexionBoutique.in_UrlBoutique="https://www.saucedemo.com" this:ConnexionBoutique.in_NomCredential="CamDistrib_Boutique" this:ConnexionBoutique.in_EnvoyerEmail="False" this:ConnexionBoutique.in_ServeurSMTP="smtp.gmail.com" this:ConnexionBoutique.in_PortSMTP="587" this:ConnexionBoutique.in_NomCredentialSMTP="CamDistrib_SMTP" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/credentials" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DossierSortie" Type="InArgument(x:String)" />
+    <x:Property Name="in_TauxUSD" Type="InArgument(x:Double)" />
+    <x:Property Name="in_UrlBoutique" Type="InArgument(x:String)" />
+    <x:Property Name="in_NomCredential" Type="InArgument(x:String)" />
+    <x:Property Name="in_EnvoyerEmail" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_Destinataire" Type="InArgument(x:String)" />
+    <x:Property Name="in_ServeurSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_PortSMTP" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_NomCredentialSMTP" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:ConnexionBoutique.in_Destinataire>
+    <InArgument x:TypeArguments="x:String">
+      <Literal x:TypeArguments="x:String" Value="" />
+    </InArgument>
+  </this:ConnexionBoutique.in_Destinataire>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ConnexionBoutique_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>CredentialManagement</x:String>
+      <x:String>UiPath.Credentials.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.CV</x:String>
+      <x:String>UiPath.CV.Activities</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
+      <x:String>UiPath.CV.Activities.Interfaces</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Semantic.Activities</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>CredentialManagement</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.CV.Activities</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ConnexionBoutique" sap:VirtualizedContainerService.HintSize="940.4000000000001,4823.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strCheminCatalogue" />
+      <Variable x:TypeArguments="sd2:DataTable" Name="dtCatalogue" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secMotDePasse" />
+      <Variable x:TypeArguments="x:String" Name="strUtilisateur" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secPasswordSMTP" />
+      <Variable x:TypeArguments="x:String" Name="strLoginSMTP" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <p:GetSecureCredential CredentialType="Generic" DisplayName="Get Secure Credentials" sap:VirtualizedContainerService.HintSize="488.8,122.4" sap2010:WorkflowViewState.IdRef="GetSecureCredential_1" Password="[secMotDePasse]" PersistanceType="Enterprise" Result="{x:Null}" Target="[in_NomCredential]" Username="[strUtilisateur]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488.8,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ConnexionBoutique : identifiant lu pour &quot; + If(strUtilisateur, &quot;(vide)&quot;) + &quot; (longueur MDP = &quot; + If(secMotDePasse Is Nothing, &quot;NULL&quot;, secMotDePasse.Length.ToString) + &quot;)&quot;]" />
+    <If Condition="[secMotDePasse Is Nothing OrElse String.IsNullOrWhiteSpace(strUtilisateur)]" DisplayName="If - Vérifier Credential" sap:VirtualizedContainerService.HintSize="488.8,200" sap2010:WorkflowViewState.IdRef="If_Cred">
+      <If.Then>
+        <Throw Exception="[New BusinessRuleException(&quot;Identifiant '&quot; + in_NomCredential + &quot;' introuvable dans le Gestionnaire d'identifiants Windows.&quot;)]" sap:VirtualizedContainerService.HintSize="416,90" sap2010:WorkflowViewState.IdRef="Throw_Cred" />
+      </If.Then>
+    </If>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Firefox Swag Labs" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="487.2,2966.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="{x:Null}" InteractionMode="HardwareEvents" IsIncognito="{x:Null}" OpenMode="{x:Null}" OutUiElement="{x:Null}" ScopeGuid="8fa96fd8-41c4-4508-8583-936f611689fc" Timeout="{x:Null}" UserDataFolderMode="{x:Null}" UserDataFolderPath="{x:Null}" Version="V2" WebDriverMode="{x:Null}">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Faire" sap:VirtualizedContainerService.HintSize="485.6,2795.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickBeforeMode="Single" ClipboardMode="{x:Null}" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DeselectAfter="{x:Null}" DisplayName="Type Into 'INPUT user-name'" EmptyFieldMode="MultiLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InUiElement="{x:Null}" InteractionMode="SameAsCard" OutUiElement="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" SecureText="{x:Null}" Text="[strUtilisateur]" Timeout="{x:Null}" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="saucedemo.com" ContentHash="5vG7_PSyO0qyyAPh29akiw" DesignTimeRectangle="752, 410, 438, 59" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='user-name' tag='INPUT' /&gt;" Guid="aa058983-a250-4dbc-90e1-4128ae6ebb5c" InformativeScreenshot="1964707506a5f8bf5e3c187e8a25eecd.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/zpgVxhuGzEGfAcLA9NTIcg" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                        <uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickBeforeMode="Single" ClipboardMode="{x:Null}" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DeselectAfter="{x:Null}" DisplayName="Type Into 'INPUT password(1)'" EmptyFieldMode="MultiLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InUiElement="{x:Null}" InteractionMode="SameAsCard" OutUiElement="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" SecureText="[secMotDePasse]" Text="{x:Null}" Timeout="{x:Null}" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="saucedemo.com" ContentHash="xSlKfhCIg0S-YpvbtqhW8g" DesignTimeRectangle="752, 491, 438, 59" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='password' tag='INPUT' /&gt;" Guid="44007e93-e396-458d-9d36-671bb971d9fe" InformativeScreenshot="ed025f7acea27cd5778f6ab5150ae080.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/eG0nZbq50Ui8H_uczKBI9A" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                        <uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Click 'Login(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,193.6" sap2010:WorkflowViewState.IdRef="NClick_1" InUiElement="{x:Null}" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="saucedemo.com" ContentHash="vVyUNsUsi0ixux3-gBkMzA" DesignTimeRectangle="752, 632, 438, 73" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='login-button' tag='INPUT' /&gt;" Guid="e9e61bb1-afb5-40f3-b4ae-c5270959bd0a" InformativeScreenshot="c17584e567c35b973d2e0c3174e49a1f.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/2ZElns4rjE-TqD5E58zzLA" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NCheckState CheckWindowActive="{x:Null}" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Check App State 'Products'" Exists="{x:Null}" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="452,746.4" sap2010:WorkflowViewState.IdRef="NCheckState_1" InUiElement="{x:Null}" OutUiElement="{x:Null}" Result="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" Timeout="10" Version="V5">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="La cible apparaît" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;ConnexionBoutique : connexion réussie, page Products affichée&quot;]" />
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="La cible n'apparaît pas" sap:VirtualizedContainerService.HintSize="450,174.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New BusinessRuleException(&quot;Échec d'authentification&quot;)]" sap:VirtualizedContainerService.HintSize="416,114.66666666666667" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" ContentHash="LeuLAJBcgUSoCWItJvB9VQ" DesignTimeRectangle="41, 270, 115, 72" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='header_container' tag='SPAN' /&gt;" Guid="ca2d4954-9a49-4cc0-b075-4c4de20b1323" InformativeScreenshot="6b42149f128d098df6aac43dcb3c4133.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/CtbA4WdkUE6xB80JMi3Uag" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NCheckState.Target>
+                  </uix:NCheckState>
+                  <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenPages="{x:Null}" DisplayName="Extract Table Data 'DIV(2)'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Nom'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Description'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Prix'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[dtCatalogue]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,142.4" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_4" InUiElement="{x:Null}" InputDataTable="{x:Null}" InteractionMode="{x:Null}" LimitExtractionTo="None" MaximumResults="0" OutUiElement="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" Timeout="{x:Null}" Version="V5">
+                    <uix:NExtractDataGeneric.Target>
+                      <uix:TargetAnchorable BrowserURL="https://www.saucedemo.com/inventory.html" ContentHash="ghCDVdoC2EqCFa7F2vuzOA" DesignTimeRectangle="154, 409, 1635, 1179" ElementType="Container" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='inventory_list' parentid='inventory_container' tag='DIV' /&gt;" Guid="624b530e-d39a-4348-96dc-3ab3ab1dd1a9" InformativeScreenshot="cf0c57a71dbd98411778b6e8712017f0.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/eh_1LO0qyUS5XYQsNOkinw" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NExtractDataGeneric.Target>
+                  </uix:NExtractDataGeneric>
+                  <ui:AddDataColumn x:TypeArguments="x:Double" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" ColumnName="PrixFCFA" DataTable="[dtCatalogue]" DefaultValue="{x:Null}" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="452,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" MaxLength="{x:Null}" Unique="{x:Null}" />
+                  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtCatalogue]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="452,411.3333333333333" sap2010:WorkflowViewState.IdRef="ForEachRow_1" MaxIterations="{x:Null}" Values="{x:Null}">
+                    <ui:ForEachRow.Body>
+                      <ActivityAction x:TypeArguments="sd2:DataRow">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="row" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Corps" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="Assign_1">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Object">[row("PrixFCFA")]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Object">[Math.Round(Double.Parse(row("Prix").ToString.Replace("$", "").Trim, System.Globalization.CultureInfo.InvariantCulture) * in_TauxUSD)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:ForEachRow.Body>
+                  </ui:ForEachRow>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;ConnexionBoutique : premier = &quot; + dtCatalogue.Rows(0)(&quot;Nom&quot;).ToString + &quot; ; PrixFCFA = &quot; + dtCatalogue.Rows(0)(&quot;PrixFCFA&quot;).ToString + &quot; ; total = &quot; + dtCatalogue.AsEnumerable.Sum(Function(r) CDbl(r(&quot;PrixFCFA&quot;))).ToString]" />
+                  <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Click 'Menu Burger'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,180" sap2010:WorkflowViewState.IdRef="NClick_2" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;webctrl id='react-burger-menu-btn' tag='BUTTON' /&gt;" Guid="66128e79-7a20-4431-95e3-667715d2c755" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Click 'Logout'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,180" sap2010:WorkflowViewState.IdRef="NClick_3" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="8fa96fd8-41c4-4508-8583-936f611689fc" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="saucedemo.com/inventory.html" DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;webctrl id='logout_sidebar_link' tag='A' /&gt;" Guid="4b86f744-9a45-4aa3-b763-4c6a30cf3aac" ScopeSelectorArgument="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.OCREngine>
+              <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                <ActivityFunc.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                </ActivityFunc.Argument>
+              </ActivityFunc>
+            </uix:NApplicationCard.OCREngine>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-11, -11, 1942, 1102" BrowserType="Firefox" ContentHash="8QLtjx0aS0eW-57jCPCiwA" IconBase64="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" InformativeScreenshot="2e0f7db2cdcc84f285391853c623f5c6.jpg" Reference="3EqgX2JnU02mk8h_3y2Rtg/LgBLeywVSEeO3LIF8zanqw" Selector="&lt;html app='firefox.exe' title='Swag Labs' /&gt;" Url="[in_UrlBoutique]" Version="V3">
+                <uix:TargetApp.SapInfo>
+                  <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+                </uix:TargetApp.SapInfo>
+              </uix:TargetApp>
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+    <Assign sap:VirtualizedContainerService.HintSize="488.8,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strCheminCatalogue]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_DossierSortie, "Catalogue_Concurrent.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CopyFile ContinueOnError="{x:Null}" Destination="[strCheminCatalogue]" DestinationResource="{x:Null}" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="488.8,222.4" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True" Path="Modeles\Modele_Catalogue.xlsx" PathResource="{x:Null}" />
+    <ui:WriteRange DataTable="[dtCatalogue]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="488,282" sap2010:WorkflowViewState.IdRef="WriteRange_1" Password="{x:Null}" SheetName="Catalogue" StartingCell="A1" WorkbookPath="{x:Null}" WorkbookPathResource="[UiPath.Platform.ResourceHandling.LocalResource.FromPath(strCheminCatalogue)]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;ConnexionBoutique : catalogue écrit dans &quot; + strCheminCatalogue]" />
+    <If Condition="[in_EnvoyerEmail AndAlso Not String.IsNullOrWhiteSpace(in_Destinataire)]" DisplayName="If - Envoyer catalogue par e-mail" sap:VirtualizedContainerService.HintSize="488,450" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,350" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <p:GetSecureCredential CredentialType="Generic" DisplayName="Get Secure Credentials SMTP" sap:VirtualizedContainerService.HintSize="416,122" sap2010:WorkflowViewState.IdRef="GetSecureCredential_2" Password="[secPasswordSMTP]" PersistanceType="Enterprise" Result="{x:Null}" Target="[in_NomCredentialSMTP]" Username="[strLoginSMTP]" />
+          <ui:RetryScope ContinueOnError="{x:Null}" DisplayName="Retry Scope - Envoi SMTP Catalogue" sap:VirtualizedContainerService.HintSize="416,380" sap2010:WorkflowViewState.IdRef="RetryScope_2" LogRetriedExceptions="{x:Null}" NumberOfRetries="3" RetriedExceptionsLogLevel="{x:Null}" RetryInterval="00:00:05">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <ui:SendMail ResourceAttachmentList="{x:Null}" Action="Forward" AttachmentInputMode="Existing" AttachmentsCollection="{x:Null}" Bcc="{x:Null}" Body="[&quot;Bonjour,&lt;br/&gt;&lt;br/&gt;Veuillez trouver ci-joint le catalogue concurrent extrait depuis &quot; + in_UrlBoutique + &quot; (&quot; + dtCatalogue.Rows.Count.ToString + &quot; produits).&lt;br/&gt;&lt;br/&gt;Cordialement,&lt;br/&gt;CamDistrib-Bot&quot;]" Cc="{x:Null}" ConnectionMode="LegacyConfiguration" ContinueOnError="{x:Null}" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email - Catalogue" Email="[strLoginSMTP]" EnableSSL="True" From="{x:Null}" sap:VirtualizedContainerService.HintSize="416,340" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" MailMessage="{x:Null}" Name="[strLoginSMTP]" Password="{x:Null}" Port="[in_PortSMTP]" ReplyTo="{x:Null}" ResourceAttachments="[New UiPath.Platform.ResourceHandling.IResource() { UiPath.Platform.ResourceHandling.LocalResource.FromPath(strCheminCatalogue) }]" Result="{x:Null}" SecureConnection="StartTls" SecurePassword="[secPasswordSMTP]" Server="[in_ServeurSMTP]" Subject="[&quot;Catalogue Concurrent CamDistrib - &quot; + Now.ToString(&quot;dd/MM/yyyy&quot;)]" TimeoutMS="{x:Null}" To="[in_Destinataire]" UseISConnection="False" UseOAuth="False" UseRichTextEditor="True">
+                  <ui:SendMail.AttachmentsBackup>
+                    <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.AttachmentsBackup>
+                  <ui:SendMail.ConnectionDetailsBackupSlot>
+                    <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                          <x:Null />
+                        </scg:List>
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.ConnectionDetailsBackupSlot>
+                  <ui:SendMail.Files>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </ui:SendMail.Files>
+                </ui:SendMail>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+            <ui:RetryScope.Condition>
+              <ActivityFunc x:TypeArguments="x:Boolean" />
+            </ui:RetryScope.Condition>
+          </ui:RetryScope>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,89" sap2010:WorkflowViewState.IdRef="Sequence_7" />
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

@@ -1,0 +1,155 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="RepondreRapportEmail" this:RepondreRapportEmail.in_UiPathEventObjectId="" this:RepondreRapportEmail.in_Expediteur="" this:RepondreRapportEmail.in_Objet="[RAPPORT] Demande de rapport des ventes" this:RepondreRapportEmail.in_CheminVentes="Data\Input\Ventes_Agences.xlsx" this:RepondreRapportEmail.in_DossierSortie="Data\Output" this:RepondreRapportEmail.in_ServeurSMTP="smtp.gmail.com" this:RepondreRapportEmail.in_PortSMTP="587" this:RepondreRapportEmail.in_NomCredentialSMTP="CamDistrib_SMTP" this:RepondreRapportEmail.in_EnvoyerEmail="False" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/credentials" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_UiPathEventObjectId" Type="InArgument(x:String)" />
+    <x:Property Name="in_Expediteur" Type="InArgument(x:String)" />
+    <x:Property Name="in_Objet" Type="InArgument(x:String)" />
+    <x:Property Name="in_CheminVentes" Type="InArgument(x:String)" />
+    <x:Property Name="in_DossierSortie" Type="InArgument(x:String)" />
+    <x:Property Name="in_ServeurSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_PortSMTP" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_NomCredentialSMTP" Type="InArgument(x:String)" />
+    <x:Property Name="in_EnvoyerEmail" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_Autorise" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>RepondreRapportEmail_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>CredentialManagement</x:String>
+      <x:String>UiPath.Credentials.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RepondreRapportEmail" sap:VirtualizedContainerService.HintSize="680,1500" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtAgences" />
+      <Variable x:TypeArguments="x:String" Name="strDernierRapportExcel" />
+      <Variable x:TypeArguments="x:String" Name="strDernierRapportTxt" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secPassword" />
+      <Variable x:TypeArguments="x:String" Name="strLogin" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message - Début" sap:VirtualizedContainerService.HintSize="488,174" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;RepondreRapportEmail : événement reçu (Id=&quot; + in_UiPathEventObjectId + &quot;, Expéditeur=&quot; + in_Expediteur + &quot;, Objet=&quot; + in_Objet + &quot;)&quot;]" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtAgences]" DisplayName="Read Range - Liste blanche Agences" sap:VirtualizedContainerService.HintSize="488,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Agences" WorkbookPathResource="[UiPath.Platform.ResourceHandling.LocalResource.FromPath(in_CheminVentes)]" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_Autorise = False&#xD;&#xA;If Not String.IsNullOrWhiteSpace(in_Objet) AndAlso in_Objet.ToUpper().Contains(&quot;[RAPPORT]&quot;) Then&#xD;&#xA;    out_Autorise = dtAgences.AsEnumerable().Any(Function(r) r(&quot;Email&quot;).ToString.Trim.Equals(in_Expediteur.Trim, StringComparison.OrdinalIgnoreCase))&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim xlsxFiles = System.IO.Directory.GetFiles(in_DossierSortie, &quot;Rapport_Ventes_*.xlsx&quot;).OrderByDescending(Function(f) System.IO.File.GetLastWriteTime(f)).ToList()&#xD;&#xA;Dim txtFiles = System.IO.Directory.GetFiles(in_DossierSortie, &quot;Rapport_Ventes_*.txt&quot;).OrderByDescending(Function(f) System.IO.File.GetLastWriteTime(f)).ToList()&#xD;&#xA;strDernierRapportExcel = If(xlsxFiles.Count &gt; 0, xlsxFiles(0), &quot;&quot;)&#xD;&#xA;strDernierRapportTxt = If(txtFiles.Count &gt; 0, txtFiles(0), &quot;&quot;)" DisplayName="Invoke Code - Vérifier liste blanche &amp; dernier rapport" sap:VirtualizedContainerService.HintSize="488,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dtAgences">[dtAgences]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Expediteur">[in_Expediteur]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Objet">[in_Objet]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DossierSortie">[in_DossierSortie]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Autorise">[out_Autorise]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="strDernierRapportExcel">[strDernierRapportExcel]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="strDernierRapportTxt">[strDernierRapportTxt]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If Condition="[out_Autorise]" DisplayName="If - Expéditeur autorisé" sap:VirtualizedContainerService.HintSize="488,700" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,550" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:LogMessage DisplayName="Log Message - Autorisé" sap:VirtualizedContainerService.HintSize="416,174" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;RepondreRapportEmail : expéditeur autorisé, envoi de &quot; + strDernierRapportExcel]" />
+          <If Condition="[in_EnvoyerEmail AndAlso Not String.IsNullOrWhiteSpace(strDernierRapportExcel)]" DisplayName="If - Envoyer réponse" sap:VirtualizedContainerService.HintSize="416,350" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,320" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <p:GetSecureCredential CredentialType="Generic" DisplayName="Get Secure Credentials SMTP" sap:VirtualizedContainerService.HintSize="380,122" sap2010:WorkflowViewState.IdRef="GetSecureCredential_1" Password="[secPassword]" PersistanceType="Enterprise" Target="[in_NomCredentialSMTP]" Username="[strLogin]" />
+                <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="Bonjour,&lt;br/&gt;&lt;br/&gt;Veuillez trouver ci-joint le dernier rapport des ventes CamDistrib.&lt;br/&gt;&lt;br/&gt;Cordialement,&lt;br/&gt;CamDistrib-Bot" ConnectionMode="LegacyConfiguration" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email - Réponse Rapport" Email="[strLogin]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="380,340" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" Name="[strLogin]" Port="[in_PortSMTP]" ResourceAttachments="[New UiPath.Platform.ResourceHandling.IResource() { UiPath.Platform.ResourceHandling.LocalResource.FromPath(strDernierRapportExcel), UiPath.Platform.ResourceHandling.LocalResource.FromPath(strDernierRapportTxt) }]" SecureConnection="StartTls" SecurePassword="[secPassword]" Server="[in_ServeurSMTP]" Subject="[&quot;RE: &quot; + in_Objet]" To="[in_Expediteur]" UseISConnection="False" UseOAuth="False" UseRichTextEditor="True">
+                  <ui:SendMail.AttachmentsBackup>
+                    <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.AttachmentsBackup>
+                  <ui:SendMail.ConnectionDetailsBackupSlot>
+                    <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                          <x:Null />
+                        </scg:List>
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.ConnectionDetailsBackupSlot>
+                  <ui:SendMail.Files>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </ui:SendMail.Files>
+                </ui:SendMail>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_4" />
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <ui:LogMessage DisplayName="Log Message - Non autorisé" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;RepondreRapportEmail : accès refusé pour &quot; + in_Expediteur + &quot; (absent de la liste blanche Agences ou objet invalide)&quot;]" />
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>
