@@ -1,0 +1,163 @@
+<Activity x:Class="ConsoliderVentes" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sl="clr-namespace:System.Linq;assembly=System.Linq" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtVentes" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dtRejets" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dtAgences" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_CheminRapportExcel" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ConsoliderVentes" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[If(in_dtVentes.Rows.Count &gt; 0, CDate(in_dtVentes.Rows(0)(&quot;Date&quot;)).ToString(&quot;yyyy-MM&quot;), Now.AddMonths(-1).ToString(&quot;yyyy-MM&quot;))]" Name="MoisRapport" />
+      <Variable x:TypeArguments="x:String" Default="[Path.Combine(Environment.CurrentDirectory, in_Config(&quot;DossierSortie&quot;).ToString)]" Name="DossierSortie" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtSynthese" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Début ConsoliderVentes" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[ConsoliderVentes] Début de la consolidation des ventes&quot;]" />
+    <Assign DisplayName="Construire chemin du rapport" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_CheminRapportExcel]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(DossierSortie, "Rapport_Ventes_" + MoisRapport + ".xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Créer le dossier de sortie" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[DossierSortie]" />
+    <ui:BuildDataTable DataTable="[DtSynthese]" DisplayName="Build Data Table - Synthese" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;TableName&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;Agence&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Responsable&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;NbVentes&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;CA&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Objectif&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;TauxRealisation&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Alerte&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" />
+    <ForEach x:TypeArguments="sl:IGrouping(x:String, sd:DataRow)" DisplayName="Regrouper les ventes par agence" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_dtVentes.AsEnumerable().GroupBy(Function(VenteRow) VenteRow(&quot;Agence&quot;).ToString.Trim)]">
+      <ActivityAction x:TypeArguments="sl:IGrouping(x:String, sd:DataRow)">
+        <ActivityAction.Argument>
+          <DelegateInArgument x:TypeArguments="sl:IGrouping(x:String, sd:DataRow)" Name="AgenceGroup" />
+        </ActivityAction.Argument>
+        <Sequence DisplayName="Calculer synthèse agence" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="AgenceNom" />
+            <Variable x:TypeArguments="sd:DataRow" Name="AgenceInfo" />
+            <Variable x:TypeArguments="x:String" Name="Responsable" />
+            <Variable x:TypeArguments="x:Int32" Name="NbVentes" />
+            <Variable x:TypeArguments="x:Double" Name="ChiffreAffaires" />
+            <Variable x:TypeArguments="x:Double" Name="Objectif" />
+            <Variable x:TypeArguments="x:Double" Name="TauxRealisation" />
+            <Variable x:TypeArguments="x:String" Name="Alerte" />
+          </Sequence.Variables>
+          <Assign DisplayName="Définir agence" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[AgenceNom]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[AgenceGroup.Key]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Rechercher informations agence" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataRow">[AgenceInfo]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataRow">[in_dtAgences.AsEnumerable().FirstOrDefault(Function(AgenceRow) String.Equals(AgenceRow("Agence").ToString.Trim, AgenceNom, StringComparison.OrdinalIgnoreCase))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calculer nombre de ventes" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[NbVentes]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[AgenceGroup.Count()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calculer CA" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Double">[ChiffreAffaires]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Double">[AgenceGroup.Sum(Function(VenteRow) CDbl(VenteRow("Montant")))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Lire responsable" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Responsable]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(AgenceInfo Is Nothing, "", AgenceInfo("Responsable").ToString)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Lire objectif" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Double">[Objectif]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Double">[If(AgenceInfo Is Nothing OrElse IsDBNull(AgenceInfo("Objectif_Mensuel_FCFA")), 0.0, CDbl(AgenceInfo("Objectif_Mensuel_FCFA")))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calculer taux de réalisation" sap2010:WorkflowViewState.IdRef="Assign_8">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Double">[TauxRealisation]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Double">[If(Objectif &gt; 0, ChiffreAffaires / Objectif, 0.0)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calculer alerte" sap2010:WorkflowViewState.IdRef="Assign_9">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Alerte]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(TauxRealisation &lt; CDbl(in_Config("SeuilTauxRealisation")), "OUI", "NON")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {AgenceNom, Responsable, NbVentes, ChiffreAffaires, Objectif, TauxRealisation, Alerte}]" DataTable="[DtSynthese]" DisplayName="Ajouter ligne de synthèse" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+        </Sequence>
+      </ActivityAction>
+    </ForEach>
+    <ui:WriteRange DataTable="[in_dtVentes]" DisplayName="Write Range Workbook - Detail" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[&quot;Detail&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminRapportExcel]" />
+    <ui:WriteRange DataTable="[DtSynthese]" DisplayName="Write Range Workbook - Synthese" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[&quot;Synthese&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminRapportExcel]" />
+    <ui:WriteRange DataTable="[in_dtRejets]" DisplayName="Write Range Workbook - Rejets" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="[&quot;Rejets&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[out_CheminRapportExcel]" />
+    <ui:LogMessage DisplayName="Log - Fin ConsoliderVentes" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[ConsoliderVentes] Rapport Excel créé : &quot; + out_CheminRapportExcel]" />
+  </Sequence>
+</Activity>

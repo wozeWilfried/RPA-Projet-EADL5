@@ -1,0 +1,194 @@
+<Activity x:Class="RapprocherMoMo" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_NbAnomalies" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RapprocherMoMo" sap:VirtualizedContainerService.HintSize="849.2,3294.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="DtRegistre" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtReleve" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtRapproche" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtAnomalies" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtSynthese" />
+      <Variable x:TypeArguments="x:String" Name="CheminResultat" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="NbAnomalies" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Début RapprocherMoMo" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[RapprocherMoMo] Début du rapprochement Mobile Money&quot;]" />
+    <Assign DisplayName="Construire le chemin résultat" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[CheminResultat]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, in_Config("DossierSortie").ToString, "Rapprochement_MoMo.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Directory - Sortie" sap:VirtualizedContainerService.HintSize="449.6,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[Path.GetDirectoryName(CheminResultat)]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[DtRegistre]" DisplayName="Read Range - Registre interne" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="[&quot;A1:F100&quot;]" SheetName="[&quot;Registre&quot;]" WorkbookPath="[Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;Input&quot;, &quot;Registre_Interne_MoMo.xlsx&quot;)]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[DtReleve]" DisplayName="Read Range - Relevé opérateur" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_2" Range="[&quot;A1:F100&quot;]" SheetName="[&quot;Releve&quot;]" WorkbookPath="[Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;Input&quot;, &quot;Releve_Operateur_MoMo.xlsx&quot;)]" />
+    <ui:BuildDataTable DataTable="[DtRapproche]" DisplayName="Build Data Table - Tout" sap:VirtualizedContainerService.HintSize="449.6,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;TableName&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;IdTransaction&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Montant_Registre&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Montant_Releve&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" />
+    <ui:BuildDataTable DataTable="[DtAnomalies]" DisplayName="Build Data Table - Anomalies" sap:VirtualizedContainerService.HintSize="449.6,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;TableName&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;IdTransaction&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Montant_Registre&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Montant_Releve&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" />
+    <ui:BuildDataTable DataTable="[DtSynthese]" DisplayName="Build Data Table - Synthèse" sap:VirtualizedContainerService.HintSize="449.6,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_3" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;TableName&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;NbLignes&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[DtRegistre]" DisplayName="For Each Row - Registre" sap:VirtualizedContainerService.HintSize="449.6,201.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Rapprocher une transaction" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="IdTransaction" />
+              <Variable x:TypeArguments="sd:DataRow" Name="LigneReleve" />
+              <Variable x:TypeArguments="x:Double" Name="MontantRegistre" />
+              <Variable x:TypeArguments="x:Double" Name="MontantReleve" />
+              <Variable x:TypeArguments="x:String" Name="Statut" />
+            </Sequence.Variables>
+            <Assign DisplayName="Lire l'identifiant" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[IdTransaction]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[CurrentRow("IdTransaction").ToString.Trim]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Trouver la ligne relevé" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="sd:DataRow">[LigneReleve]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="sd:DataRow">[DtReleve.AsEnumerable().FirstOrDefault(Function(Row) String.Equals(Row("IdTransaction").ToString.Trim, IdTransaction, StringComparison.OrdinalIgnoreCase))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Lire le montant registre" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Double">[MontantRegistre]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Double">[If(IsDBNull(CurrentRow("Montant")), 0.0, CDbl(CurrentRow("Montant")))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Lire le montant relevé" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Double">[MontantReleve]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Double">[If(LigneReleve Is Nothing, 0.0, If(IsDBNull(LigneReleve("Montant")), 0.0, CDbl(LigneReleve("Montant"))))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Déterminer le statut" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[Statut]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[If(LigneReleve Is Nothing, "Absente du relevé opérateur", If(Math.Abs(MontantRegistre - MontantReleve) &lt;= 0.01, "OK", "Écart de montant"))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {IdTransaction, MontantRegistre, MontantReleve, Statut}]" DataTable="[DtRapproche]" DisplayName="Ajouter ligne rapprochée" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+            <If Condition="[Not String.Equals(Statut, &quot;OK&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Ajouter anomalie" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {IdTransaction, MontantRegistre, MontantReleve, Statut}]" DataTable="[DtAnomalies]" DisplayName="Ajouter ligne anomalie" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+                  <Assign DisplayName="Incrémenter anomalies" sap2010:WorkflowViewState.IdRef="Assign_8">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[NbAnomalies]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[NbAnomalies + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[DtReleve]" DisplayName="For Each Row - Relevé non apparié" sap:VirtualizedContainerService.HintSize="449.6,254.4" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <If Condition="[Not DtRegistre.AsEnumerable().Any(Function(Row) String.Equals(Row(&quot;IdTransaction&quot;).ToString.Trim, CurrentRow(&quot;IdTransaction&quot;).ToString.Trim, StringComparison.OrdinalIgnoreCase))]" DisplayName="Ajouter transaction inconnue" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {CurrentRow(&quot;IdTransaction&quot;).ToString.Trim, 0.0, If(IsDBNull(CurrentRow(&quot;Montant&quot;)), 0.0, CDbl(CurrentRow(&quot;Montant&quot;))), &quot;Inconnue du registre interne&quot;}]" DataTable="[DtRapproche]" DisplayName="Ajouter ligne inconnue" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {CurrentRow(&quot;IdTransaction&quot;).ToString.Trim, 0.0, If(IsDBNull(CurrentRow(&quot;Montant&quot;)), 0.0, CDbl(CurrentRow(&quot;Montant&quot;))), &quot;Inconnue du registre interne&quot;}]" DataTable="[DtAnomalies]" DisplayName="Ajouter anomalie inconnue" sap2010:WorkflowViewState.IdRef="AddDataRow_4" />
+                <Assign DisplayName="Incrémenter anomalies inconnues" sap2010:WorkflowViewState.IdRef="Assign_9">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Int32">[NbAnomalies]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Int32">[NbAnomalies + 1]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+          </If>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;OK&quot;, DtRapproche.AsEnumerable().Count(Function(Row) String.Equals(Row(&quot;Statut&quot;).ToString, &quot;OK&quot;, StringComparison.OrdinalIgnoreCase))}]" DataTable="[DtSynthese]" DisplayName="Synthèse OK" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Anomalies&quot;, NbAnomalies}]" DataTable="[DtSynthese]" DisplayName="Synthèse anomalies" sap:VirtualizedContainerService.HintSize="449.6,220" sap2010:WorkflowViewState.IdRef="AddDataRow_6" />
+    <Assign DisplayName="Retourner le nombre d'anomalies" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_NbAnomalies]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[NbAnomalies]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteRange DataTable="[DtRapproche]" DisplayName="Write Range - Tout" sap:VirtualizedContainerService.HintSize="449.6,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[&quot;Tout&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[CheminResultat]" />
+    <ui:WriteRange DataTable="[DtAnomalies]" DisplayName="Write Range - Anomalies" sap:VirtualizedContainerService.HintSize="449.6,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[&quot;Anomalies&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[CheminResultat]" />
+    <ui:WriteRange DataTable="[DtSynthese]" DisplayName="Write Range - Synthèse" sap:VirtualizedContainerService.HintSize="449.6,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="[&quot;Synthese&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[CheminResultat]" />
+    <ui:LogMessage DisplayName="Log - Fin RapprocherMoMo" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[RapprocherMoMo] Fin du rapprochement. Anomalies : &quot; + NbAnomalies.ToString + &quot; | Résultat : &quot; + CheminResultat]" />
+  </Sequence>
+</Activity>

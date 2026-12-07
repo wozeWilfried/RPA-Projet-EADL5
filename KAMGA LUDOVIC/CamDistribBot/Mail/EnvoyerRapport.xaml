@@ -1,0 +1,193 @@
+<Activity x:Class="EnvoyerRapport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_CheminRapportExcel" Type="InArgument(x:String)" />
+    <x:Property Name="in_CheminRapportTxt" Type="InArgument(x:String)" />
+    <x:Property Name="in_dtSynthese" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_NbVentes" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_CATotal" Type="InArgument(x:Double)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Security</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="EnvoyerRapport" sap:VirtualizedContainerService.HintSize="849.2,2273.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="StrModeleHtml" />
+      <Variable x:TypeArguments="x:String" Name="StrCorpsHtml" />
+      <Variable x:TypeArguments="x:String" Name="StrMois" />
+      <Variable x:TypeArguments="x:String" Name="StrMeilleureAgence" />
+      <Variable x:TypeArguments="x:String" Name="StrAgencesAlerte" />
+      <Variable x:TypeArguments="x:String" Name="StrDestinataire" />
+      <Variable x:TypeArguments="x:String" Name="StrCopie" />
+      <Variable x:TypeArguments="x:String" Name="StrSmtpServer" />
+      <Variable x:TypeArguments="x:Int32" Name="IntSmtpPort" />
+      <Variable x:TypeArguments="x:String" Name="CredentialUser" />
+      <Variable x:TypeArguments="ss:SecureString" Name="CredentialPassword" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Début EnvoyerRapport" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[EnvoyerRapport] Début de l'envoi du rapport&quot;]" />
+    <Assign DisplayName="Déterminer le mois" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrMois]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_CheminRapportExcel), Now.AddMonths(-1).ToString("yyyy-MM"), If(Path.GetFileNameWithoutExtension(in_CheminRapportExcel).StartsWith("Rapport_Ventes_", StringComparison.OrdinalIgnoreCase), Path.GetFileNameWithoutExtension(in_CheminRapportExcel).Substring("Rapport_Ventes_".Length), Now.AddMonths(-1).ToString("yyyy-MM")))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Lire le destinataire DG" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrDestinataire]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_Config("MailDestinataireDG").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Lire la copie" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrCopie]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_Config.ContainsKey("MailCopie"), in_Config("MailCopie").ToString, "")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Lire le serveur SMTP" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrSmtpServer]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_Config("SMTPServeur").ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Lire le port SMTP" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[IntSmtpPort]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[CInt(in_Config("SMTPPort"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;CredentialSMTP&quot;).ToString]" CacheStrategy="None" DisplayName="Get Credential - SMTP" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[CredentialPassword]" Username="[CredentialUser]" />
+    <ui:ReadTextFile File="{x:Null}" Content="[StrModeleHtml]" DisplayName="Lire modèle HTML" FileName="[Path.Combine(Environment.CurrentDirectory, &quot;Modeles&quot;, &quot;Modele_Mail_Rapport.html&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,123.2" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+    <Assign DisplayName="Déterminer la meilleure agence" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrMeilleureAgence]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_dtSynthese Is Nothing OrElse in_dtSynthese.Rows.Count = 0, "", in_dtSynthese.AsEnumerable().OrderByDescending(Function(Row) CDbl(Row("CA"))).First()("Agence").ToString)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Déterminer les agences en alerte" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrAgencesAlerte]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_dtSynthese Is Nothing OrElse in_dtSynthese.Rows.Count = 0, "Aucune", If(String.IsNullOrWhiteSpace(String.Join(", ", in_dtSynthese.AsEnumerable().Where(Function(Row) String.Equals(Row("Alerte").ToString.Trim, "OUI", StringComparison.OrdinalIgnoreCase)).Select(Function(Row) Row("Agence").ToString).ToArray())), "Aucune", String.Join(", ", in_dtSynthese.AsEnumerable().Where(Function(Row) String.Equals(Row("Alerte").ToString.Trim, "OUI", StringComparison.OrdinalIgnoreCase)).Select(Function(Row) Row("Agence").ToString).ToArray())))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Remplir le modèle HTML" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrCorpsHtml]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[StrModeleHtml.Replace("{Mois}", StrMois).Replace("{CATotal}", in_CATotal.ToString("N0", New System.Globalization.CultureInfo("fr-FR"))).Replace("{NbVentes}", in_NbVentes.ToString).Replace("{MeilleureAgence}", StrMeilleureAgence).Replace("{AgencesAlerte}", StrAgencesAlerte).Replace("{DateGeneration}", Now.ToString("dd/MM/yyyy HH:mm"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="TryCatch - Envoi SMTP" sap:VirtualizedContainerService.HintSize="449.6,216.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <ui:SendMail Action="{x:Null}" Bcc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" UseRichTextEditor="{x:Null}" AttachmentInputMode="None" Body="[StrCorpsHtml]" Cc="[StrCopie]" ConnectionMode="LegacyConfiguration" DisplayName="Send SMTP Mail - Rapport" Email="[CredentialUser]" EnableSSL="True" From="[CredentialUser]" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" Port="[IntSmtpPort]" SecureConnection="Auto" SecurePassword="[CredentialPassword]" Server="[StrSmtpServer]" Subject="[&quot;[CamDistrib-Bot] Rapport des ventes - &quot; + StrMois]" To="[StrDestinataire]" UseISConnection="False">
+          <ui:SendMail.AttachmentsBackup>
+            <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="{x:Null}">
+              <usau:BackupSlot.BackupValues>
+                <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+              </usau:BackupSlot.BackupValues>
+            </usau:BackupSlot>
+          </ui:SendMail.AttachmentsBackup>
+          <ui:SendMail.ConnectionDetailsBackupSlot>
+            <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
+              <usau:BackupSlot.BackupValues>
+                <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+              </usau:BackupSlot.BackupValues>
+            </usau:BackupSlot>
+          </ui:SendMail.ConnectionDetailsBackupSlot>
+          <ui:SendMail.Files>
+            <scg:List x:TypeArguments="InArgument(x:String)" Capacity="2">
+              <InArgument x:TypeArguments="x:String">[in_CheminRapportExcel]</InArgument>
+              <InArgument x:TypeArguments="x:String">[in_CheminRapportTxt]</InArgument>
+            </scg:List>
+          </ui:SendMail.Files>
+        </ui:SendMail>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="Exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch {ExceptionType}" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <ui:LogMessage DisplayName="Log - Échec envoi rapport" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;[EnvoyerRapport] Échec de l'envoi : &quot; + Exception.Message]" />
+              <Rethrow DisplayName="Rethrow - Échec envoi rapport" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Enfin" sap2010:WorkflowViewState.IdRef="Sequence_3" />
+      </TryCatch.Finally>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log - Fin EnvoyerRapport" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;[EnvoyerRapport] Rapport envoyé à : &quot; + StrDestinataire]" />
+  </Sequence>
+</Activity>

@@ -1,0 +1,347 @@
+<Activity x:Class="LireVentes" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_CheminVentes" Type="InArgument(x:String)" />
+    <x:Property Name="out_dtVentes" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_dtRejets" Type="OutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="LireVentes" sap2010:WorkflowViewState.IdRef="Sequence_4">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="DtBrut" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtAgences" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtVentes" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtRejets" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Début LireVentes" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[LireVentes] Lecture du fichier : &quot; + in_CheminVentes]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[DtBrut]" DisplayName="Read Range Workbook - Ventes_Octobre" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="[&quot;A1:H110&quot;]" SheetName="[&quot;Ventes_Octobre&quot;]" WorkbookPath="[in_CheminVentes]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[DtAgences]" DisplayName="Read Range Workbook - Agences" sap2010:WorkflowViewState.IdRef="ReadRange_2" Range="[&quot;A1:D7&quot;]" SheetName="[&quot;Agences&quot;]" WorkbookPath="[in_CheminVentes]" />
+    <Assign DisplayName="Initialiser DtVentes" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[DtVentes]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[DtBrut.Clone()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddDataColumn x:TypeArguments="x:Double" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="[&quot;Montant&quot;]" DataTable="[DtVentes]" DisplayName="Ajouter colonne Montant" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1" />
+    <Assign DisplayName="Initialiser DtRejets depuis DtVentes" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[DtRejets]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[DtVentes.Clone()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="[&quot;MotifRejet&quot;]" DataTable="[DtRejets]" DisplayName="Ajouter colonne MotifRejet" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[DtBrut]" DisplayName="For Each Row in Data Table - Ventes" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Traiter ligne" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="sd:DataRow" Name="AgenceReference" />
+              <Variable x:TypeArguments="x:String" Name="AgenceNormalisee" />
+              <Variable x:TypeArguments="x:String" Name="MotifRejet" />
+              <Variable x:TypeArguments="sd:DataRow" Name="LigneValide" />
+              <Variable x:TypeArguments="sd:DataRow" Name="LigneRejetee" />
+            </Sequence.Variables>
+            <Assign DisplayName="Rechercher agence normalisée" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign.To>
+                <OutArgument x:TypeArguments="sd:DataRow">[AgenceReference]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="sd:DataRow">[DtAgences.AsEnumerable().FirstOrDefault(Function(AgenceRow) String.Equals(AgenceRow("Agence").ToString.Trim, CurrentRow("Agence").ToString.Trim, StringComparison.OrdinalIgnoreCase))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Normaliser agence" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[AgenceNormalisee]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[If(AgenceReference Is Nothing, CurrentRow("Agence").ToString.Trim, AgenceReference("Agence").ToString.Trim)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Réinitialiser motif" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[MotifRejet]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[String.IsNullOrWhiteSpace(CurrentRow(&quot;Quantite&quot;).ToString) OrElse Not (CDbl(CurrentRow(&quot;Quantite&quot;)) &gt; 0)]" DisplayName="Rejeter quantité invalide" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Assign DisplayName="Motif quantité invalide" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[MotifRejet]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Quantité &lt;= 0"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </If.Then>
+            </If>
+            <If Condition="[String.IsNullOrWhiteSpace(MotifRejet) AndAlso String.IsNullOrWhiteSpace(CurrentRow(&quot;PrixUnitaire&quot;).ToString)]" DisplayName="Rejeter prix unitaire vide" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Assign DisplayName="Motif prix unitaire vide" sap2010:WorkflowViewState.IdRef="Assign_7">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[MotifRejet]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Prix unitaire vide"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </If.Then>
+            </If>
+            <If Condition="[String.IsNullOrWhiteSpace(MotifRejet)]" DisplayName="Ajouter ligne valide ou rejetée" sap2010:WorkflowViewState.IdRef="If_3">
+              <If.Then>
+                <Sequence DisplayName="Ajouter ligne valide" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                  <Assign DisplayName="Créer ligne valide" sap2010:WorkflowViewState.IdRef="Assign_8">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[LigneValide]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[DtVentes.NewRow()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier NumVente" sap2010:WorkflowViewState.IdRef="Assign_9">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("NumVente")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("NumVente")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Date" sap2010:WorkflowViewState.IdRef="Assign_10">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("Date")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Date")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Normaliser colonne Agence" sap2010:WorkflowViewState.IdRef="Assign_11">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("Agence")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[AgenceNormalisee]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Commercial" sap2010:WorkflowViewState.IdRef="Assign_12">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("Commercial")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Commercial")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Produit" sap2010:WorkflowViewState.IdRef="Assign_13">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("Produit")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Produit")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Quantite" sap2010:WorkflowViewState.IdRef="Assign_14">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("Quantite")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Quantite")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier PrixUnitaire" sap2010:WorkflowViewState.IdRef="Assign_15">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("PrixUnitaire")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("PrixUnitaire")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier ModePaiement" sap2010:WorkflowViewState.IdRef="Assign_16">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("ModePaiement")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("ModePaiement")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Calculer Montant" sap2010:WorkflowViewState.IdRef="Assign_17">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneValide("Montant")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CDbl(CurrentRow("Quantite")) * CDbl(CurrentRow("PrixUnitaire"))]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:AddDataRow ArrayRow="{x:Null}" DataRow="[LigneValide]" DataTable="[DtVentes]" DisplayName="Add Data Row - Vente valide" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Ajouter ligne rejetée" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <Assign DisplayName="Créer ligne rejetée" sap2010:WorkflowViewState.IdRef="Assign_18">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[LigneRejetee]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[DtRejets.NewRow()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier NumVente rejet" sap2010:WorkflowViewState.IdRef="Assign_19">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("NumVente")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("NumVente")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Date rejet" sap2010:WorkflowViewState.IdRef="Assign_20">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("Date")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Date")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Normaliser Agence rejet" sap2010:WorkflowViewState.IdRef="Assign_21">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("Agence")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[AgenceNormalisee]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Commercial rejet" sap2010:WorkflowViewState.IdRef="Assign_22">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("Commercial")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Commercial")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Produit rejet" sap2010:WorkflowViewState.IdRef="Assign_23">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("Produit")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Produit")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier Quantite rejet" sap2010:WorkflowViewState.IdRef="Assign_24">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("Quantite")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("Quantite")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier PrixUnitaire rejet" sap2010:WorkflowViewState.IdRef="Assign_25">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("PrixUnitaire")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("PrixUnitaire")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Copier ModePaiement rejet" sap2010:WorkflowViewState.IdRef="Assign_26">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("ModePaiement")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CurrentRow("ModePaiement")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Montant rejet" sap2010:WorkflowViewState.IdRef="Assign_27">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("Montant")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[DBNull.Value]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Affecter motif rejet" sap2010:WorkflowViewState.IdRef="Assign_28">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[LigneRejetee("MotifRejet")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[MotifRejet]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:AddDataRow ArrayRow="{x:Null}" DataRow="[LigneRejetee]" DataTable="[DtRejets]" DisplayName="Add Data Row - Vente rejetée" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <Assign DisplayName="Renvoyer out_dtVentes" sap2010:WorkflowViewState.IdRef="Assign_29">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[out_dtVentes]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[DtVentes]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renvoyer out_dtRejets" sap2010:WorkflowViewState.IdRef="Assign_30">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[out_dtRejets]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[DtRejets]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log - Résultats LireVentes" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[LireVentes] Lignes valides : &quot; + out_dtVentes.Rows.Count.ToString + &quot; | Rejets : &quot; + out_dtRejets.Rows.Count.ToString]" />
+  </Sequence>
+</Activity>

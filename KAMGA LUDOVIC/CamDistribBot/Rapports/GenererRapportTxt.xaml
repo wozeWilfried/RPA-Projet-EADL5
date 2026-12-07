@@ -1,0 +1,165 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GenererRapportTxt" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtVentes" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dtRejets" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dtSynthese" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_CheminRapportTxt" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GenererRapportTxt" sap:VirtualizedContainerService.HintSize="849.2,2868.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="StrModele" />
+      <Variable x:TypeArguments="x:String" Name="StrRapport" />
+      <Variable x:TypeArguments="x:String" Name="Mois" />
+      <Variable x:TypeArguments="x:Int32" Name="NbVentes" />
+      <Variable x:TypeArguments="x:Int32" Name="NbRejets" />
+      <Variable x:TypeArguments="x:Double" Name="CATotal" />
+      <Variable x:TypeArguments="x:String" Name="LignesAgences" />
+      <Variable x:TypeArguments="x:String" Name="Alertes" />
+      <Variable x:TypeArguments="x:String" Name="DossierSortie" />
+      <Variable x:TypeArguments="x:String" Name="CheminJournal" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Début GenererRapportTxt" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[GenererRapportTxt] Début de génération du rapport TXT&quot;]" />
+    <ui:ReadTextFile File="{x:Null}" Content="[StrModele]" DisplayName="Read Text File - Modèle rapport" FileName="[Path.Combine(Environment.CurrentDirectory, &quot;Modeles&quot;, &quot;Modele_Rapport.txt&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,123.2" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+    <Assign DisplayName="Calculer le mois du rapport" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[Mois]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_dtVentes.Rows.Count &gt; 0, CDate(in_dtVentes.Rows(0)("Date")).ToString("yyyy-MM"), Now.AddMonths(-1).ToString("yyyy-MM"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Calculer le nombre de ventes" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[NbVentes]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[in_dtVentes.Rows.Count]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Calculer le nombre de rejets" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[NbRejets]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[in_dtRejets.Rows.Count]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Calculer le chiffre d'affaires total" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">[CATotal]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">[in_dtVentes.AsEnumerable().Sum(Function(r) CDbl(r("Montant")))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire les lignes agences" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[LignesAgences]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Join(Environment.NewLine, in_dtSynthese.AsEnumerable().Select(Function(r) r("Agence").ToString.PadRight(18) + " | CA: " + CDbl(r("CA")).ToString("N0", New System.Globalization.CultureInfo("fr-FR")) + " FCFA | Taux: " + CDbl(r("TauxRealisation")).ToString("P1", New System.Globalization.CultureInfo("fr-FR"))).ToArray())]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire les alertes" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[Alertes]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Join(", ", in_dtSynthese.AsEnumerable().Where(Function(r) String.Equals(r("Alerte").ToString.Trim, "OUI", StringComparison.OrdinalIgnoreCase)).Select(Function(r) r("Agence").ToString).ToArray())]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Remplacer les alertes vides" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[Alertes]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(Alertes), "Aucune", Alertes)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Remplir le modèle du rapport" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrRapport]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[StrModele.Replace("{Mois}", Mois).Replace("{DateGeneration}", Now.ToString("dd/MM/yyyy HH:mm")).Replace("{NbVentes}", NbVentes.ToString).Replace("{NbRejets}", NbRejets.ToString).Replace("{CATotal}", CATotal.ToString("N0", New System.Globalization.CultureInfo("fr-FR"))).Replace("{LignesAgences}", LignesAgences).Replace("{Alertes}", Alertes)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire le dossier de sortie" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[DossierSortie]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, in_Config("DossierSortie").ToString)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire le chemin du rapport TXT" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_10">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_CheminRapportTxt]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, in_Config("DossierSortie").ToString, "Rapport_Ventes_" + Mois + ".txt")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire le chemin du journal" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[CheminJournal]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, in_Config("DossierSortie").ToString, "journal_robot.txt")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Directory - Dossier sortie" sap:VirtualizedContainerService.HintSize="449.6,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[DossierSortie]" />
+    <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write Text File - Rapport TXT" FileName="[out_CheminRapportTxt]" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[StrRapport]" />
+    <ui:AppendLine File="{x:Null}" DisplayName="Append Line - Journal robot" FileName="[CheminJournal]" sap:VirtualizedContainerService.HintSize="449.6,166.4" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;) + &quot; | GenererRapportTxt | OK | &quot; + out_CheminRapportTxt]" UseDefaultEncoding="False" />
+    <ui:LogMessage DisplayName="Log - Fin GenererRapportTxt" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[GenererRapportTxt] Rapport TXT créé : &quot; + out_CheminRapportTxt]" />
+  </Sequence>
+</Activity>

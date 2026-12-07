@@ -1,0 +1,258 @@
+<Activity x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Mode" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="849.2,4864.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="Config" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtVentes" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtRejets" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtAgences" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtSynthese" />
+      <Variable x:TypeArguments="x:String" Default="[If(String.IsNullOrWhiteSpace(in_Mode), &quot;COMPLET&quot;, in_Mode.Trim.ToUpperInvariant())]" Name="ModeExecution" />
+      <Variable x:TypeArguments="x:String" Name="CheminRapportExcel">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String" Value="" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:String" Name="CheminRapportTxt">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String" Value="" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="NbVentes" />
+      <Variable x:TypeArguments="x:Double" Default="0" Name="TotalCA" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Démarrage" sap:VirtualizedContainerService.HintSize="489.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[Main] Démarrage CamDistrib-Bot | Mode = &quot; + ModeExecution]" />
+    <TryCatch DisplayName="TryCatch - Global" sap:VirtualizedContainerService.HintSize="489.6,4667.2" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+      <TryCatch.Try>
+        <Sequence DisplayName="Exécution principale" sap:VirtualizedContainerService.HintSize="488,4172.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke - InitConfig" sap:VirtualizedContainerService.HintSize="454.4,174.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="[&quot;Framework\InitConfig.xaml&quot;]">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[Config]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:LogMessage DisplayName="Log - UrlBoutique" sap:VirtualizedContainerService.HintSize="454.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[Main] UrlBoutique = &quot; + Config(&quot;UrlBoutique&quot;).ToString]" />
+          <If Condition="[ModeExecution = &quot;COMPLET&quot; OrElse ModeExecution = &quot;VENTES&quot;]" DisplayName="Si mode VENTES ou COMPLET" sap:VirtualizedContainerService.HintSize="454.4,2579.2" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <TryCatch DisplayName="TryCatch - Chaîne ventes" sap:VirtualizedContainerService.HintSize="452.8,2328.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                <TryCatch.Try>
+                  <Sequence DisplayName="Chaîne ventes et rapport" sap:VirtualizedContainerService.HintSize="451.2,1550.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke - LireVentes" sap:VirtualizedContainerService.HintSize="417.6,174.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="[&quot;Ventes\LireVentes.xaml&quot;]">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_CheminVentes">[Config("CheminVentes").ToString]</InArgument>
+                        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtVentes">[DtVentes]</OutArgument>
+                        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtRejets">[DtRejets]</OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <ui:ReadRange AddHeaders="True" DataTable="[DtAgences]" DisplayName="Read Range Workbook - Agences" sap:VirtualizedContainerService.HintSize="417.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="[&quot;A1:D7&quot;]" SheetName="[&quot;Agences&quot;]" WorkbookPath="[Config(&quot;CheminVentes&quot;).ToString]" />
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke - ConsoliderVentes" sap:VirtualizedContainerService.HintSize="417.6,174.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="[&quot;Ventes\ConsoliderVentes.xaml&quot;]">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtVentes">[DtVentes]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtRejets">[DtRejets]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtAgences">[DtAgences]</InArgument>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[Config]</InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapportExcel">[CheminRapportExcel]</OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <ui:ReadRange AddHeaders="True" DataTable="[DtSynthese]" DisplayName="Read Range Workbook - Synthese" sap:VirtualizedContainerService.HintSize="417.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_2" Range="[&quot;A1:G7&quot;]" SheetName="[&quot;Synthese&quot;]" WorkbookPath="[CheminRapportExcel]" />
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke - GenererRapportTxt" sap:VirtualizedContainerService.HintSize="417.6,174.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="[&quot;Rapports\GenererRapportTxt.xaml&quot;]">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtVentes">[DtVentes]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtRejets">[DtRejets]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtSynthese">[DtSynthese]</InArgument>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[Config]</InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="out_CheminRapportTxt">[CheminRapportTxt]</OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <Assign DisplayName="Calculer indicateurs" sap:VirtualizedContainerService.HintSize="417.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Int32">[NbVentes]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Int32">[DtVentes.Rows.Count]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Calculer chiffre d'affaires" sap:VirtualizedContainerService.HintSize="417.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Double">[TotalCA]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Double">[DtVentes.AsEnumerable().Sum(Function(Row) CDbl(Row("Montant")))]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke - EnvoyerRapport" sap:VirtualizedContainerService.HintSize="417.6,165.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="[&quot;Mail\EnvoyerRapport.xaml&quot;]">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[Config]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_CheminRapportExcel">[CheminRapportExcel]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_CheminRapportTxt">[CheminRapportTxt]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtSynthese">[DtSynthese]</InArgument>
+                        <InArgument x:TypeArguments="x:Int32" x:Key="in_NbVentes">[NbVentes]</InArgument>
+                        <InArgument x:TypeArguments="x:Double" x:Key="in_CATotal">[TotalCA]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="BusinessOrSystemException" />
+                      </ActivityAction.Argument>
+                      <If Condition="[BusinessOrSystemException.GetType().FullName = &quot;UiPath.Core.BusinessRuleException&quot;]" DisplayName="Classer exception ventes" sap:VirtualizedContainerService.HintSize="451.2,553.6" sap2010:WorkflowViewState.IdRef="If_1">
+                        <If.Then>
+                          <ui:LogMessage DisplayName="Log - BusinessRuleException ventes" sap:VirtualizedContainerService.HintSize="449.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;[Main] Règle métier ventes : &quot; + BusinessOrSystemException.Message]" />
+                        </If.Then>
+                        <If.Else>
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,282.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:LogMessage DisplayName="Log - Exception ventes" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;[Main] Erreur ventes : &quot; + BusinessOrSystemException.Message]" />
+                            <Rethrow DisplayName="Rethrow - Exception ventes" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+            </If.Then>
+          </If>
+          <If Condition="[ModeExecution = &quot;COMPLET&quot; OrElse ModeExecution = &quot;RELANCE&quot;]" DisplayName="Si mode RELANCE ou COMPLET" sap:VirtualizedContainerService.HintSize="454.4,1184.8" sap2010:WorkflowViewState.IdRef="If_4">
+            <If.Then>
+              <TryCatch DisplayName="TryCatch - Relances" sap:VirtualizedContainerService.HintSize="452.8,943.2" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                <TryCatch.Try>
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke - RelancerClients" sap:VirtualizedContainerService.HintSize="451.2,142.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="[&quot;Mail\RelancerClients.xaml&quot;]">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[Config]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="BusinessOrSystemException" />
+                      </ActivityAction.Argument>
+                      <If Condition="[BusinessOrSystemException.GetType().FullName = &quot;UiPath.Core.BusinessRuleException&quot;]" DisplayName="Classer exception relances" sap:VirtualizedContainerService.HintSize="451.2,553.6" sap2010:WorkflowViewState.IdRef="If_3">
+                        <If.Then>
+                          <ui:LogMessage DisplayName="Log - BusinessRuleException relances" sap:VirtualizedContainerService.HintSize="449.6,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;[Main] Règle métier relances : &quot; + BusinessOrSystemException.Message]" />
+                        </If.Then>
+                        <If.Else>
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,282.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:LogMessage DisplayName="Log - Exception relances" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;[Main] Erreur relances : &quot; + BusinessOrSystemException.Message]" />
+                            <Rethrow DisplayName="Rethrow - Exception relances" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Rethrow_2" />
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+                <TryCatch.Finally>
+                  <Sequence DisplayName="Enfin" sap:VirtualizedContainerService.HintSize="451.2,89.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </Sequence>
+                </TryCatch.Finally>
+              </TryCatch>
+            </If.Then>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="SystemException" />
+            </ActivityAction.Argument>
+            <If Condition="[SystemException.GetType().FullName = &quot;UiPath.Core.BusinessRuleException&quot;]" DisplayName="Classer exception globale" sap:VirtualizedContainerService.HintSize="488,313.6" sap2010:WorkflowViewState.IdRef="If_5">
+              <If.Then>
+                <ui:LogMessage DisplayName="Log - BusinessRuleException global" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;[Main] Règle métier : &quot; + SystemException.Message]" />
+              </If.Then>
+              <If.Else>
+                <ui:LogMessage DisplayName="Log - System.Exception global" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;[Main] Erreur système : &quot; + SystemException.Message]" />
+              </If.Else>
+            </If>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <ui:LogMessage DisplayName="Log - Fin" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;[Main] Fin CamDistrib-Bot : &quot; + Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

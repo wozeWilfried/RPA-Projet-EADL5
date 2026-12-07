@@ -1,0 +1,6 @@
+{
+  "Name": "CamDistribBot",
+  "ProjectType": "Process",
+  "Description": "TP RPA CamDistrib-Bot ",
+  "MainFile": "Main.xaml"
+}

@@ -1,0 +1,410 @@
+<Activity x:Class="RelancerClients" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:um="clr-namespace:UiPath.Mail;assembly=UiPath.Mail" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Security</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RelancerClients" sap:VirtualizedContainerService.HintSize="849.2,2332.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="DtClients" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DtRelances" />
+      <Variable x:TypeArguments="x:Double" Name="DblSeuil" />
+      <Variable x:TypeArguments="x:Boolean" Name="BoolModeTest" />
+      <Variable x:TypeArguments="x:String" Name="StrAdresseTest" />
+      <Variable x:TypeArguments="x:String" Name="StrModeleRelance" />
+      <Variable x:TypeArguments="x:String" Name="CredentialUser" />
+      <Variable x:TypeArguments="ss:SecureString" Name="CredentialPassword" />
+      <Variable x:TypeArguments="x:String" Name="CheminRelances" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Début RelancerClients" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1">
+      <ui:LogMessage.Level>
+        <InArgument x:TypeArguments="ui:LogLevel">
+          <VisualBasicValue x:TypeArguments="ui:LogLevel" ExpressionText="UiPath.Core.Activities.LogLevel.Info" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_2" />
+        </InArgument>
+      </ui:LogMessage.Level>
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;[RelancerClients] Démarrage des relances clients&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_1" />
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+    <Assign DisplayName="Lire seuil relance" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">
+          <VisualBasicReference x:TypeArguments="x:Double" ExpressionText="DblSeuil" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_1" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">
+          <VisualBasicValue x:TypeArguments="x:Double" ExpressionText="CDbl(in_Config(&quot;SeuilRelance&quot;))" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_3" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Lire mode test" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">
+          <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="BoolModeTest" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_2" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">
+          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="CBool(in_Config(&quot;ModeTest&quot;))" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_4" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Lire destinataire de test" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="StrAdresseTest" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_3" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_Config(&quot;MailDestinataireDG&quot;).ToString" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_5" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Construire chemin des relances" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="CheminRelances" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_4" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Path.Combine(Environment.CurrentDirectory, in_Config(&quot;DossierSortie&quot;).ToString, &quot;Relances_&quot; + Now.ToString(&quot;yyyy-MM-dd&quot;) + &quot;.xlsx&quot;)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_6" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Directory - Sortie" sap:VirtualizedContainerService.HintSize="449.6,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1">
+      <ui:CreateDirectory.Path>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Path.GetDirectoryName(CheminRelances)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_7" />
+        </InArgument>
+      </ui:CreateDirectory.Path>
+    </ui:CreateDirectory>
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" CacheStrategy="None" DisplayName="Get Credential - SMTP" sap:VirtualizedContainerService.HintSize="449.6,175.2" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1">
+      <ui:GetRobotCredential.AssetName>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_Config(&quot;CredentialSMTP&quot;).ToString" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_8" />
+        </InArgument>
+      </ui:GetRobotCredential.AssetName>
+      <ui:GetRobotCredential.Password>
+        <OutArgument x:TypeArguments="ss:SecureString">
+          <VisualBasicReference x:TypeArguments="ss:SecureString" ExpressionText="CredentialPassword" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_6" />
+        </OutArgument>
+      </ui:GetRobotCredential.Password>
+      <ui:GetRobotCredential.Username>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="CredentialUser" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_5" />
+        </OutArgument>
+      </ui:GetRobotCredential.Username>
+    </ui:GetRobotCredential>
+    <ui:ReadRange AddHeaders="True" DisplayName="Read Range - Clients" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1">
+      <ui:ReadRange.DataTable>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="DtClients" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_7" />
+        </OutArgument>
+      </ui:ReadRange.DataTable>
+      <ui:ReadRange.Range>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;A1:Z1000&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_9" />
+        </InArgument>
+      </ui:ReadRange.Range>
+      <ui:ReadRange.SheetName>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Clients&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_10" />
+        </InArgument>
+      </ui:ReadRange.SheetName>
+      <ui:ReadRange.WorkbookPath>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Path.Combine(Environment.CurrentDirectory, in_Config(&quot;CheminClients&quot;).ToString)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_11" />
+        </InArgument>
+      </ui:ReadRange.WorkbookPath>
+    </ui:ReadRange>
+    <ui:ReadTextFile File="{x:Null}" DisplayName="Lire modèle relance" sap:VirtualizedContainerService.HintSize="449.6,123.2" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+      <ui:ReadTextFile.Content>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="StrModeleRelance" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_8" />
+        </OutArgument>
+      </ui:ReadTextFile.Content>
+      <ui:ReadTextFile.FileName>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Path.Combine(Environment.CurrentDirectory, &quot;Modeles&quot;, &quot;Modele_Mail_Relance.txt&quot;)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_12" />
+        </InArgument>
+      </ui:ReadTextFile.FileName>
+    </ui:ReadTextFile>
+    <ui:BuildDataTable DisplayName="Build Data Table - Relances" sap:VirtualizedContainerService.HintSize="449.6,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;TableName&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;CodeClient&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;RaisonSociale&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Montant&quot; type=&quot;xs:double&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;DateEnvoi&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Statut&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;">
+      <ui:BuildDataTable.DataTable>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="DtRelances" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_9" />
+        </OutArgument>
+      </ui:BuildDataTable.DataTable>
+    </ui:BuildDataTable>
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For Each Row - Clients à relancer" sap:VirtualizedContainerService.HintSize="449.6,254.4" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <If DisplayName="Vérifier le seuil de relance" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Condition>
+              <InArgument x:TypeArguments="x:Boolean">
+                <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Not String.IsNullOrWhiteSpace(CurrentRow(&quot;MontantImpaye&quot;).ToString) AndAlso CDbl(CurrentRow(&quot;MontantImpaye&quot;)) &gt;= DblSeuil" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_19" />
+              </InArgument>
+            </If.Condition>
+            <If.Then>
+              <Sequence DisplayName="Préparer et envoyer la relance" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="StrCorpsRelance" />
+                  <Variable x:TypeArguments="x:String" Name="StrDestRelance" />
+                  <Variable x:TypeArguments="x:String" Name="StrStatut" />
+                </Sequence.Variables>
+                <Assign DisplayName="Construire le corps de relance" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">
+                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="StrCorpsRelance" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_10" />
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">
+                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="StrModeleRelance.Replace(&quot;{CodeClient}&quot;, CurrentRow(&quot;CodeClient&quot;).ToString).Replace(&quot;{RaisonSociale}&quot;, CurrentRow(&quot;RaisonSociale&quot;).ToString).Replace(&quot;{MontantImpaye}&quot;, CDbl(CurrentRow(&quot;MontantImpaye&quot;)).ToString(&quot;N0&quot;, New System.Globalization.CultureInfo(&quot;fr-FR&quot;))).Replace(&quot;{DateEcheance}&quot;, If(IsDBNull(CurrentRow(&quot;DateEcheance&quot;)), &quot;&quot;, CurrentRow(&quot;DateEcheance&quot;).ToString))" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_20" />
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Choisir le destinataire" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">
+                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="StrDestRelance" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_11" />
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">
+                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="If(BoolModeTest, StrAdresseTest, CurrentRow(&quot;Email&quot;).ToString)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_21" />
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Initialiser le statut" sap2010:WorkflowViewState.IdRef="Assign_7">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">
+                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="StrStatut" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_12" />
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">
+                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;OK&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_22" />
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+                <TryCatch DisplayName="TryCatch - Envoi relance" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                  <TryCatch.Try>
+                    <ui:SendMail Action="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" AttachmentInputMode="Existing" ConnectionMode="LegacyConfiguration" DisplayName="Send SMTP Mail - Relance" EnableSSL="True" sap2010:WorkflowViewState.IdRef="SendMail_1" IsBodyHtml="False" SecureConnection="Auto" UseISConnection="False" UseRichTextEditor="True">
+                      <ui:SendMail.AttachmentsBackup>
+                        <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendMail.AttachmentsBackup>
+                      <ui:SendMail.Body>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="StrCorpsRelance" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_32" />
+                        </InArgument>
+                      </ui:SendMail.Body>
+                      <ui:SendMail.ConnectionDetailsBackupSlot>
+                        <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendMail.ConnectionDetailsBackupSlot>
+                      <ui:SendMail.Email>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CredentialUser" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_24" />
+                        </InArgument>
+                      </ui:SendMail.Email>
+                      <ui:SendMail.Files>
+                        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                      </ui:SendMail.Files>
+                      <ui:SendMail.From>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CredentialUser" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_28" />
+                        </InArgument>
+                      </ui:SendMail.From>
+                      <ui:SendMail.IgnoreCRL>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_2" />
+                        </InArgument>
+                      </ui:SendMail.IgnoreCRL>
+                      <ui:SendMail.Port>
+                        <InArgument x:TypeArguments="x:Int32">
+                          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="CInt(in_Config(&quot;SMTPPort&quot;))" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_27" />
+                        </InArgument>
+                      </ui:SendMail.Port>
+                      <ui:SendMail.SecurePassword>
+                        <InArgument x:TypeArguments="ss:SecureString">
+                          <VisualBasicValue x:TypeArguments="ss:SecureString" ExpressionText="CredentialPassword" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_25" />
+                        </InArgument>
+                      </ui:SendMail.SecurePassword>
+                      <ui:SendMail.Server>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_Config(&quot;SMTPServeur&quot;).ToString" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_26" />
+                        </InArgument>
+                      </ui:SendMail.Server>
+                      <ui:SendMail.Subject>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Relance - facture impayée &quot; + CurrentRow(&quot;CodeClient&quot;).ToString" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_31" />
+                        </InArgument>
+                      </ui:SendMail.Subject>
+                      <ui:SendMail.To>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="StrDestRelance" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_30" />
+                        </InArgument>
+                      </ui:SendMail.To>
+                    </ui:SendMail>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="Exception" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Catch {ExceptionType}" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                          <Assign DisplayName="Marquer l'échec" sap2010:WorkflowViewState.IdRef="Assign_8">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">
+                                <VisualBasicReference x:TypeArguments="x:String" ExpressionText="StrStatut" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_14" />
+                              </OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">
+                                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;ECHEC&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_33" />
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:LogMessage DisplayName="Log - Échec relance" sap2010:WorkflowViewState.IdRef="LogMessage_2">
+                            <ui:LogMessage.Level>
+                              <InArgument x:TypeArguments="ui:LogLevel">
+                                <VisualBasicValue x:TypeArguments="ui:LogLevel" ExpressionText="UiPath.Core.Activities.LogLevel.Error" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_35" />
+                              </InArgument>
+                            </ui:LogMessage.Level>
+                            <ui:LogMessage.Message>
+                              <InArgument x:TypeArguments="x:Object">
+                                <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;[RelancerClients] Échec pour &quot; + CurrentRow(&quot;CodeClient&quot;).ToString + &quot; : &quot; + Exception.Message" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_34" />
+                              </InArgument>
+                            </ui:LogMessage.Message>
+                          </ui:LogMessage>
+                        </Sequence>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
+                <ui:AddDataRow DataRow="{x:Null}" DisplayName="Ajouter résultat de relance" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                  <ui:AddDataRow.ArrayRow>
+                    <InArgument x:TypeArguments="s:Object[]">
+                      <VisualBasicValue x:TypeArguments="s:Object[]" ExpressionText="New Object() {CurrentRow(&quot;CodeClient&quot;).ToString, CurrentRow(&quot;RaisonSociale&quot;).ToString, CDbl(CurrentRow(&quot;MontantImpaye&quot;)), Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), StrStatut}" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_23" />
+                    </InArgument>
+                  </ui:AddDataRow.ArrayRow>
+                  <ui:AddDataRow.DataTable>
+                    <InOutArgument x:TypeArguments="sd:DataTable">
+                      <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="DtRelances" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_13" />
+                    </InOutArgument>
+                  </ui:AddDataRow.DataTable>
+                </ui:AddDataRow>
+              </Sequence>
+            </If.Then>
+          </If>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+      <ui:ForEachRow.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="DtClients" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_13" />
+        </InArgument>
+      </ui:ForEachRow.DataTable>
+    </ui:ForEachRow>
+    <ui:WriteRange DisplayName="Write Range - Relances" sap:VirtualizedContainerService.HintSize="449.6,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1">
+      <ui:WriteRange.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="DtRelances" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_15" />
+        </InArgument>
+      </ui:WriteRange.DataTable>
+      <ui:WriteRange.SheetName>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Relances&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_16" />
+        </InArgument>
+      </ui:WriteRange.SheetName>
+      <ui:WriteRange.StartingCell>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;A1&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_14" />
+        </InArgument>
+      </ui:WriteRange.StartingCell>
+      <ui:WriteRange.WorkbookPath>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CheminRelances" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_17" />
+        </InArgument>
+      </ui:WriteRange.WorkbookPath>
+    </ui:WriteRange>
+    <ui:LogMessage DisplayName="Log - Fin RelancerClients" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3">
+      <ui:LogMessage.Level>
+        <InArgument x:TypeArguments="ui:LogLevel">
+          <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal`1_1" Value="Info" />
+        </InArgument>
+      </ui:LogMessage.Level>
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;[RelancerClients] Relances terminées : &quot; + CheminRelances" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_18" />
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>
