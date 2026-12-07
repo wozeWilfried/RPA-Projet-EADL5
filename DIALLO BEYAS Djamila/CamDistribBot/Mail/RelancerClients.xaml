@@ -1,0 +1,137 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="RelancerClients" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_NbRelances" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RelancerClients">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strUser" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secPwd" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtClients" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtARelancer" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtRelances" />
+      <Variable x:TypeArguments="x:String" Name="strModele" />
+      <Variable x:TypeArguments="x:String" Name="strMessage" />
+      <Variable x:TypeArguments="x:String" Name="strCheminSortie" />
+    </Sequence.Variables>
+    <ui:GetRobotCredential CacheStrategy="None" DisplayName="Get Credential (CamDistrib_SMTP)" AssetName='[in_Config("CredentialSMTP").ToString]' FolderPath="Shared" Username="[strUser]" Password="[secPwd]" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtClients]" DisplayName="Read Range Workbook (Clients)" SheetName="Clients" WorkbookPath='[in_Config("CheminClients").ToString]' />
+    <ui:ReadTextFile File="{x:Null}" Content="[strModele]" DisplayName="Read Text File (modele relance)" FileName="Modeles\Modele_Mail_Relance.txt" />
+    <Assign DisplayName="Filtrer MontantImpaye &gt;= SeuilRelance">
+  <Assign.To><OutArgument x:TypeArguments="sd:DataTable">[dtARelancer]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="sd:DataTable">[dtClients.AsEnumerable().Where(Function(r) Not String.IsNullOrWhiteSpace(r("MontantImpaye").ToString) AndAlso CDbl(r("MontantImpaye")) &gt;= CDbl(in_Config("SeuilRelance"))).CopyToDataTable]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Structure du fichier Relances">
+  <Assign.To><OutArgument x:TypeArguments="sd:DataTable">[dtRelances]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="sd:DataTable">[dtARelancer.DefaultView.ToTable(False, "CodeClient", "RaisonSociale", "MontantImpaye").Clone]</InArgument></Assign.Value>
+</Assign>
+    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="DateEnvoi" DataTable="[dtRelances]" DisplayName="Add Data Column DateEnvoi" />
+    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Statut" DataTable="[dtRelances]" DisplayName="Add Data Column Statut" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtARelancer]" DisplayName="For Each Row (client à relancer)">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <TryCatch DisplayName="Try Catch (envoi)">
+            <TryCatch.Try>
+              <Sequence DisplayName="Envoyer la relance">
+                <Assign DisplayName="Personnaliser le message">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strMessage]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[strModele.Replace("{CodeClient}", CurrentRow("CodeClient").ToString).Replace("{RaisonSociale}", CurrentRow("RaisonSociale").ToString).Replace("{MontantImpaye}", CDbl(CurrentRow("MontantImpaye")).ToString("N0", New System.Globalization.CultureInfo("fr-FR"))).Replace("{DateEcheance}", CDate(CurrentRow("DateEcheance")).ToString("dd/MM/yyyy"))]</InArgument></Assign.Value>
+</Assign>
+                <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Send SMTP Mail Message (relance)" Body="[String.Join(vbLf, strMessage.Split(vbLf.ToCharArray).Skip(1)).Trim]" Email="[strUser]" SecurePassword="[secPwd]" IsBodyHtml="False" Name="CamDistrib - Recouvrement" Port='[CInt(in_Config("SMTPPort"))]' SecureConnection="StartTls" Server='[in_Config("SMTPServeur").ToString]' Subject='[strMessage.Split(vbLf.ToCharArray)(0).Replace("Objet :", "").Trim + If(CBool(in_Config("ModeTest")), " [TEST -&gt; " + CurrentRow("Email").ToString + "]", "")]' To='[If(CBool(in_Config("ModeTest")), in_Config("MailDestinataireDG").ToString, CurrentRow("Email").ToString)]' />
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow='[{CurrentRow("CodeClient"), CurrentRow("RaisonSociale"), CurrentRow("MontantImpaye"), Now.ToString("dd/MM/yyyy HH:mm"), "OK"}]' DataTable="[dtRelances]" DisplayName="Add Data Row (OK)" />
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Échec d'envoi">
+                    <ui:LogMessage DisplayName="Log Error" Level="Error" Message='["Relance " + CurrentRow("CodeClient").ToString + " : " + exception.Message]' />
+                    <ui:AddDataRow DataRow="{x:Null}" ArrayRow='[{CurrentRow("CodeClient"), CurrentRow("RaisonSociale"), CurrentRow("MontantImpaye"), Now.ToString("dd/MM/yyyy HH:mm"), "ÉCHEC"}]' DataTable="[dtRelances]" DisplayName="Add Data Row (ÉCHEC)" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <Assign DisplayName="Chemin du fichier Relances">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strCheminSortie]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("DossierSortie").ToString, "Relances_" + Now.ToString("yyyy-MM-dd") + ".xlsx")]</InArgument></Assign.Value>
+</Assign>
+    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dtRelances]" DisplayName="Write Range Workbook (Relances)" SheetName="Relances" WorkbookPath="[strCheminSortie]" />
+    <Assign DisplayName="Nombre de relances OK">
+  <Assign.To><OutArgument x:TypeArguments="x:Int32">[out_NbRelances]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:Int32">[dtRelances.AsEnumerable().Count(Function(r) r("Statut").ToString = "OK")]</InArgument></Assign.Value>
+</Assign>
+    <ui:LogMessage DisplayName="Log Message" Message='[dtRelances.Rows.Count.ToString + " relances traitées (" + out_NbRelances.ToString + " OK) -&gt; " + strCheminSortie]' />
+  </Sequence>
+</Activity>

@@ -1,0 +1,161 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TraiterCommande" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_CheminCommande" Type="InArgument(x:String)" />
+    <x:Property Name="out_Statut" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TraiterCommande">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtCommande" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtClients" />
+      <Variable x:TypeArguments="x:String" Name="strNum" />
+      <Variable x:TypeArguments="x:String" Name="strCodeClient" />
+      <Variable x:TypeArguments="x:String" Name="strRaison" />
+      <Variable x:TypeArguments="x:Double" Name="dblImpaye" />
+      <Variable x:TypeArguments="x:String" Name="strStatut" />
+      <Variable x:TypeArguments="x:String" Name="strAccuse" />
+      <Variable x:TypeArguments="x:String" Name="strCheminAccuse" />
+      <Variable x:TypeArguments="x:String" Name="strDossierTraites" />
+      <Variable x:TypeArguments="x:String" Name="strUser" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secPwd" />
+    </Sequence.Variables>
+    <If Condition="[in_Config Is Nothing]" DisplayName="Si lancé seul : charger la config">
+      <If.Then>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="InitConfig" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[in_Config]</OutArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+    </If>
+    <ui:RetryScope DisplayName="Retry Scope (fichier encore verrouillé ?)" NumberOfRetries="5" RetryInterval="00:00:02">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Lire le bon de commande">
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtCommande]" DisplayName="Read Range Workbook (Commande)" SheetName="Commande" WorkbookPath="[in_CheminCommande]" />
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean" />
+      </ui:RetryScope.Condition>
+    </ui:RetryScope>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtClients]" DisplayName="Read Range Workbook (Clients)" SheetName="Clients" WorkbookPath='[in_Config("CheminClients").ToString]' />
+    <Assign DisplayName="Numéro de commande">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strNum]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[dtCommande.Rows(0)("NumCommande").ToString.Trim]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Code client">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strCodeClient]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[dtCommande.Rows(0)("CodeClient").ToString.Trim]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Raison sociale">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strRaison]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[dtClients.AsEnumerable().Where(Function(r) r("CodeClient").ToString.Trim = strCodeClient).Select(Function(r) r("RaisonSociale").ToString).DefaultIfEmpty("CLIENT INCONNU").First()]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Impayé du client">
+  <Assign.To><OutArgument x:TypeArguments="x:Double">[dblImpaye]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:Double">[dtClients.AsEnumerable().Where(Function(r) r("CodeClient").ToString.Trim = strCodeClient AndAlso Not String.IsNullOrWhiteSpace(r("MontantImpaye").ToString)).Select(Function(r) CDbl(r("MontantImpaye"))).DefaultIfEmpty(0).First()]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Statut ACCEPTÉ / BLOQUÉ">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strStatut]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[If(dblImpaye &gt;= CDbl(in_Config("SeuilRelance")), "BLOQUÉ", "ACCEPTÉ")]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Contenu de l'accusé">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strAccuse]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">["ACCUSÉ DE RÉCEPTION - COMMANDE " + strNum + vbCrLf + "Date de traitement : " + Now.ToString("dd/MM/yyyy HH:mm") + vbCrLf + "Client : " + strCodeClient + " - " + strRaison + vbCrLf + "Impayé client : " + dblImpaye.ToString("N0", New System.Globalization.CultureInfo("fr-FR")) + " FCFA" + vbCrLf + "Statut : " + strStatut + vbCrLf + "Lignes :" + vbCrLf + String.Join(vbCrLf, dtCommande.AsEnumerable().Select(Function(r) "  - " + r("Produit").ToString + " x " + r("Quantite").ToString + " (livraison souhaitée " + CDate(r("DateLivraisonSouhaitee")).ToString("dd/MM/yyyy") + ")"))]</InArgument></Assign.Value>
+</Assign>
+    <Assign DisplayName="Chemin de l'accusé">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strCheminAccuse]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("DossierSortie").ToString, "Accuse_" + strNum + ".txt")]</InArgument></Assign.Value>
+</Assign>
+    <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write Text File (accusé)" FileName="[strCheminAccuse]" Text="[strAccuse]" />
+    <ui:GetRobotCredential CacheStrategy="None" DisplayName="Get Credential (CamDistrib_SMTP)" AssetName='[in_Config("CredentialSMTP").ToString]' FolderPath="Shared" Username="[strUser]" Password="[secPwd]" />
+    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Send SMTP Mail Message (commercial)" Body="[strAccuse]" Email="[strUser]" SecurePassword="[secPwd]" IsBodyHtml="False" Name="CamDistrib-Bot" Port='[CInt(in_Config("SMTPPort"))]' SecureConnection="StartTls" Server='[in_Config("SMTPServeur").ToString]' Subject='["Commande " + strNum + " (" + strRaison + ") : " + strStatut]' To='[in_Config("MailDestinataireDG").ToString]'>
+      <ui:SendMail.Files>
+        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="1">
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.GetFullPath(strCheminAccuse)]</InArgument>
+        </scg:List>
+      </ui:SendMail.Files>
+    </ui:SendMail>
+    <Assign DisplayName="Dossier Traites">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[strDossierTraites]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(System.IO.Path.GetDirectoryName(in_CheminCommande), "Traites")]</InArgument></Assign.Value>
+</Assign>
+    <ui:CreateDirectory DisplayName="Create Folder (Traites)" Path="[strDossierTraites]" />
+    <ui:MoveFile ContinueOnError="{x:Null}" Destination="[System.IO.Path.Combine(strDossierTraites, System.IO.Path.GetFileName(in_CheminCommande))]" DisplayName="Move File (vers Traites)" Overwrite="True" Path="[in_CheminCommande]" />
+    <Assign DisplayName="Statut en sortie">
+  <Assign.To><OutArgument x:TypeArguments="x:String">[out_Statut]</OutArgument></Assign.To>
+  <Assign.Value><InArgument x:TypeArguments="x:String">[strStatut]</InArgument></Assign.Value>
+</Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Journaliser" UnSafe="False" WorkflowFileName="Framework\Journaliser.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Etape">[&quot;Commande &quot; + strNum]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Statut">[strStatut + &quot; - &quot; + strCodeClient + &quot; &quot; + strRaison]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" Message='["Commande " + strNum + " (" + strCodeClient + ") : " + strStatut + " -&gt; " + strCheminAccuse]' />
+  </Sequence>
+</Activity>
