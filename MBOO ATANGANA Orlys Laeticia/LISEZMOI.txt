@@ -1,0 +1,35 @@
+﻿TP RPA - UiPath : CamDistribBot
+================================
+INSTRUCTIONS GENERALES
+Copiez ce dossier à la racine de votre projet UiPath Studio.
+STRUCTURE DES DONNEES
+Config/Config.xlsx
+Paramètres : Settings, Constants et Assets.
+Data/Input/Ventes_Agences.xlsx
+Données des ventes d'octobre 2026 avec anomalies volontaires.
+Data/Input/Clients.xlsx
+Données clients et impayés.
+Data/Input/Factures_Scannees/
+Factures numérisées : 3 images PNG et 1 document PDF pour les exercices OCR.
+Data/Input/Registre_Interne_MoMo.xlsx
+Registre interne des paiements Mobile Money.
+Data/Input/Releve_Operateur_MoMo.xlsx
+Relevé de l'opérateur à rapprocher avec le registre interne.
+Data/Input/Depot_Commandes/
+Dossier surveillé par le déclencheur événementiel.
+Data/Output/
+Rapports générés par les robots.
+Data/Temp/
+Fichiers temporaires.
+Modeles/
+Modèles de rapports TXT et de courriers électroniques.
+Exemples_A_Deposer/
+Bons de commande à copier dans Depot_Commandes pour tester le déclencheur événementiel.
+AUTOMATISATION WEB
+Les sites de démonstration utilisés dans les exercices sont :
+- https://www.saucedemo.com
+- https://the-internet.herokuapp.com/login
+Les identifiants de démonstration doivent être stockés dans des ressources sécurisées de type Asset/Credential et ne doivent jamais être écrits directement dans les workflows ou les fichiers publiés.
+Les adresses e-mail utilisant le domaine @example.com sont fictives et destinées aux tests.
+IMPORTANT
+Les dossiers Data/Output et Data/Temp contiennent des fichiers générés ou temporaires et ne sont pas destinés à être publiés comme données sources.

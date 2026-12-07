@@ -1,0 +1,387 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Rapports_RapprocherMobileMoney" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/credentials" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Credentials.Activities</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Shared.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>CredentialManagement</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Rapprocher Mobile Money" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="dictConfig" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Registre" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Releve" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Joined" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Anomalies" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Synthese" />
+      <Variable x:TypeArguments="sd:DataColumn" Name="colIdTransaction" />
+      <Variable x:TypeArguments="sd:DataColumn" Name="colStatut" />
+      <Variable x:TypeArguments="sd:DataColumn" Name="colSyntheseStatut" />
+      <Variable x:TypeArguments="sd:DataColumn" Name="colSyntheseNombre" />
+      <Variable x:TypeArguments="x:String" Name="strCheminRapport" />
+      <Variable x:TypeArguments="x:String" Name="strCorps" />
+      <Variable x:TypeArguments="x:String" Name="strUtilisateur" />
+      <Variable x:TypeArguments="x:String" Name="strMailResult" />
+      <Variable x:TypeArguments="x:Boolean" Name="blnCredentialFound" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Charger la configuration" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Framework\InitConfig.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[dictConfig]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dt_Registre]" DisplayName="Lire le registre interne" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Registre" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;Input&quot;, &quot;Registre_Interne_MoMo.xlsx&quot;)]" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dt_Releve]" DisplayName="Lire le relevé opérateur" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Releve" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;Input&quot;, &quot;Releve_Operateur_MoMo.xlsx&quot;)]" />
+    <If Condition="[Not dt_Registre.Columns.Contains(&quot;IdTransaction&quot;) OrElse Not dt_Registre.Columns.Contains(&quot;Date&quot;) OrElse Not dt_Registre.Columns.Contains(&quot;NumeroPayeur&quot;) OrElse Not dt_Registre.Columns.Contains(&quot;Montant&quot;) OrElse Not dt_Registre.Columns.Contains(&quot;Operateur&quot;) OrElse Not dt_Registre.Columns.Contains(&quot;NumVente&quot;) OrElse Not dt_Registre.AsEnumerable().All(Function(r) Not Convert.IsDBNull(r(&quot;IdTransaction&quot;)) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;IdTransaction&quot;).ToString()) AndAlso Not Convert.IsDBNull(r(&quot;Montant&quot;)) AndAlso Microsoft.VisualBasic.Information.IsNumeric(r(&quot;Montant&quot;).ToString()))]" DisplayName="Valider les données du registre" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Rejeter le registre invalide" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Throw DisplayName="Signaler le registre invalide" Exception="[New UiPath.Core.BusinessRuleException(&quot;Le registre interne est vide, incomplet ou contient un identifiant/montant invalide.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[Not dt_Releve.Columns.Contains(&quot;IdTransaction&quot;) OrElse Not dt_Releve.Columns.Contains(&quot;Date&quot;) OrElse Not dt_Releve.Columns.Contains(&quot;NumeroPayeur&quot;) OrElse Not dt_Releve.Columns.Contains(&quot;Montant&quot;) OrElse Not dt_Releve.Columns.Contains(&quot;Operateur&quot;) OrElse Not dt_Releve.AsEnumerable().All(Function(r) Not Convert.IsDBNull(r(&quot;IdTransaction&quot;)) AndAlso Not String.IsNullOrWhiteSpace(r(&quot;IdTransaction&quot;).ToString()) AndAlso Not Convert.IsDBNull(r(&quot;Montant&quot;)) AndAlso Microsoft.VisualBasic.Information.IsNumeric(r(&quot;Montant&quot;).ToString()))]" DisplayName="Valider les données du relevé" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Rejeter le relevé invalide" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Throw DisplayName="Signaler le relevé invalide" Exception="[New UiPath.Core.BusinessRuleException(&quot;Le relevé opérateur est vide, incomplet ou contient un identifiant/montant invalide.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_2" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Renommer la clé du registre" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Registre.Columns("IdTransaction").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["IdTransaction_Registre"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer la date du registre" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Registre.Columns("Date").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Date_Registre"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer le payeur du registre" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Registre.Columns("NumeroPayeur").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["NumeroPayeur_Registre"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer le montant du registre" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Registre.Columns("Montant").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Montant_Registre"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer l'opérateur du registre" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Registre.Columns("Operateur").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Operateur_Registre"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer la clé du relevé" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Releve.Columns("IdTransaction").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["IdTransaction_Releve"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer la date du relevé" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Releve.Columns("Date").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Date_Releve"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer le payeur du relevé" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Releve.Columns("NumeroPayeur").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["NumeroPayeur_Releve"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer le montant du relevé" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Releve.Columns("Montant").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Montant_Releve"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Renommer l'opérateur du relevé" sap2010:WorkflowViewState.IdRef="Assign_10">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[dt_Releve.Columns("Operateur").ColumnName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Operateur_Releve"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:JoinDataTables DataTable1="[dt_Registre]" DataTable2="[dt_Releve]" DisplayName="Réaliser la jointure complète par transaction" sap2010:WorkflowViewState.IdRef="JoinDataTables_1" JoinType="Full" OutputDataTable="[dt_Joined]">
+      <ui:JoinDataTables.Arguments>
+        <scg:List x:TypeArguments="ui:JoinOperationArgument" Capacity="1">
+          <ui:JoinOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EQ">
+            <ui:JoinOperationArgument.Column1>
+              <InArgument x:TypeArguments="x:String">"IdTransaction_Registre"</InArgument>
+            </ui:JoinOperationArgument.Column1>
+            <ui:JoinOperationArgument.Column2>
+              <InArgument x:TypeArguments="x:String">"IdTransaction_Releve"</InArgument>
+            </ui:JoinOperationArgument.Column2>
+          </ui:JoinOperationArgument>
+        </scg:List>
+      </ui:JoinDataTables.Arguments>
+    </ui:JoinDataTables>
+    <Assign DisplayName="Ajouter l'identifiant rapproché" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[colIdTransaction]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[dt_Joined.Columns.Add("IdTransaction", GetType(String))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Ajouter le statut de rapprochement" sap2010:WorkflowViewState.IdRef="Assign_12">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[colStatut]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[dt_Joined.Columns.Add("Statut", GetType(String))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Classer chaque transaction rapprochée" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dt_Joined.AsEnumerable()]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Classer la ligne" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <Assign DisplayName="Déterminer l'identifiant de transaction" sap2010:WorkflowViewState.IdRef="Assign_13">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Object">[CurrentRow("IdTransaction")]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Object">[If(Convert.IsDBNull(CurrentRow("IdTransaction_Registre")), CurrentRow("IdTransaction_Releve").ToString(), CurrentRow("IdTransaction_Registre").ToString())]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Attribuer le statut de rapprochement" sap2010:WorkflowViewState.IdRef="Assign_14">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Object">[CurrentRow("Statut")]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Object">[If(Convert.IsDBNull(CurrentRow("Montant_Registre")), "Inconnue du registre interne", If(Convert.IsDBNull(CurrentRow("Montant_Releve")), "Absente du relevé opérateur", If(Convert.ToDecimal(CurrentRow("Montant_Registre"), Globalization.CultureInfo.InvariantCulture) = Convert.ToDecimal(CurrentRow("Montant_Releve"), Globalization.CultureInfo.InvariantCulture), "OK", "Écart de montant")))]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Assign DisplayName="Extraire les transactions en anomalie" sap2010:WorkflowViewState.IdRef="Assign_15">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dt_Anomalies]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[If(dt_Joined.AsEnumerable().Any(Function(r) r("Statut").ToString() &lt;&gt; "OK"), dt_Joined.AsEnumerable().Where(Function(r) r("Statut").ToString() &lt;&gt; "OK").CopyToDataTable(), dt_Joined.Clone())]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Créer la table de synthèse" sap2010:WorkflowViewState.IdRef="Assign_16">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dt_Synthese]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[New DataTable()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Ajouter la colonne statut à la synthèse" sap2010:WorkflowViewState.IdRef="Assign_17">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[colSyntheseStatut]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[dt_Synthese.Columns.Add("Statut", GetType(String))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Ajouter la colonne nombre à la synthèse" sap2010:WorkflowViewState.IdRef="Assign_18">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[colSyntheseNombre]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[dt_Synthese.Columns.Add("Nombre", GetType(Int32))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Synthétiser chaque statut" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[dt_Joined.AsEnumerable().Select(Function(r) r(&quot;Statut&quot;).ToString()).Distinct()]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="CurrentStatus" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Ajouter le décompte du statut" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {CurrentStatus, dt_Joined.AsEnumerable().Count(Function(r) r(&quot;Statut&quot;).ToString() = CurrentStatus)}]" DataTable="[dt_Synthese]" DisplayName="Ajouter le statut à la synthèse" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Assign DisplayName="Définir le chemin du rapport" sap2010:WorkflowViewState.IdRef="Assign_19">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strCheminRapport]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Environment.CurrentDirectory, "Data", "Output", "Rapprochement_MoMo.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:DeleteFileX DisplayName="Supprimer l'ancien rapport s'il existe" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[strCheminRapport]" />
+    <ui:WriteRange DataTable="[dt_Joined]" DisplayName="Écrire toutes les transactions" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Tout" StartingCell="A1" WorkbookPath="[strCheminRapport]" />
+    <ui:WriteRange DataTable="[dt_Anomalies]" DisplayName="Écrire les anomalies" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Anomalies" StartingCell="A1" WorkbookPath="[strCheminRapport]" />
+    <ui:WriteRange DataTable="[dt_Synthese]" DisplayName="Écrire la synthèse par statut" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="Synthèse par statut" StartingCell="A1" WorkbookPath="[strCheminRapport]" />
+    <ui:LogMessage DisplayName="Journaliser le rapport généré" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Rapprochement généré : &quot; &amp; strCheminRapport &amp; &quot; | transactions=&quot; &amp; dt_Joined.Rows.Count.ToString() &amp; &quot; | anomalies=&quot; &amp; dt_Anomalies.Rows.Count.ToString()]" />
+    <If Condition="[dt_Anomalies.Rows.Count &gt; 0]" DisplayName="Colorer et notifier les anomalies" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <Sequence DisplayName="Traiter les anomalies" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <ui:SetRangeColor Color="[System.Drawing.Color.LightYellow]" DisplayName="Colorer les lignes d'anomalie" sap2010:WorkflowViewState.IdRef="SetRangeColor_1" Range="[&quot;A2:Z&quot; &amp; (dt_Anomalies.Rows.Count + 1).ToString()]" SheetName="Anomalies" WorkbookPath="[strCheminRapport]" />
+          <If Condition="[Not dictConfig.ContainsKey(&quot;MailDestinataireFinances&quot;) OrElse dictConfig(&quot;MailDestinataireFinances&quot;) Is Nothing OrElse String.IsNullOrWhiteSpace(dictConfig(&quot;MailDestinataireFinances&quot;).ToString())]" DisplayName="Vérifier le destinataire Finances" sap2010:WorkflowViewState.IdRef="If_4">
+            <If.Then>
+              <Sequence DisplayName="Signaler le destinataire manquant" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Throw DisplayName="Exiger la configuration Finances" Exception="[New UiPath.Core.BusinessRuleException(&quot;Configurer MailDestinataireFinances dans Config.xlsx (Settings) avant l'envoi de l'alerte.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_3" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <Assign DisplayName="Construire l'alerte HTML" sap2010:WorkflowViewState.IdRef="Assign_20">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strCorps]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["&lt;html&gt;&lt;body&gt;&lt;h2&gt;Anomalies de rapprochement Mobile Money&lt;/h2&gt;&lt;p&gt;Nombre d'anomalies : " &amp; dt_Anomalies.Rows.Count.ToString() &amp; "&lt;/p&gt;&lt;table border='1'&gt;&lt;tr&gt;&lt;th&gt;Transaction&lt;/th&gt;&lt;th&gt;Statut&lt;/th&gt;&lt;th&gt;Montant registre&lt;/th&gt;&lt;th&gt;Montant relevé&lt;/th&gt;&lt;/tr&gt;" &amp; String.Join("", dt_Anomalies.AsEnumerable().Select(Function(r) "&lt;tr&gt;&lt;td&gt;" &amp; System.Net.WebUtility.HtmlEncode(r("IdTransaction").ToString()) &amp; "&lt;/td&gt;&lt;td&gt;" &amp; System.Net.WebUtility.HtmlEncode(r("Statut").ToString()) &amp; "&lt;/td&gt;&lt;td&gt;" &amp; System.Net.WebUtility.HtmlEncode(r("Montant_Registre").ToString()) &amp; "&lt;/td&gt;&lt;td&gt;" &amp; System.Net.WebUtility.HtmlEncode(r("Montant_Releve").ToString()) &amp; "&lt;/td&gt;&lt;/tr&gt;")) &amp; "&lt;/table&gt;&lt;p&gt;Le rapport détaillé est joint à ce message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <TryCatch DisplayName="Envoyer l'alerte Finance" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch.Try>
+              <Sequence DisplayName="Récupérer le credential et envoyer" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="ss:SecureString" Name="secMotDePasse" />
+                </Sequence.Variables>
+                <p:GetSecureCredential CredentialType="Generic" DisplayName="Récupérer le credential SMTP" sap2010:WorkflowViewState.IdRef="GetSecureCredential_1" Password="[secMotDePasse]" PersistanceType="Enterprise" Result="[blnCredentialFound]" Target="[dictConfig(&quot;CredentialSMTP&quot;).ToString()]" Username="[strUtilisateur]" />
+                <If Condition="[Not blnCredentialFound]" DisplayName="Vérifier le credential SMTP" sap2010:WorkflowViewState.IdRef="If_5">
+                  <If.Then>
+                    <Sequence DisplayName="Signaler le credential manquant" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                      <Throw DisplayName="Exiger le credential SMTP" Exception="[New UiPath.Core.BusinessRuleException(&quot;Le credential SMTP configuré est introuvable dans le gestionnaire d'identifiants Windows.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_4" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="Existing" Body="[strCorps]" ConnectionMode="LegacyConfiguration" ContinueOnError="False" CreatedAfterSolutionSupport="True" DisplayName="Envoyer l'alerte HTML aux Finances" Email="[strUtilisateur]" EnableSSL="True" From="[strUtilisateur]" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="True" Name="CamDistribBot" Port="[CInt(dictConfig(&quot;SMTPPort&quot;).ToString())]" ResourceAttachments="[New List(Of UiPath.Platform.ResourceHandling.IResource) From {LocalResource.FromPath(strCheminRapport)}]" Result="[strMailResult]" SecureConnection="StartTls" SecurePassword="[secMotDePasse]" Server="[dictConfig(&quot;SMTPServeur&quot;).ToString()]" Subject="[&quot;Anomalies Mobile Money - &quot; &amp; DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm&quot;)]" To="[dictConfig(&quot;MailDestinataireFinances&quot;).ToString()]" UseISConnection="False" UseRichTextEditor="True">
+                  <ui:SendMail.AttachmentsBackup>
+                    <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.AttachmentsBackup>
+                  <ui:SendMail.ConnectionDetailsBackupSlot>
+                    <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                          <x:Null />
+                        </scg:List>
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ui:SendMail.ConnectionDetailsBackupSlot>
+                  <ui:SendMail.Files>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </ui:SendMail.Files>
+                </ui:SendMail>
+                <ui:LogMessage DisplayName="Journaliser l'envoi de l'alerte" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Alerte Mobile Money envoyée. Statut SMTP : &quot; &amp; strMailResult]" />
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="businessError" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Journaliser l'erreur métier" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <ui:LogMessage DisplayName="Journaliser la configuration invalide" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[businessError.Message]" />
+                    <Rethrow DisplayName="Relancer l'erreur métier" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="systemError" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Journaliser l'erreur technique" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <ui:LogMessage DisplayName="Journaliser l'échec SMTP" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Échec technique de l'alerte Mobile Money : &quot; &amp; systemError.GetType().FullName]" />
+                    <Rethrow DisplayName="Relancer l'erreur SMTP" sap2010:WorkflowViewState.IdRef="Rethrow_2" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

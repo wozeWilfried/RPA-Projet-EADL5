@@ -1,0 +1,104 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Queues_Performer" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Performer - traiter une vente" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="ui:QueueItem" Name="transactionItem" />
+      <Variable x:TypeArguments="x:Boolean" Name="blnDonneesValides" />
+      <Variable x:TypeArguments="x:Double" Name="dblMontantCalcule" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Récupérer une vente en attente" FilterStrategy="StartsWith" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" QueueType="CamDistribBot_Ventes" TransactionItem="[transactionItem]" />
+    <If Condition="[transactionItem IsNot Nothing]" DisplayName="Vérifier la transaction obtenue" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Traiter la vente obtenue" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Assign DisplayName="Vérifier les champs de la vente" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[blnDonneesValides]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[transactionItem.SpecificContent IsNot Nothing AndAlso transactionItem.SpecificContent.ContainsKey("NumVente") AndAlso transactionItem.SpecificContent.ContainsKey("Quantite") AndAlso transactionItem.SpecificContent.ContainsKey("PrixUnitaire") AndAlso transactionItem.SpecificContent.ContainsKey("Montant") AndAlso transactionItem.SpecificContent("NumVente") IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(transactionItem.SpecificContent("NumVente").ToString()) AndAlso transactionItem.SpecificContent("Quantite") IsNot Nothing AndAlso Microsoft.VisualBasic.Information.IsNumeric(transactionItem.SpecificContent("Quantite").ToString()) AndAlso transactionItem.SpecificContent("PrixUnitaire") IsNot Nothing AndAlso Microsoft.VisualBasic.Information.IsNumeric(transactionItem.SpecificContent("PrixUnitaire").ToString()) AndAlso transactionItem.SpecificContent("Montant") IsNot Nothing AndAlso Microsoft.VisualBasic.Information.IsNumeric(transactionItem.SpecificContent("Montant").ToString()) AndAlso CDbl(transactionItem.SpecificContent("Quantite")) &gt; 0 AndAlso CDbl(transactionItem.SpecificContent("PrixUnitaire")) &gt; 0]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calculer le montant attendu" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Double">[dblMontantCalcule]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Double">[If(blnDonneesValides, CDbl(transactionItem.SpecificContent("Quantite")) * CDbl(transactionItem.SpecificContent("PrixUnitaire")), 0.0)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Comparer le montant de la vente" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[blnDonneesValides]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[blnDonneesValides AndAlso Math.Abs(CDbl(transactionItem.SpecificContent("Montant")) - dblMontantCalcule) &lt;= 0.01]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[blnDonneesValides]" DisplayName="Valider ou rejeter la vente" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Marquer la vente comme réussie" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <ui:LogMessage DisplayName="Journaliser la vente validée" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Vente &quot; &amp; transactionItem.Reference &amp; &quot; validée, montant &quot; &amp; dblMontantCalcule.ToString(&quot;F2&quot;, Globalization.CultureInfo.InvariantCulture)]" />
+                <ui:SetTransactionStatus ContinueOnError="{x:Null}" Reason="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Marquer la transaction comme réussie" ErrorType="Business" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Status="Successful" TransactionItem="[transactionItem]">
+                  <ui:SetTransactionStatus.Analytics>
+                    <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                  </ui:SetTransactionStatus.Analytics>
+                  <ui:SetTransactionStatus.Output>
+                    <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                  </ui:SetTransactionStatus.Output>
+                </ui:SetTransactionStatus>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Marquer la vente comme anomalie métier" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <ui:SetTransactionStatus ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" Details="SpecificContent incomplet ou montant différent de Quantité x PrixUnitaire." DisplayName="Rejeter les données de vente invalides" ErrorType="Business" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" Reason="Données de vente invalides" Status="Failed" TransactionItem="[transactionItem]">
+                  <ui:SetTransactionStatus.Analytics>
+                    <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                  </ui:SetTransactionStatus.Analytics>
+                  <ui:SetTransactionStatus.Output>
+                    <scg:Dictionary x:TypeArguments="x:String, InArgument" />
+                  </ui:SetTransactionStatus.Output>
+                </ui:SetTransactionStatus>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Queue sans vente en attente" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <ui:LogMessage DisplayName="Journaliser une queue vide" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Aucune vente en attente dans CamDistribBot_Ventes.&quot;]" />
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

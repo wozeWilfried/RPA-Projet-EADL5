@@ -1,0 +1,46 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Factures/ExtraireFactures.xaml",
+      "uniqueId": "076e1a04-df1f-4e8f-812f-7115dda39ce6",
+      "type": "process"
+    },
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "cd3febb2-7de3-4287-9c5c-848c33d6ac6f",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_Mode": {
+            "type": "string",
+            "x-default-expression": "\"COMPLET\"",
+            "default": "COMPLET"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "filePath": "Queues/Dispatcher.xaml",
+      "uniqueId": "987e4fb2-3ab5-4db4-bbd5-82ba5ec35b5a",
+      "type": "process"
+    },
+    {
+      "filePath": "Queues/Performer.xaml",
+      "uniqueId": "bb9014aa-4ac7-4115-b32f-489a5309454f",
+      "type": "process"
+    },
+    {
+      "filePath": "Rapports/RapprocherMobileMoney.xaml",
+      "uniqueId": "41913042-259f-46ab-b6af-382bb84e273d",
+      "type": "process"
+    },
+    {
+      "filePath": "Web/AutomatiserRpaChallenge.xaml",
+      "uniqueId": "53762f64-c6b8-4d31-aec3-30ee93c0081b",
+      "type": "process"
+    }
+  ]
+}

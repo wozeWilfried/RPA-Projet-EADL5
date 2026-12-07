@@ -1,0 +1,21 @@
+.uipath/.skills/
+
+# Fichiers locaux à ne pas publier
+AGENTS.md
+CLAUDE.md
+# Fichiers générés par les automatisations
+Data/Output/
+Data/Temp/
+Data/Traites/
+Data/Input/Traites/
+Data/Input/Depot_Commandes/Traites/
+# Fichiers temporaires et journaux
+.local/
+dist/
+*.log
+
+# Donnees internes du referentiel d'objets UiPath
+.objects/
+
+# Configuration technique locale UiPath
+.tmh/

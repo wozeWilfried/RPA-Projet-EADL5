@@ -1,0 +1,259 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Web_AutomatiserRpaChallenge" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Automatiser le RPA Challenge" sap:VirtualizedContainerService.HintSize="887.6,3080.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd2:DataTable" Name="dt_Candidats" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ueab:ExcelApplicationCard AutoSave="False" CreateNewFile="False" DisplayName="Lire les candidats depuis Excel" sap:VirtualizedContainerService.HintSize="486.4,467.2" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ReadOnly="True" ResizeWindow="None" WorkbookPath="[System.IO.Path.Combine(Environment.CurrentDirectory, &quot;Data&quot;, &quot;Input&quot;, &quot;challenge.xlsx&quot;)]">
+      <ueab:ExcelApplicationCard.Body>
+        <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Lire les lignes du formulaire" sap:VirtualizedContainerService.HintSize="449.6,228" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ueab:ReadRangeX DisplayName="Lire les 10 candidats" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="ReadRangeX_1" Range="[Excel.Sheet(&quot;Candidats&quot;).Range(&quot;A1:G11&quot;)]" SaveTo="[dt_Candidats]" />
+          </Sequence>
+        </ActivityAction>
+      </ueab:ExcelApplicationCard.Body>
+    </ueab:ExcelApplicationCard>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="TODO Indicate — Ouvrir le RPA Challenge" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="486.4,2590.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="87877eae-0932-4aec-ba8d-8fec7b296b56" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Remplir le formulaire pour chaque candidat" sap:VirtualizedContainerService.HintSize="484.8,2393.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Cliquer sur START" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,196.8" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="Amiiyna2pUOoVA2_AUFMjQ" DesignTimeRectangle="27, 944, 433, 86" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' /&gt;" Guid="0391d3fa-63ff-4c0b-9cfc-d3526a3f15a9" InformativeScreenshot="bcc3299ab908e19cc8f5138caf4c13ea.jpg" Reference="_HpvpZmRoE-_tpkhHrJeGQ/Ipz8NiX6OkuNw8V5Ym-N_w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:ForEach x:TypeArguments="sd2:DataRow" CurrentIndex="{x:Null}" DisplayName="Traiter chaque candidat" sap:VirtualizedContainerService.HintSize="451.2,2136.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dt_Candidats.AsEnumerable()]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="sd2:DataRow">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="currentRow" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Saisir et soumettre le candidat" sap:VirtualizedContainerService.HintSize="449.6,2012" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir First Name" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;First Name&quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="vDtgb78Te02JS8rtIyRJMA" DesignTimeRectangle="655, 388, 344, 73" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='VJJXS' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="580b5a89-34ea-44cb-98e3-c451bb15a336" InformativeScreenshot="d2a2dc684f996bc1a1a36313f38c2942.jpg" IsResponsive="True" Reference="_HpvpZmRoE-_tpkhHrJeGQ/Fc0RfVmUFUi-QJrImZJkww" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="655, 358, 102, 27" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='First Name' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='First Name' /&gt;" Guid="f56e9b78-e8eb-467a-987a-72f2407c47ad" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir Last Name" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;Last Name &quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="jKHXLxHYd0uOr9fyEZFVJg" DesignTimeRectangle="1035, 247, 344, 73" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='mR4Dx' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="7406b6ea-117a-4db5-89c6-f19215384f93" InformativeScreenshot="d6e83127d7e717f0b7065e19e4167e05.jpg" IsResponsive="True" Reference="_HpvpZmRoE-_tpkhHrJeGQ/RcipPgYNFUuyPfsPnAq0gQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target DesignTimeRectangle="1035, 217, 102, 27" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Last Name' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Last Name' /&gt;" Guid="45a3b44e-67ed-45c7-bbfe-ad658c1cb919" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir Company Name" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;Company Name&quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="iGhd0tQdgk2Dm5fqBg3zcQ" DesignTimeRectangle="655, 211, 344, 141" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;app-root&amp;gt;div&amp;gt;app-rpa1&amp;gt;div&amp;gt;div&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;rpa1-field&amp;gt;div' tag='DIV' /&gt;" Guid="5f678cc1-a493-493e-8e89-9ead707f5e1f" InformativeScreenshot="c696ee0214cdda49f813c882567d3e1a.jpg" Reference="_HpvpZmRoE-_tpkhHrJeGQ/BzqsAyk0tkuZGzhqCiiRkA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir Role in Company" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;Role in Company&quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="w5Ig1FM5ukOHxxZPn_v19A" DesignTimeRectangle="655, 529, 344, 73" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='KKWII' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="287df10c-2794-4da9-b602-156163dca326" InformativeScreenshot="d38e788c7ca64b25d4722457184b0c6d.jpg" IsResponsive="True" Reference="_HpvpZmRoE-_tpkhHrJeGQ/cB7EBZ652k2BaooKhuNN4w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target DesignTimeRectangle="655, 499, 164, 27" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Role in Company' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Role in Company' /&gt;" Guid="21b84325-d0c9-455e-8440-edf32e20a276" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir Address" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;Address&quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="ZDwNckyEyk6TlQd1Pu4F8g" DesignTimeRectangle="655, 670, 344, 73" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='Uv8Fx' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="787ed5c7-06f4-4ac0-9e54-531cfbd91ca6" InformativeScreenshot="55b0dddef9a5b611e4a6241a8172c783.jpg" IsResponsive="True" Reference="_HpvpZmRoE-_tpkhHrJeGQ/WED42slT7UOykaIumJH8Zg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="655, 640, 78, 27" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Address' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Address' /&gt;" Guid="4a920ace-eaf2-41a0-967a-9fba910bb4d4" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir Email" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_6" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;Email&quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="pl7DYf-_xEibYlu1UVtZfQ" DesignTimeRectangle="1035, 388, 344, 73" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='r9Skp' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="d256911b-23ec-4489-97e6-0a1554c4ee61" InformativeScreenshot="8d464c7e739301928cc9d2e1e9fea7aa.jpg" IsResponsive="True" Reference="_HpvpZmRoE-_tpkhHrJeGQ/5SiHnEIDo0CuLS0lxNBm7w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target DesignTimeRectangle="1035, 358, 52, 27" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Email' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Email' /&gt;" Guid="821fb527-79e7-4f78-8275-a46fc8de62f4" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="TODO Indicate — Saisir Phone Number" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,252" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="SameAsCard" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Text="[currentRow(&quot;Phone Number&quot;).ToString]" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="P2KozvX9EECFVm7Di8OtpQ" DesignTimeRectangle="1035, 499, 143, 27" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl aaname='Phone Number' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="602fef27-a2f5-4c0a-8164-74049374f18a" InformativeScreenshot="fd28caefed64545750dbac0330f16e63.jpg" Reference="_HpvpZmRoE-_tpkhHrJeGQ/Kz6t80RUUUC-bdicRO08JQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target DesignTimeRectangle="1035, 529, 344, 73" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='hrBAS' tag='INPUT' /&gt;" Guid="fa1135d8-dbf1-4dfd-bf90-236a760d4bda" SearchSteps="Selector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate — Cliquer sur Submit" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,188" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="87877eae-0932-4aec-ba8d-8fec7b296b56" Version="V5">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="rpachallenge.com" ContentHash="rFiBBo43AEKDosnLlE1emw" DesignTimeRectangle="637, 775, 186, 57" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='submit' /&gt;" Guid="38dc7bc3-5775-4f1a-a652-cae3fed17dd5" InformativeScreenshot="267786df89bf3ac15d4b2840872ebaaf.jpg" Reference="_HpvpZmRoE-_tpkhHrJeGQ/wJWqhfxTyUiFInwi9IN5dg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="1DLZ4Y23vUCFN0WgcBFbMg" IconBase64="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" InformativeScreenshot="2118fd3de1c6ea5d6303d4102c527f29.jpg" Reference="_HpvpZmRoE-_tpkhHrJeGQ/9eGgAeWJR0uPiGy7sGoh4g" Selector="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" Url="https://rpachallenge.com/" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

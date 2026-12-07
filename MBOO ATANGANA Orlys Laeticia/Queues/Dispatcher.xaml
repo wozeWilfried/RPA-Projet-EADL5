@@ -1,0 +1,78 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Queues_Dispatcher" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Dispatcher - publier les ventes" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Ventes" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Rejets" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Agences" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Lire et nettoyer les ventes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Ventes\LireVentes.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CheminVentes">[System.IO.Path.Combine(Environment.CurrentDirectory, "Data", "Input", "Ventes_Agences.xlsx")]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtVentes">[dt_Ventes]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtRejets">[dt_Rejets]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtAgences">[dt_Agences]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Publier chaque vente valide" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dt_Ventes.AsEnumerable()]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Ajouter la vente à la queue" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Ajouter la vente à la queue CamDistribBot" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal" QueueType="CamDistribBot_Ventes" Reference="[CurrentRow(&quot;NumVente&quot;).ToString().Trim()]">
+              <ui:AddQueueItem.ItemInformation>
+                <InArgument x:TypeArguments="x:String" x:Key="NumVente">[CurrentRow("NumVente").ToString().Trim()]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="Date">[CurrentRow("Date").ToString()]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="Agence">[CurrentRow("Agence").ToString().Trim()]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="Commercial">[CurrentRow("Commercial").ToString().Trim()]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="Produit">[CurrentRow("Produit").ToString().Trim()]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="Quantite">[CDbl(CurrentRow("Quantite"))]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="PrixUnitaire">[CDbl(CurrentRow("PrixUnitaire"))]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="Montant">[CDbl(CurrentRow("Montant"))]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="ModePaiement">[CurrentRow("ModePaiement").ToString().Trim()]</InArgument>
+              </ui:AddQueueItem.ItemInformation>
+            </ui:AddQueueItem>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

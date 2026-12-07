@@ -1,0 +1,38 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Ajouter la vente à la queue CamDistribBot",
+      "activityId": "AddQueueItem_1",
+      "resource": "queue",
+      "key": "CamDistribBot_Ventes",
+      "id": "queueCamDistribBot_VentesCamDistribBot_VentesFalse",
+      "value": {
+        "name": {
+          "defaultValue": "CamDistribBot_Ventes",
+          "isExpression": false,
+          "displayName": "Queue name"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Get Credential",
+      "activityId": "GetRobotCredential_1",
+      "resource": "asset",
+      "key": "CamDistrib_Boutique",
+      "id": "assetCamDistrib_BoutiqueCamDistrib_BoutiqueFalse",
+      "value": {
+        "name": {
+          "defaultValue": "CamDistrib_Boutique",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
+}
