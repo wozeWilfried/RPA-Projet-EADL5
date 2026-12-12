@@ -1,0 +1,12 @@
+.local
+.screenshots/
+Data/Output/*
+!Data/Output/_vide.txt
+Data/Temp/*
+!Data/Temp/_vide.txt
+Data/Input/Depot_Commandes/Traites/
+~$*
+~*.xaml
+*.bak
+*_legacy.xaml
+*.nupkg

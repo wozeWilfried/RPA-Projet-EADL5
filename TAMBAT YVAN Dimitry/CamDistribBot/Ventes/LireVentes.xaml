@@ -1,0 +1,77 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LireVentes" mva:VisualBasic.Settings="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:mail="clr-namespace:UiPath.Mail.SMTP.Activities;assembly=UiPath.Mail.Activities" xmlns:ocr="http://schemas.uipath.com/workflow/activities/ocr" xmlns:pdf="clr-namespace:UiPath.PDF.Activities;assembly=UiPath.PDF.Activities" xmlns:sdrawing="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sdt="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:sr="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_CheminVentes" Type="InArgument(x:String)" />
+    <x:Property Name="out_dtVentes" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_dtRejets" Type="OutArgument(sd:DataTable)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>System.Globalization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="LireVentes" sap2010:WorkflowViewState.IdRef="Sequence_7"><Sequence.Variables><Variable x:TypeArguments="sd:DataTable" Name="dtVentesBrut" /><Variable x:TypeArguments="sd:DataTable" Name="dtAgences" /><Variable x:TypeArguments="x:String" Name="strAgenceRef" /><Variable x:TypeArguments="x:String" Name="motif" /><Variable x:TypeArguments="x:Int32" Name="nbCorrections" /><Variable x:TypeArguments="s:DateTime" Name="dtDateLigne" /></Sequence.Variables><sap:WorkflowViewStateService.ViewState><scg:Dictionary x:TypeArguments="x:String, x:Object"><x:Boolean x:Key="IsExpanded">True</x:Boolean></scg:Dictionary></sap:WorkflowViewStateService.ViewState><ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Début LireVentes&quot;]" /><ueab:ExcelApplicationCard AutoSave="False" CreateNewFile="False" DisplayName="Use Excel File" ResizeWindow="None" WorkbookPath="[Path.Combine(Environment.CurrentDirectory, in_CheminVentes)]"><ueab:ExcelApplicationCard.Body><ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" /></ActivityAction.Argument><Sequence DisplayName="Faire" sap2010:WorkflowViewState.IdRef="Sequence_5"><sap:WorkflowViewStateService.ViewState><scg:Dictionary x:TypeArguments="x:String, x:Object"><x:Boolean x:Key="IsExpanded">True</x:Boolean></scg:Dictionary></sap:WorkflowViewStateService.ViewState><ueab:ReadRangeX DisplayName="Read Range" VisibleOnly="False"><ueab:ReadRangeX.Range><InArgument x:TypeArguments="ue:IReadRangeRef">[Excel.Sheet("Ventes_Octobre")]</InArgument></ueab:ReadRangeX.Range><ueab:ReadRangeX.SaveTo><OutArgument x:TypeArguments="sd:DataTable">[dtVentesBrut]</OutArgument></ueab:ReadRangeX.SaveTo></ueab:ReadRangeX><ueab:ReadRangeX DisplayName="Read Range" VisibleOnly="False"><ueab:ReadRangeX.Range><InArgument x:TypeArguments="ue:IReadRangeRef">[Excel.Sheet("Agences")]</InArgument></ueab:ReadRangeX.Range><ueab:ReadRangeX.SaveTo><OutArgument x:TypeArguments="sd:DataTable">[dtAgences]</OutArgument></ueab:ReadRangeX.SaveTo></ueab:ReadRangeX></Sequence></ActivityAction></ueab:ExcelApplicationCard.Body></ueab:ExcelApplicationCard><Assign DisplayName="Assign out_dtVentes"><Assign.To><OutArgument x:TypeArguments="sd:DataTable">[out_dtVentes]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="sd:DataTable">[dtVentesBrut.Clone()]</InArgument></Assign.Value></Assign><ui:AddDataColumn DisplayName="Add Data Column Montant" x:TypeArguments="x:Double" ColumnName="[&quot;Montant&quot;]" DataTable="[out_dtVentes]" /><Assign DisplayName="Assign out_dtRejets"><Assign.To><OutArgument x:TypeArguments="sd:DataTable">[out_dtRejets]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="sd:DataTable">[dtVentesBrut.Clone()]</InArgument></Assign.Value></Assign><ui:AddDataColumn DisplayName="Add Data Column MotifRejet" x:TypeArguments="x:String" ColumnName="[&quot;MotifRejet&quot;]" DataTable="[out_dtRejets]" /><ui:ForEachRow DisplayName="For Each Row Ventes" DataTable="[dtVentesBrut]" ColumnNames="{x:Null}" CurrentIndex="{x:Null}"><ui:ForEachRow.Body><ActivityAction x:TypeArguments="sd:DataRow"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" /></ActivityAction.Argument><Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_6"><sap:WorkflowViewStateService.ViewState><scg:Dictionary x:TypeArguments="x:String, x:Object"><x:Boolean x:Key="IsExpanded">True</x:Boolean></scg:Dictionary></sap:WorkflowViewStateService.ViewState><Assign DisplayName="Assign dtDateLigne"><Assign.To><OutArgument x:TypeArguments="s:DateTime">[dtDateLigne]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="s:DateTime">[If(row(1) Is DBNull.Value, DateTime.MinValue, DateTime.Parse(row(1).ToString(), New CultureInfo("fr-FR")))]</InArgument></Assign.Value></Assign><Assign DisplayName="Assign agenceRef"><Assign.To><OutArgument x:TypeArguments="x:String">[strAgenceRef]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(dtAgences.AsEnumerable().Any(Function(a) a("Agence").ToString.Equals(row("Agence").ToString.Trim, StringComparison.OrdinalIgnoreCase)), dtAgences.AsEnumerable().First(Function(a) a("Agence").ToString.Equals(row("Agence").ToString.Trim, StringComparison.OrdinalIgnoreCase))("Agence").ToString, row("Agence").ToString.Trim)]</InArgument></Assign.Value></Assign><Assign DisplayName="Assign nbCorrections"><Assign.To><OutArgument x:TypeArguments="x:Int32">[nbCorrections]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[nbCorrections + If(strAgenceRef &lt;&gt; row("Agence").ToString, 1, 0)]</InArgument></Assign.Value></Assign><If DisplayName="If ligne invalide"><If.Condition>[CDbl(row("Quantite").ToString) &lt;= 0 OrElse String.IsNullOrWhiteSpace(row("PrixUnitaire").ToString)]</If.Condition><If.Then><Sequence DisplayName="Then"><Assign DisplayName="Assign motif"><Assign.To><OutArgument x:TypeArguments="x:String">[motif]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[(If(CDbl(row("Quantite").ToString) &lt;= 0, "Quantite invalide (" &amp; row("Quantite").ToString &amp; ")", "") + If(String.IsNullOrWhiteSpace(row("PrixUnitaire").ToString), " Prix unitaire vide", "")).Trim()]</InArgument></Assign.Value></Assign><ui:AddDataRow DisplayName="Add Data Row rejets" ArrayRow="[New Object(){row(0), dtDateLigne, strAgenceRef, row(3), row(4), row(5), row(6), row(7), motif}]" DataTable="[out_dtRejets]" /></Sequence></If.Then><If.Else><Sequence DisplayName="Else"><ui:AddDataRow DisplayName="Add Data Row valides" ArrayRow="[New Object(){row(0), dtDateLigne, strAgenceRef, row(3), row(4), row(5), row(6), row(7), CDbl(row(&quot;Quantite&quot;).ToString) * CDbl(row(&quot;PrixUnitaire&quot;).ToString)}]" DataTable="[out_dtVentes]" /></Sequence></If.Else></If></Sequence></ActivityAction></ui:ForEachRow.Body></ui:ForEachRow><ui:LogMessage DisplayName="Log Message fin" Level="Info" Message="[&quot;LireVentes — &quot; &amp; out_dtVentes.Rows.Count &amp; &quot; valides, &quot; &amp; out_dtRejets.Rows.Count &amp; &quot; rejets&quot;]" /><ui:AppendLine DisplayName="Append Line journal" FileName="[Path.Combine(Environment.CurrentDirectory, &quot;Data\Output\journal_robot.txt&quot;)]" Text="[Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;) &amp; &quot; | &quot; &amp; (&quot;Exercice 2 - lecture et nettoyage des ventes | OK (&quot; &amp; out_dtVentes.Rows.Count &amp; &quot; valides, &quot; &amp; out_dtRejets.Rows.Count &amp; &quot; rejets, &quot; &amp; nbCorrections &amp; &quot; corrections)&quot;)]" /></Sequence>
+</Activity>
