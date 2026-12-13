@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Evenements/SurveillerDepotCommandes.xaml",
+      "uniqueId": "75537243-a02c-443c-841b-31c29204d0fe",
+      "type": "process"
+    },
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "aaaa1111-2222-3333-4444-555566667777",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_Mode": {
+            "type": "string"
+          },
+          "in_CheminCommande": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

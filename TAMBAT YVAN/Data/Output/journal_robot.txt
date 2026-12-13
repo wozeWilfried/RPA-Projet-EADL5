@@ -1,0 +1,22 @@
+﻿2026-12-07 23:22:22 | Exercice 1 - lecture Config.xlsx | OK (22 parametres)
+2026-12-07 23:22:39 | Exercice 2 - lecture et nettoyage des ventes | OK (107 valides, 2 rejets, 1 corrections)
+2026-12-07 23:22:49 | Exercice 3 - Rapport_Ventes_2026-11.xlsx | OK (6 agences en synthese)
+2026-12-07 23:22:49 | Exercice 4 - Rapport_Ventes_2026-11.txt | OK
+2026-12-07 23:22:51 | Exercice 5a - mail HTML genere, envoi SMTP non effectue (Code de statut : 400 (Bad Request). Réponse d’Orchestrator : 
+Un dossier est requis pour cette action. Error code: 1101)
+2026-12-07 23:22:51 | Exercice 5a - mail rapport (modele rempli, envoi SMTP dans Try Catch)
+2026-12-07 23:23:05 | Exercice 5b - relances clients | OK (8 clients)
+2026-12-07 23:23:16 | Exercice 10 - Rapprochement_MoMo.xlsx | OK (5 anomalies)
+2026-12-07 23:23:41 | Exercice 1 - lecture Config.xlsx | OK (22 parametres)
+2026-12-07 23:23:45 | Exercice 8a - BC-2026-0451 (CL004) | ACCEPTÉ
+2026-12-07 23:24:09 | Exercice 1 - lecture Config.xlsx | OK (22 parametres)
+2026-12-07 23:24:13 | Exercice 8a - BC-2026-0452 (CL003) | BLOQUÉ
+2026-12-10 08:08:27 | Exercice 1 - lecture Config.xlsx | OK (22 parametres)
+2026-12-10 09:20:32 | Exercice 1 - lecture Config.xlsx | OK (22 parametres)
+2026-12-10 09:21:01 | Exercice 2 - lecture et nettoyage des ventes | OK (107 valides, 2 rejets, 1 corrections)
+2026-12-10 09:21:13 | Exercice 3 - Rapport_Ventes_2026-11.xlsx | OK (6 agences en synthese)
+2026-12-10 09:21:13 | Exercice 4 - Rapport_Ventes_2026-11.txt | OK
+2026-12-12 06:05:51 | Exercice 1 - lecture Config.xlsx | OK (22 parametres)
+2026-12-12 06:06:16 | Exercice 2 - lecture et nettoyage des ventes | OK (107 valides, 2 rejets, 1 corrections)
+2026-12-12 06:06:25 | Exercice 3 - Rapport_Ventes_2026-11.xlsx | OK (6 agences en synthese)
+2026-12-12 06:06:25 | Exercice 4 - Rapport_Ventes_2026-11.txt | OK

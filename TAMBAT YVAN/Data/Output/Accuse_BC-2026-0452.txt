@@ -1,0 +1,12 @@
+ACCUSE DE RECEPTION - BC-2026-0452
+Date : 07/12/2026 23:24
+Client : CL003 - Boutique MAMAN NGONO
+Impaye : 1 250 000 FCFA (seuil 250 000 FCFA)
+Statut : BLOQUÉ
+
+Lignes commandees :
+ - Riz parfumé 25 kg : 10 unite(s) - livraison souhaitee 2026-11-20
+ - Huile raffinée 5 L : 45 unite(s) - livraison souhaitee 2026-11-20
+ - Sucre 1 kg (carton x20) : 12 unite(s) - livraison souhaitee 2026-11-20
+
+Motif : impaye >= seuil de relance (250 000 FCFA). Commande suspendue jusqu'a regularisation.
